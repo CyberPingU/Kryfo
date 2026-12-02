@@ -1,13 +1,13 @@
 diff --git a/mobile/lib/l10n/app_ar.arb b/mobile/lib/l10n/app_ar.arb
-index eef5fdc25..0a884b44c 100644
+index 5b44ecd2f..037935da7 100644
 --- a/mobile/lib/l10n/app_ar.arb
 +++ b/mobile/lib/l10n/app_ar.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "اضغط مطولًا على صورة GIF في محادثة أو في صور GIF لإضافتها هنا.",
-   "gifFavMoveEarlier": "نقل إلى الأمام",
-   "gifFavMoveLater": "نقل إلى الخلف",
--  "gifFavTileA11y": "صورة GIF مفضلة {number}"
-+  "gifFavTileA11y": "صورة GIF مفضلة {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "مفعّل: يظهر ‎@name الخاص بك عندما يكتب أحد جزءًا منه في البحث.",
+   "handleTakeBack": "تخليت عنه مؤخرًا. أنت وحدك من يمكنه استعادته.",
+   "contactWhoTheyAre": "من هو",
+-  "contactWordsAreTheirs": "كلماته الثلاث. رقم الأمان يثبت أنه هو."
++  "contactWordsAreTheirs": "كلماته الثلاث. رقم الأمان يثبت أنه هو.",
 +  "onboardingProtectionOneTimeTitle": "أثناء الإعداد الأول فقط",
 +  "onboardingProtectionOneTimeLine": "متاح الآن فقط. لأمانك، لن تظهر أي قائمة للمحادثات المخفية في الإعدادات العادية.",
 +  "onboardingProtectionDualPinTitle": "رمزا PIN منفصلان",
@@ -16,15 +16,15 @@ index eef5fdc25..0a884b44c 100644
 +  "onboardingProtectionSetupVault": "إعداد المحادثات المخفية"
  }
 diff --git a/mobile/lib/l10n/app_de.arb b/mobile/lib/l10n/app_de.arb
-index 90efd21a6..2e93682bf 100644
+index 299f6bd85..044dee878 100644
 --- a/mobile/lib/l10n/app_de.arb
 +++ b/mobile/lib/l10n/app_de.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Halte ein GIF in einem Chat oder unter GIFs, um es hier hinzuzufügen.",
-   "gifFavMoveEarlier": "Nach vorne",
-   "gifFavMoveLater": "Nach hinten",
--  "gifFavTileA11y": "Lieblings-GIF {number}"
-+  "gifFavTileA11y": "Lieblings-GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "An: Dein @name erscheint, wenn jemand einen Teil davon in der Suche tippt.",
+   "handleTakeBack": "Du hast ihn kürzlich abgegeben. Nur du kannst ihn zurückholen.",
+   "contactWhoTheyAre": "Wer sie sind",
+-  "contactWordsAreTheirs": "Ihre drei Wörter. Die Sicherheitsnummer beweist, dass sie es sind."
++  "contactWordsAreTheirs": "Ihre drei Wörter. Die Sicherheitsnummer beweist, dass sie es sind.",
 +  "onboardingProtectionOneTimeTitle": "Nur bei Ersteinrichtung",
 +  "onboardingProtectionOneTimeLine": "Nur jetzt verfügbar. Zu Ihrem Schutz erscheinen in den normalen Einstellungen keine Menüs für versteckte Chats.",
 +  "onboardingProtectionDualPinTitle": "Zwei getrennte PINs",
@@ -33,13 +33,13 @@ index 90efd21a6..2e93682bf 100644
 +  "onboardingProtectionSetupVault": "Versteckte Chats einrichten"
  }
 diff --git a/mobile/lib/l10n/app_en.arb b/mobile/lib/l10n/app_en.arb
-index 9d3f8f38c..ef38843ae 100644
+index e5beaa599..c74b97285 100644
 --- a/mobile/lib/l10n/app_en.arb
 +++ b/mobile/lib/l10n/app_en.arb
-@@ -15859,5 +15859,23 @@
-         "type": "String"
-       }
-     }
+@@ -18032,5 +18032,23 @@
+   "contactWordsAreTheirs": "Their three words. The safety number proves it is them.",
+   "@contactWordsAreTheirs": {
+     "description": "screens/contact_screen.dart: under their three words in that card"
 -  }
 +  },
 +  "onboardingProtectionOneTimeTitle": "Initial setup only",
@@ -62,15 +62,15 @@ index 9d3f8f38c..ef38843ae 100644
 +  "onboardingProtectionSetupVault": "Set up hidden chats"
  }
 diff --git a/mobile/lib/l10n/app_es.arb b/mobile/lib/l10n/app_es.arb
-index 24d4f251c..4eba46aaf 100644
+index 9f69fe483..3a6e5eae8 100644
 --- a/mobile/lib/l10n/app_es.arb
 +++ b/mobile/lib/l10n/app_es.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Mantén pulsado un GIF en un chat o en GIF para añadirlo aquí.",
-   "gifFavMoveEarlier": "Mover antes",
-   "gifFavMoveLater": "Mover después",
--  "gifFavTileA11y": "GIF favorito {number}"
-+  "gifFavTileA11y": "GIF favorito {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Activado: tu @name aparece cuando alguien escribe parte de él en la búsqueda.",
+   "handleTakeBack": "Lo soltaste hace poco. Solo tú puedes recuperarlo.",
+   "contactWhoTheyAre": "Quién es",
+-  "contactWordsAreTheirs": "Sus tres palabras. El número de seguridad demuestra que es esa persona."
++  "contactWordsAreTheirs": "Sus tres palabras. El número de seguridad demuestra que es esa persona.",
 +  "onboardingProtectionOneTimeTitle": "Solo al primer inicio",
 +  "onboardingProtectionOneTimeLine": "Disponible solo ahora. Para tu seguridad, no aparecerá ninguna opción de chats ocultos en los ajustes normales.",
 +  "onboardingProtectionDualPinTitle": "Dos PIN distintos",
@@ -79,15 +79,15 @@ index 24d4f251c..4eba46aaf 100644
 +  "onboardingProtectionSetupVault": "Configurar chats ocultos"
  }
 diff --git a/mobile/lib/l10n/app_fa.arb b/mobile/lib/l10n/app_fa.arb
-index 24c354388..781a82175 100644
+index 2f815b33f..785890e4f 100644
 --- a/mobile/lib/l10n/app_fa.arb
 +++ b/mobile/lib/l10n/app_fa.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "برای افزودن به اینجا، یک GIF را در گفتگو یا در GIFها نگه دارید.",
-   "gifFavMoveEarlier": "جابه‌جایی به قبل",
-   "gifFavMoveLater": "جابه‌جایی به بعد",
--  "gifFavTileA11y": "GIF برگزیده {number}"
-+  "gifFavTileA11y": "GIF برگزیده {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "روشن: وقتی کسی بخشی از آن را در جستجو تایپ کند، ‎@name شما نشان داده می‌شود.",
+   "handleTakeBack": "به‌تازگی آن را رها کرده‌اید. فقط شما می‌توانید آن را پس بگیرید.",
+   "contactWhoTheyAre": "او کیست",
+-  "contactWordsAreTheirs": "سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است."
++  "contactWordsAreTheirs": "سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است.",
 +  "onboardingProtectionOneTimeTitle": "تنها هنگام راه‌اندازی نخست",
 +  "onboardingProtectionOneTimeLine": "تنها اکنون در دسترس است. برای امنیت شما هیچ منویی برای گفتگوهای پنهان در تنظیمات عادی نمایش داده نمی‌شود.",
 +  "onboardingProtectionDualPinTitle": "دو پین جداگانه",
@@ -96,15 +96,15 @@ index 24c354388..781a82175 100644
 +  "onboardingProtectionSetupVault": "راه‌اندازی گفتگوهای پنهان"
  }
 diff --git a/mobile/lib/l10n/app_fr.arb b/mobile/lib/l10n/app_fr.arb
-index 5f444675b..54af1931d 100644
+index 88a36b374..234a59b81 100644
 --- a/mobile/lib/l10n/app_fr.arb
 +++ b/mobile/lib/l10n/app_fr.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Maintenez un GIF dans une discussion ou dans GIF pour l’ajouter ici.",
-   "gifFavMoveEarlier": "Avancer",
-   "gifFavMoveLater": "Reculer",
--  "gifFavTileA11y": "GIF favori {number}"
-+  "gifFavTileA11y": "GIF favori {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Activé : votre @name apparaît quand on en tape une partie dans la recherche.",
+   "handleTakeBack": "Vous l’avez libéré récemment. Vous seul pouvez le reprendre.",
+   "contactWhoTheyAre": "Qui c'est",
+-  "contactWordsAreTheirs": "Ses trois mots. Le numéro de sécurité prouve que c'est bien cette personne."
++  "contactWordsAreTheirs": "Ses trois mots. Le numéro de sécurité prouve que c'est bien cette personne.",
 +  "onboardingProtectionOneTimeTitle": "Configuration initiale",
 +  "onboardingProtectionOneTimeLine": "Disponible uniquement maintenant. Pour votre sécurité, aucun menu de discussion cachée n'apparaîtra dans les paramètres habituels.",
 +  "onboardingProtectionDualPinTitle": "Deux codes PIN distincts",
@@ -113,15 +113,15 @@ index 5f444675b..54af1931d 100644
 +  "onboardingProtectionSetupVault": "Configurer les discussions cachées"
  }
 diff --git a/mobile/lib/l10n/app_hi.arb b/mobile/lib/l10n/app_hi.arb
-index 73154fa02..a329baeae 100644
+index a5878551a..c92622715 100644
 --- a/mobile/lib/l10n/app_hi.arb
 +++ b/mobile/lib/l10n/app_hi.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "यहाँ जोड़ने के लिए किसी चैट में या GIF में किसी GIF को दबाकर रखें।",
-   "gifFavMoveEarlier": "पहले ले जाएँ",
-   "gifFavMoveLater": "बाद में ले जाएँ",
--  "gifFavTileA11y": "पसंदीदा GIF {number}"
-+  "gifFavTileA11y": "पसंदीदा GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "चालू: सर्च में कोई इसका हिस्सा टाइप करे तो आपका @name दिखता है।",
+   "handleTakeBack": "आपने इसे हाल ही में छोड़ा है। सिर्फ़ आप इसे वापस ले सकते हैं।",
+   "contactWhoTheyAre": "ये कौन हैं",
+-  "contactWordsAreTheirs": "इनके तीन शब्द। सुरक्षा नंबर साबित करता है कि ये वही हैं।"
++  "contactWordsAreTheirs": "इनके तीन शब्द। सुरक्षा नंबर साबित करता है कि ये वही हैं।",
 +  "onboardingProtectionOneTimeTitle": "केवल पहले सेटअप पर",
 +  "onboardingProtectionOneTimeLine": "यह केवल अभी उपलब्ध है। आपकी सुरक्षा के लिए सामान्य सेटिंग्स में छिपी चैट का कोई विकल्प नहीं दिखेगा।",
 +  "onboardingProtectionDualPinTitle": "दो अलग पिन",
@@ -130,15 +130,15 @@ index 73154fa02..a329baeae 100644
 +  "onboardingProtectionSetupVault": "छुपी हुई चैट सेट करें"
  }
 diff --git a/mobile/lib/l10n/app_id.arb b/mobile/lib/l10n/app_id.arb
-index b435f041d..839c17b42 100644
+index ea10986ea..69584c61b 100644
 --- a/mobile/lib/l10n/app_id.arb
 +++ b/mobile/lib/l10n/app_id.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Tahan GIF di chat atau di GIF untuk menambahkannya di sini.",
-   "gifFavMoveEarlier": "Pindah ke depan",
-   "gifFavMoveLater": "Pindah ke belakang",
--  "gifFavTileA11y": "GIF favorit {number}"
-+  "gifFavTileA11y": "GIF favorit {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Nyala: @name kamu muncul saat orang mengetik sebagiannya di pencarian.",
+   "handleTakeBack": "Kamu baru saja melepasnya. Hanya kamu yang bisa mengambilnya kembali.",
+   "contactWhoTheyAre": "Siapa dia",
+-  "contactWordsAreTheirs": "Tiga katanya. Nomor keamanan membuktikan bahwa itu memang dia."
++  "contactWordsAreTheirs": "Tiga katanya. Nomor keamanan membuktikan bahwa itu memang dia.",
 +  "onboardingProtectionOneTimeTitle": "Hanya pada awal penyiapan",
 +  "onboardingProtectionOneTimeLine": "Hanya tersedia sekarang. Demi keamananmu, tidak ada menu obrolan tersembunyi di pengaturan biasa.",
 +  "onboardingProtectionDualPinTitle": "Dua PIN terpisah",
@@ -147,15 +147,15 @@ index b435f041d..839c17b42 100644
 +  "onboardingProtectionSetupVault": "Atur obrolan tersembunyi"
  }
 diff --git a/mobile/lib/l10n/app_it.arb b/mobile/lib/l10n/app_it.arb
-index 3525ac7cb..5f1cf313e 100644
+index ae5bd325a..78c1c228a 100644
 --- a/mobile/lib/l10n/app_it.arb
 +++ b/mobile/lib/l10n/app_it.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Tieni premuta una GIF in una chat o in GIF per aggiungerla qui.",
-   "gifFavMoveEarlier": "Sposta prima",
-   "gifFavMoveLater": "Sposta dopo",
--  "gifFavTileA11y": "GIF preferita {number}"
-+  "gifFavTileA11y": "GIF preferita {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Sì: il tuo @name compare quando qualcuno ne scrive una parte nella ricerca.",
+   "handleTakeBack": "L’hai lasciato da poco. Solo tu puoi riprenderlo.",
+   "contactWhoTheyAre": "Chi è",
+-  "contactWordsAreTheirs": "Le sue tre parole. Il numero di sicurezza dimostra che è proprio questa persona."
++  "contactWordsAreTheirs": "Le sue tre parole. Il numero di sicurezza dimostra che è proprio questa persona.",
 +  "onboardingProtectionOneTimeTitle": "Configurazione riservata",
 +  "onboardingProtectionOneTimeLine": "Questa opzione è disponibile solo ora. Per la tua sicurezza, nelle normali impostazioni non rimarrà alcuna voce relativa alle chat nascoste.",
 +  "onboardingProtectionDualPinTitle": "Due PIN distinti",
@@ -164,10 +164,10 @@ index 3525ac7cb..5f1cf313e 100644
 +  "onboardingProtectionSetupVault": "Configura chat nascoste"
  }
 diff --git a/mobile/lib/l10n/app_localizations.dart b/mobile/lib/l10n/app_localizations.dart
-index 74953573c..331bc06d3 100644
+index 02ad9f349..f49e9d325 100644
 --- a/mobile/lib/l10n/app_localizations.dart
 +++ b/mobile/lib/l10n/app_localizations.dart
-@@ -20212,4 +20212,33 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
+@@ -23206,4 +23206,33 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
      'on GitHub with a reproducible sample app and the gen-l10n configuration '
      'that was used.'
    );
@@ -202,13 +202,13 @@ index 74953573c..331bc06d3 100644
 +
  }
 diff --git a/mobile/lib/l10n/app_localizations_ar.dart b/mobile/lib/l10n/app_localizations_ar.dart
-index f4adc83d2..8f1690d0e 100644
+index 8d18420ba..55119e0c4 100644
 --- a/mobile/lib/l10n/app_localizations_ar.dart
 +++ b/mobile/lib/l10n/app_localizations_ar.dart
-@@ -11908,4 +11908,21 @@ class AppLocalizationsAr extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'صورة GIF مفضلة $number';
-   }
+@@ -13658,4 +13658,21 @@ class AppLocalizationsAr extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'كلماته الثلاث. رقم الأمان يثبت أنه هو.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "رمزا PIN منفصلان";
@@ -228,13 +228,13 @@ index f4adc83d2..8f1690d0e 100644
 +  String get onboardingProtectionSetupVault => "إعداد المحادثات المخفية";
  }
 diff --git a/mobile/lib/l10n/app_localizations_de.dart b/mobile/lib/l10n/app_localizations_de.dart
-index 25e679a98..3ce4da52f 100644
+index 9796eac02..d6ee8ccec 100644
 --- a/mobile/lib/l10n/app_localizations_de.dart
 +++ b/mobile/lib/l10n/app_localizations_de.dart
-@@ -11668,4 +11668,21 @@ class AppLocalizationsDe extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'Lieblings-GIF $number';
-   }
+@@ -13383,4 +13383,21 @@ class AppLocalizationsDe extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Ihre drei Wörter. Die Sicherheitsnummer beweist, dass sie es sind.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Zwei getrennte PINs";
@@ -254,13 +254,13 @@ index 25e679a98..3ce4da52f 100644
 +  String get onboardingProtectionSetupVault => "Versteckte Chats einrichten";
  }
 diff --git a/mobile/lib/l10n/app_localizations_en.dart b/mobile/lib/l10n/app_localizations_en.dart
-index 74cf6ac1c..3643d11df 100644
+index e0d0b3df5..b16fcffee 100644
 --- a/mobile/lib/l10n/app_localizations_en.dart
 +++ b/mobile/lib/l10n/app_localizations_en.dart
-@@ -11663,4 +11663,21 @@ class AppLocalizationsEn extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'Favourite GIF $number';
-   }
+@@ -13378,4 +13378,21 @@ class AppLocalizationsEn extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Their three words. The safety number proves it is them.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Dual PIN protection";
@@ -280,13 +280,13 @@ index 74cf6ac1c..3643d11df 100644
 +  String get onboardingProtectionSetupVault => "Set up hidden chats";
  }
 diff --git a/mobile/lib/l10n/app_localizations_es.dart b/mobile/lib/l10n/app_localizations_es.dart
-index 52489a524..5b2528281 100644
+index 0ee5beddb..7e8cfd289 100644
 --- a/mobile/lib/l10n/app_localizations_es.dart
 +++ b/mobile/lib/l10n/app_localizations_es.dart
-@@ -11669,4 +11669,21 @@ class AppLocalizationsEs extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'GIF favorito $number';
-   }
+@@ -13384,4 +13384,21 @@ class AppLocalizationsEs extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Sus tres palabras. El número de seguridad demuestra que es esa persona.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Dos PIN distintos";
@@ -306,13 +306,13 @@ index 52489a524..5b2528281 100644
 +  String get onboardingProtectionSetupVault => "Configurar chats ocultos";
  }
 diff --git a/mobile/lib/l10n/app_localizations_fa.dart b/mobile/lib/l10n/app_localizations_fa.dart
-index ec33c2be1..828ec0f83 100644
+index b5a31ae86..5fe061d93 100644
 --- a/mobile/lib/l10n/app_localizations_fa.dart
 +++ b/mobile/lib/l10n/app_localizations_fa.dart
-@@ -11648,4 +11648,21 @@ class AppLocalizationsFa extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'GIF برگزیده $number';
-   }
+@@ -13363,4 +13363,21 @@ class AppLocalizationsFa extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "دو پین جداگانه";
@@ -332,13 +332,13 @@ index ec33c2be1..828ec0f83 100644
 +  String get onboardingProtectionSetupVault => "راه‌اندازی گفتگوهای پنهان";
  }
 diff --git a/mobile/lib/l10n/app_localizations_fr.dart b/mobile/lib/l10n/app_localizations_fr.dart
-index d5b43db87..5eb8fde71 100644
+index 8d9ce9e7f..7f0881a23 100644
 --- a/mobile/lib/l10n/app_localizations_fr.dart
 +++ b/mobile/lib/l10n/app_localizations_fr.dart
-@@ -11668,4 +11668,21 @@ class AppLocalizationsFr extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'GIF favori $number';
-   }
+@@ -13383,4 +13383,21 @@ class AppLocalizationsFr extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Ses trois mots. Le numéro de sécurité prouve que c\'est bien cette personne.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Deux codes PIN distincts";
@@ -358,13 +358,13 @@ index d5b43db87..5eb8fde71 100644
 +  String get onboardingProtectionSetupVault => "Configurer les discussions cachées";
  }
 diff --git a/mobile/lib/l10n/app_localizations_hi.dart b/mobile/lib/l10n/app_localizations_hi.dart
-index 6a06ae243..4ba2a3fef 100644
+index 79a9251a8..fb561ae4e 100644
 --- a/mobile/lib/l10n/app_localizations_hi.dart
 +++ b/mobile/lib/l10n/app_localizations_hi.dart
-@@ -11656,4 +11656,21 @@ class AppLocalizationsHi extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'पसंदीदा GIF $number';
-   }
+@@ -13371,4 +13371,21 @@ class AppLocalizationsHi extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'इनके तीन शब्द। सुरक्षा नंबर साबित करता है कि ये वही हैं।';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "दो अलग पिन";
@@ -384,13 +384,13 @@ index 6a06ae243..4ba2a3fef 100644
 +  String get onboardingProtectionSetupVault => "छुपी हुई चैट सेट करें";
  }
 diff --git a/mobile/lib/l10n/app_localizations_id.dart b/mobile/lib/l10n/app_localizations_id.dart
-index b42622a07..4c62ab61b 100644
+index 593a88bd0..a7e0226ef 100644
 --- a/mobile/lib/l10n/app_localizations_id.dart
 +++ b/mobile/lib/l10n/app_localizations_id.dart
-@@ -11598,4 +11598,21 @@ class AppLocalizationsId extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'GIF favorit $number';
-   }
+@@ -13305,4 +13305,21 @@ class AppLocalizationsId extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Tiga katanya. Nomor keamanan membuktikan bahwa itu memang dia.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Dua PIN terpisah";
@@ -410,13 +410,13 @@ index b42622a07..4c62ab61b 100644
 +  String get onboardingProtectionSetupVault => "Atur obrolan tersembunyi";
  }
 diff --git a/mobile/lib/l10n/app_localizations_it.dart b/mobile/lib/l10n/app_localizations_it.dart
-index 0ecc297bd..860ca4af7 100644
+index f349df213..1731daedc 100644
 --- a/mobile/lib/l10n/app_localizations_it.dart
 +++ b/mobile/lib/l10n/app_localizations_it.dart
-@@ -11670,4 +11670,21 @@ class AppLocalizationsIt extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'GIF preferita $number';
-   }
+@@ -13385,4 +13385,21 @@ class AppLocalizationsIt extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Le sue tre parole. Il numero di sicurezza dimostra che è proprio questa persona.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Due PIN distinti";
@@ -436,13 +436,13 @@ index 0ecc297bd..860ca4af7 100644
 +  String get onboardingProtectionSetupVault => "Configura chat nascoste";
  }
 diff --git a/mobile/lib/l10n/app_localizations_pl.dart b/mobile/lib/l10n/app_localizations_pl.dart
-index c33d48ef3..9dd9f7dc1 100644
+index 645a4d562..73966a237 100644
 --- a/mobile/lib/l10n/app_localizations_pl.dart
 +++ b/mobile/lib/l10n/app_localizations_pl.dart
-@@ -11834,4 +11834,21 @@ class AppLocalizationsPl extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'Ulubiony GIF $number';
-   }
+@@ -13575,4 +13575,21 @@ class AppLocalizationsPl extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Jej trzy słowa. Numer bezpieczeństwa potwierdza, że to ta osoba.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Dwa różne kody PIN";
@@ -462,13 +462,13 @@ index c33d48ef3..9dd9f7dc1 100644
 +  String get onboardingProtectionSetupVault => "Skonfiguruj ukryte czaty";
  }
 diff --git a/mobile/lib/l10n/app_localizations_pt.dart b/mobile/lib/l10n/app_localizations_pt.dart
-index 4f65e2908..4a27c1964 100644
+index 0064de504..0e170c9b2 100644
 --- a/mobile/lib/l10n/app_localizations_pt.dart
 +++ b/mobile/lib/l10n/app_localizations_pt.dart
-@@ -11668,4 +11668,21 @@ class AppLocalizationsPt extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'GIF favorito $number';
-   }
+@@ -13383,4 +13383,21 @@ class AppLocalizationsPt extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'As três palavras dessa pessoa. O número de segurança comprova que é ela.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Dois PINs distintos";
@@ -488,13 +488,13 @@ index 4f65e2908..4a27c1964 100644
 +  String get onboardingProtectionSetupVault => "Configurar conversas ocultas";
  }
 diff --git a/mobile/lib/l10n/app_localizations_ru.dart b/mobile/lib/l10n/app_localizations_ru.dart
-index 98bdbf440..e9f8a56c0 100644
+index aa3eb4152..df0ffb31c 100644
 --- a/mobile/lib/l10n/app_localizations_ru.dart
 +++ b/mobile/lib/l10n/app_localizations_ru.dart
-@@ -11800,4 +11800,21 @@ class AppLocalizationsRu extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'Избранный GIF $number';
-   }
+@@ -13529,4 +13529,21 @@ class AppLocalizationsRu extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Три слова этого человека. Код безопасности подтверждает, что это он.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Два разных PIN-кода";
@@ -514,13 +514,13 @@ index 98bdbf440..e9f8a56c0 100644
 +  String get onboardingProtectionSetupVault => "Настроить скрытые чаты";
  }
 diff --git a/mobile/lib/l10n/app_localizations_tr.dart b/mobile/lib/l10n/app_localizations_tr.dart
-index ac36b1b55..9a97b0098 100644
+index d3be92627..eb02a7054 100644
 --- a/mobile/lib/l10n/app_localizations_tr.dart
 +++ b/mobile/lib/l10n/app_localizations_tr.dart
-@@ -11654,4 +11654,21 @@ class AppLocalizationsTr extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'Favori GIF $number';
-   }
+@@ -13366,4 +13366,21 @@ class AppLocalizationsTr extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Üç kelimesi. Güvenlik numarası onun olduğunu kanıtlar.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "İki ayrı PIN";
@@ -540,13 +540,13 @@ index ac36b1b55..9a97b0098 100644
 +  String get onboardingProtectionSetupVault => "Gizli sohbetleri ayarla";
  }
 diff --git a/mobile/lib/l10n/app_localizations_uk.dart b/mobile/lib/l10n/app_localizations_uk.dart
-index bb29de778..0b370dc21 100644
+index b2ef076dd..b554fa445 100644
 --- a/mobile/lib/l10n/app_localizations_uk.dart
 +++ b/mobile/lib/l10n/app_localizations_uk.dart
-@@ -11797,4 +11797,21 @@ class AppLocalizationsUk extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'Обраний GIF $number';
-   }
+@@ -13526,4 +13526,21 @@ class AppLocalizationsUk extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Три слова цієї людини. Номер безпеки підтверджує, що це вона.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Два окремих PIN-коди";
@@ -566,13 +566,13 @@ index bb29de778..0b370dc21 100644
 +  String get onboardingProtectionSetupVault => "Налаштувати приховані чати";
  }
 diff --git a/mobile/lib/l10n/app_localizations_vi.dart b/mobile/lib/l10n/app_localizations_vi.dart
-index bca397e30..73b53584c 100644
+index 85b479f43..29f85b8f0 100644
 --- a/mobile/lib/l10n/app_localizations_vi.dart
 +++ b/mobile/lib/l10n/app_localizations_vi.dart
-@@ -11598,4 +11598,21 @@ class AppLocalizationsVi extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return 'GIF yêu thích $number';
-   }
+@@ -13305,4 +13305,21 @@ class AppLocalizationsVi extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'Ba từ của họ. Số an toàn chứng minh đúng là họ.';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "Hai mã PIN riêng biệt";
@@ -592,16 +592,14 @@ index bca397e30..73b53584c 100644
 +  String get onboardingProtectionSetupVault => "Thiết lập cuộc trò chuyện ẩn";
  }
 diff --git a/mobile/lib/l10n/app_localizations_zh.dart b/mobile/lib/l10n/app_localizations_zh.dart
-index 2b35d95ae..669469c50 100644
+index 3f05b437b..8ceb9d33b 100644
 --- a/mobile/lib/l10n/app_localizations_zh.dart
 +++ b/mobile/lib/l10n/app_localizations_zh.dart
-@@ -11598,9 +11598,24 @@ class AppLocalizationsZh extends AppLocalizations {
-   String gifFavTileA11y(String number) {
-     return '收藏的 GIF $number';
-   }
--}
+@@ -13305,6 +13305,24 @@ class AppLocalizationsZh extends AppLocalizations {
  
--/// The translations for Chinese, using the Han script (`zh_Hant`).
+   @override
+   String get contactWordsAreTheirs => '对方的三个词。安全码可以证明就是对方本人。';
++
 +  @override
 +  String get onboardingProtectionDualPinTitle => "两个独立 PIN 码";
 +
@@ -613,19 +611,19 @@ index 2b35d95ae..669469c50 100644
 +
 +  @override
 +  String get onboardingProtectionOneTimeLine => "仅在此时可用。为了您的安全，常规设置中不会显示任何隐藏聊天选项。";
++
 +  @override
 +  String get onboardingAppLockMandatoryLine => "必须设置应用锁以保护此设备上的聊天记录。";
 +
 +  @override
 +  String get onboardingProtectionSetupVault => "设置隐藏聊天";
-+}
- class AppLocalizationsZhHant extends AppLocalizationsZh {
-   AppLocalizationsZhHant(): super('zh_Hant');
+ }
  
-@@ -23076,4 +23091,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
-   String gifFavTileA11y(String number) {
-     return '收藏的 GIF $number';
-   }
+ /// The translations for Chinese, using the Han script (`zh_Hant`).
+@@ -26490,4 +26508,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+ 
+   @override
+   String get contactWordsAreTheirs => '對方的三個詞。安全碼可以證明就是對方本人。';
 +
 +  @override
 +  String get onboardingProtectionDualPinTitle => "兩個獨立 PIN 碼";
@@ -638,6 +636,7 @@ index 2b35d95ae..669469c50 100644
 +
 +  @override
 +  String get onboardingProtectionOneTimeLine => "僅在目前可用。為了您的安全，常規設定中不會顯示任何隱藏聊天選項。";
++
 +  @override
 +  String get onboardingAppLockMandatoryLine => "必須設定應用程式鎖定以保護此裝置上的聊天記錄。";
 +
@@ -645,15 +644,15 @@ index 2b35d95ae..669469c50 100644
 +  String get onboardingProtectionSetupVault => "設定隱藏聊天";
  }
 diff --git a/mobile/lib/l10n/app_pl.arb b/mobile/lib/l10n/app_pl.arb
-index 197f9493d..387bd6e92 100644
+index bc56dcae5..1d0154a10 100644
 --- a/mobile/lib/l10n/app_pl.arb
 +++ b/mobile/lib/l10n/app_pl.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Przytrzymaj GIF w czacie lub w GIF-ach, aby dodać go tutaj.",
-   "gifFavMoveEarlier": "Przesuń wcześniej",
-   "gifFavMoveLater": "Przesuń później",
--  "gifFavTileA11y": "Ulubiony GIF {number}"
-+  "gifFavTileA11y": "Ulubiony GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Wł.: twój @name pojawia się, gdy ktoś wpisze jego część w wyszukiwarce.",
+   "handleTakeBack": "Niedawno go oddałeś. Tylko ty możesz go odzyskać.",
+   "contactWhoTheyAre": "Kto to jest",
+-  "contactWordsAreTheirs": "Jej trzy słowa. Numer bezpieczeństwa potwierdza, że to ta osoba."
++  "contactWordsAreTheirs": "Jej trzy słowa. Numer bezpieczeństwa potwierdza, że to ta osoba.",
 +  "onboardingProtectionOneTimeTitle": "Tylko przy pierwszym uruchomieniu",
 +  "onboardingProtectionOneTimeLine": "Dostępne tylko teraz. Dla Twojego bezpieczeństwa w zwykłych ustawieniach nie pojawią się opcje ukrytych czatów.",
 +  "onboardingProtectionDualPinTitle": "Dwa różne kody PIN",
@@ -662,15 +661,15 @@ index 197f9493d..387bd6e92 100644
 +  "onboardingProtectionSetupVault": "Skonfiguruj ukryte czaty"
  }
 diff --git a/mobile/lib/l10n/app_pt.arb b/mobile/lib/l10n/app_pt.arb
-index 56b18cd95..87caacc14 100644
+index 60543e54b..e33fc8319 100644
 --- a/mobile/lib/l10n/app_pt.arb
 +++ b/mobile/lib/l10n/app_pt.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Segure um GIF em uma conversa ou em GIFs para adicionar aqui.",
-   "gifFavMoveEarlier": "Mover para antes",
-   "gifFavMoveLater": "Mover para depois",
--  "gifFavTileA11y": "GIF favorito {number}"
-+  "gifFavTileA11y": "GIF favorito {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Ligado: seu @name aparece quando alguém digita parte dele na busca.",
+   "handleTakeBack": "Você liberou há pouco. Só você pode pegar de volta.",
+   "contactWhoTheyAre": "Quem é",
+-  "contactWordsAreTheirs": "As três palavras dessa pessoa. O número de segurança comprova que é ela."
++  "contactWordsAreTheirs": "As três palavras dessa pessoa. O número de segurança comprova que é ela.",
 +  "onboardingProtectionOneTimeTitle": "Apenas na primeira inicialização",
 +  "onboardingProtectionOneTimeLine": "Disponível apenas agora. Para sua segurança, nenhum menu de conversas ocultas aparecerá nas configurações normais.",
 +  "onboardingProtectionDualPinTitle": "Dois PINs distintos",
@@ -679,15 +678,15 @@ index 56b18cd95..87caacc14 100644
 +  "onboardingProtectionSetupVault": "Configurar conversas ocultas"
  }
 diff --git a/mobile/lib/l10n/app_ru.arb b/mobile/lib/l10n/app_ru.arb
-index 81776273d..52a503796 100644
+index 6294c0ed3..ff476764c 100644
 --- a/mobile/lib/l10n/app_ru.arb
 +++ b/mobile/lib/l10n/app_ru.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Удерживай GIF в чате или во вкладке GIF, чтобы добавить его сюда.",
-   "gifFavMoveEarlier": "Переместить раньше",
-   "gifFavMoveLater": "Переместить позже",
--  "gifFavTileA11y": "Избранный GIF {number}"
-+  "gifFavTileA11y": "Избранный GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Вкл.: твой @name появляется, когда кто-то вводит его часть в поиске.",
+   "handleTakeBack": "Ты недавно его отпустил. Вернуть его можешь только ты.",
+   "contactWhoTheyAre": "Кто это",
+-  "contactWordsAreTheirs": "Три слова этого человека. Код безопасности подтверждает, что это он."
++  "contactWordsAreTheirs": "Три слова этого человека. Код безопасности подтверждает, что это он.",
 +  "onboardingProtectionOneTimeTitle": "Только при первом запуске",
 +  "onboardingProtectionOneTimeLine": "Доступно только сейчас. Для вашей безопасности в обычных настройках не будет пунктов для скрытых чатов.",
 +  "onboardingProtectionDualPinTitle": "Два разных PIN-кода",
@@ -696,15 +695,15 @@ index 81776273d..52a503796 100644
 +  "onboardingProtectionSetupVault": "Настроить скрытые чаты"
  }
 diff --git a/mobile/lib/l10n/app_tr.arb b/mobile/lib/l10n/app_tr.arb
-index f05b4744b..b7874512d 100644
+index 311881e98..99b593a5b 100644
 --- a/mobile/lib/l10n/app_tr.arb
 +++ b/mobile/lib/l10n/app_tr.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Buraya eklemek için bir sohbette ya da GIF’lerde bir GIF’e basılı tut.",
-   "gifFavMoveEarlier": "Öne al",
-   "gifFavMoveLater": "Arkaya al",
--  "gifFavTileA11y": "Favori GIF {number}"
-+  "gifFavTileA11y": "Favori GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Açık: biri aramada bir kısmını yazınca @name adın çıkar.",
+   "handleTakeBack": "Bunu yakın zamanda bıraktın. Sadece sen geri alabilirsin.",
+   "contactWhoTheyAre": "Kim olduğu",
+-  "contactWordsAreTheirs": "Üç kelimesi. Güvenlik numarası onun olduğunu kanıtlar."
++  "contactWordsAreTheirs": "Üç kelimesi. Güvenlik numarası onun olduğunu kanıtlar.",
 +  "onboardingProtectionOneTimeTitle": "Yalnızca ilk başlatmada",
 +  "onboardingProtectionOneTimeLine": "Yalnızca şimdi kullanılabilir. Güvenliğiniz için normal ayarlarda gizli sohbet menüsü görünmez.",
 +  "onboardingProtectionDualPinTitle": "İki ayrı PIN",
@@ -713,15 +712,15 @@ index f05b4744b..b7874512d 100644
 +  "onboardingProtectionSetupVault": "Gizli sohbetleri ayarla"
  }
 diff --git a/mobile/lib/l10n/app_uk.arb b/mobile/lib/l10n/app_uk.arb
-index 0137755e5..9f736a04e 100644
+index 1ce8cfbef..71274ef51 100644
 --- a/mobile/lib/l10n/app_uk.arb
 +++ b/mobile/lib/l10n/app_uk.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Утримуй GIF у чаті або у вкладці GIF, щоб додати його сюди.",
-   "gifFavMoveEarlier": "Перемістити раніше",
-   "gifFavMoveLater": "Перемістити пізніше",
--  "gifFavTileA11y": "Обраний GIF {number}"
-+  "gifFavTileA11y": "Обраний GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Увімк.: твій @name з’являється, коли хтось вводить його частину в пошуку.",
+   "handleTakeBack": "Ти нещодавно його відпустив. Повернути його можеш лише ти.",
+   "contactWhoTheyAre": "Хто це",
+-  "contactWordsAreTheirs": "Три слова цієї людини. Номер безпеки підтверджує, що це вона."
++  "contactWordsAreTheirs": "Три слова цієї людини. Номер безпеки підтверджує, що це вона.",
 +  "onboardingProtectionOneTimeTitle": "Лише під час першого запуску",
 +  "onboardingProtectionOneTimeLine": "Доступно лише зараз. Задля вашої безпеки у звичайних налаштуваннях не буде меню прихованих чатів.",
 +  "onboardingProtectionDualPinTitle": "Два окремих PIN-коди",
@@ -730,15 +729,15 @@ index 0137755e5..9f736a04e 100644
 +  "onboardingProtectionSetupVault": "Налаштувати приховані чати"
  }
 diff --git a/mobile/lib/l10n/app_vi.arb b/mobile/lib/l10n/app_vi.arb
-index cf1d2b550..16b2dc66e 100644
+index 360e791b3..b2f28c6f3 100644
 --- a/mobile/lib/l10n/app_vi.arb
 +++ b/mobile/lib/l10n/app_vi.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "Giữ một GIF trong cuộc trò chuyện hoặc trong GIF để thêm vào đây.",
-   "gifFavMoveEarlier": "Chuyển lên trước",
-   "gifFavMoveLater": "Chuyển ra sau",
--  "gifFavTileA11y": "GIF yêu thích {number}"
-+  "gifFavTileA11y": "GIF yêu thích {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "Bật: @name của bạn hiện ra khi ai đó gõ một phần của nó khi tìm kiếm.",
+   "handleTakeBack": "Bạn vừa bỏ nó gần đây. Chỉ bạn có thể lấy lại.",
+   "contactWhoTheyAre": "Họ là ai",
+-  "contactWordsAreTheirs": "Ba từ của họ. Số an toàn chứng minh đúng là họ."
++  "contactWordsAreTheirs": "Ba từ của họ. Số an toàn chứng minh đúng là họ.",
 +  "onboardingProtectionOneTimeTitle": "Chỉ khi thiết lập ban đầu",
 +  "onboardingProtectionOneTimeLine": "Chỉ khả dụng lúc này. Để bảo vệ bạn, không có menu cuộc trò chuyện ẩn trong cài đặt thông thường.",
 +  "onboardingProtectionDualPinTitle": "Hai mã PIN riêng biệt",
@@ -747,15 +746,15 @@ index cf1d2b550..16b2dc66e 100644
 +  "onboardingProtectionSetupVault": "Thiết lập cuộc trò chuyện ẩn"
  }
 diff --git a/mobile/lib/l10n/app_zh.arb b/mobile/lib/l10n/app_zh.arb
-index c908d1ba5..009022523 100644
+index 7d9ed1201..f0d4b3850 100644
 --- a/mobile/lib/l10n/app_zh.arb
 +++ b/mobile/lib/l10n/app_zh.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "在聊天或 GIF 中长按一个 GIF，即可添加到这里。",
-   "gifFavMoveEarlier": "前移",
-   "gifFavMoveLater": "后移",
--  "gifFavTileA11y": "收藏的 GIF {number}"
-+  "gifFavTileA11y": "收藏的 GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "开启：别人在搜索中输入其中一部分时，会出现你的 @name。",
+   "handleTakeBack": "你最近放弃了它。只有你能把它拿回来。",
+   "contactWhoTheyAre": "对方是谁",
+-  "contactWordsAreTheirs": "对方的三个词。安全码可以证明就是对方本人。"
++  "contactWordsAreTheirs": "对方的三个词。安全码可以证明就是对方本人。",
 +  "onboardingProtectionOneTimeTitle": "仅在首次设置时",
 +  "onboardingProtectionOneTimeLine": "仅在此时可用。为了您的安全，常规设置中不会显示任何隐藏聊天选项。",
 +  "onboardingProtectionDualPinTitle": "两个独立 PIN 码",
@@ -764,15 +763,15 @@ index c908d1ba5..009022523 100644
 +  "onboardingProtectionSetupVault": "设置隐藏聊天"
  }
 diff --git a/mobile/lib/l10n/app_zh_Hant.arb b/mobile/lib/l10n/app_zh_Hant.arb
-index 365d792fd..9d39527c3 100644
+index 305848780..55a6bfc92 100644
 --- a/mobile/lib/l10n/app_zh_Hant.arb
 +++ b/mobile/lib/l10n/app_zh_Hant.arb
-@@ -3310,5 +3310,11 @@
-   "gifFavEmptyLine": "在聊天或 GIF 中長按一個 GIF，即可加入這裡。",
-   "gifFavMoveEarlier": "往前移",
-   "gifFavMoveLater": "往後移",
--  "gifFavTileA11y": "收藏的 GIF {number}"
-+  "gifFavTileA11y": "收藏的 GIF {number}",
+@@ -3809,5 +3809,11 @@
+   "handleListOn": "開啟：別人在搜尋中輸入其中一部分時，會出現你的 @name。",
+   "handleTakeBack": "你最近放掉了它。只有你能把它拿回來。",
+   "contactWhoTheyAre": "對方是誰",
+-  "contactWordsAreTheirs": "對方的三個詞。安全碼可以證明就是對方本人。"
++  "contactWordsAreTheirs": "對方的三個詞。安全碼可以證明就是對方本人。",
 +  "onboardingProtectionOneTimeTitle": "僅在首次設定時",
 +  "onboardingProtectionOneTimeLine": "僅在目前可用。為了您的安全，常規設定中不會顯示任何隱藏聊天選項。",
 +  "onboardingProtectionDualPinTitle": "兩個獨立 PIN 碼",
@@ -781,7 +780,7 @@ index 365d792fd..9d39527c3 100644
 +  "onboardingProtectionSetupVault": "設定隱藏聊天"
  }
 diff --git a/mobile/lib/screens/onboarding_screen.dart b/mobile/lib/screens/onboarding_screen.dart
-index 8161dec41..b4d20129b 100644
+index ac109a789..00ea91e64 100644
 --- a/mobile/lib/screens/onboarding_screen.dart
 +++ b/mobile/lib/screens/onboarding_screen.dart
 @@ -11,7 +11,7 @@
@@ -791,9 +790,9 @@ index 8161dec41..b4d20129b 100644
 -import 'package:flutter/material.dart';
 +import 'package:flutter/material.dart' hide LockState;
  import 'package:flutter/services.dart';
+ import '../orientation.dart' show tabletSized;
  import '../widgets/press_scale.dart';
- import '../widgets/fit_column.dart';
-@@ -59,9 +59,21 @@ import 'helper_sheet.dart' show showHelperSheet;
+@@ -56,9 +56,20 @@ import 'helper_sheet.dart' show showHelperSheet;
  import '../desktop/desktop_mode.dart'
      show desktopRun, onDesktop, takeDeskLinkAtStart;
  import 'desk_run_section.dart';
@@ -802,11 +801,10 @@ index 8161dec41..b4d20129b 100644
 +import 'pin_flow_screen.dart' show PinFlowScreen, PinFlow, PinsHost;
  
  /// the onboarding's steps, by name: a step is never found by its place
--enum OnboardStep { welcome, identity, name, route, delivery, desk, invite }
+-enum OnboardStep { welcome, identity, route, delivery, desk, invite }
 +enum OnboardStep {
 +  welcome,
 +  identity,
-+  name,
 +  route,
 +  delivery,
 +  desk,
@@ -816,15 +814,15 @@ index 8161dec41..b4d20129b 100644
  
  /// the steps in order. the route comes before the way messages arrive:
  /// google push and the helper app need the private route. a phone picks how
-@@ -72,6 +84,7 @@ List<OnboardStep> onboardingSteps({bool desk = false}) => [
-   OnboardStep.name,
+@@ -68,6 +79,7 @@ List<OnboardStep> onboardingSteps({bool desk = false}) => [
+   OnboardStep.identity,
    OnboardStep.route,
    desk ? OnboardStep.desk : OnboardStep.delivery,
 +  OnboardStep.protection,
    OnboardStep.invite,
  ];
  
-@@ -215,6 +228,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
+@@ -210,6 +222,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
        ),
        OnboardStep.delivery => _DeliveryScreen(onContinue: _next),
        OnboardStep.desk => _DeskRunScreen(onContinue: _next),
@@ -836,7 +834,7 @@ index 8161dec41..b4d20129b 100644
        OnboardStep.invite => _InviteScreen(onComplete: widget.onComplete),
      };
    }
-@@ -1791,6 +1809,120 @@ class _DeskRunScreen extends StatelessWidget {
+@@ -1805,6 +1822,120 @@ class _DeskRunScreen extends StatelessWidget {
    }
  }
  
@@ -954,14 +952,14 @@ index 8161dec41..b4d20129b 100644
 +  }
 +}
 +
- // ---- 06 invite someone ----
+ // ---- 05 invite someone ----
  //
  // the link goes out in whatever messenger they already share: it opens
 diff --git a/mobile/lib/screens/pin_flow_screen.dart b/mobile/lib/screens/pin_flow_screen.dart
-index 212537784..62f3e3c5a 100644
+index 619487f63..bab2a4fb1 100644
 --- a/mobile/lib/screens/pin_flow_screen.dart
 +++ b/mobile/lib/screens/pin_flow_screen.dart
-@@ -147,7 +147,7 @@ class _PinFlowScreenState extends State<PinFlowScreen>
+@@ -166,7 +166,7 @@ class _PinFlowScreenState extends State<PinFlowScreen>
    bool get _restoring => _vault && widget.restoring;
    // no app lock yet: its pin comes first. a lock turned off in the decoy
    // counts as none, as it does everywhere else there
@@ -970,7 +968,7 @@ index 212537784..62f3e3c5a 100644
    // the flow that made a new vault, whose key goes however it ends
    bool get _setup => _vault && !widget.skipIntro && !widget.restoring;
    Color get _tint => _wipe
-@@ -357,7 +357,7 @@ class _PinFlowScreenState extends State<PinFlowScreen>
+@@ -397,7 +397,7 @@ class _PinFlowScreenState extends State<PinFlowScreen>
        }
        _first = '';
        HapticFeedback.lightImpact();
@@ -979,7 +977,7 @@ index 212537784..62f3e3c5a 100644
      } catch (e) {
        if (mounted) {
          await _rechoose(e is PinKeyBusy ? l10n.lockKeyBusy : l10n.flowNotSet);
-@@ -461,11 +461,14 @@ class _PinFlowScreenState extends State<PinFlowScreen>
+@@ -501,11 +501,14 @@ class _PinFlowScreenState extends State<PinFlowScreen>
        ],
        PinFlow.vault => [
          (Icons.visibility_off_outlined, l10n.flowVault1),
@@ -995,7 +993,7 @@ index 212537784..62f3e3c5a 100644
          (Icons.gavel_outlined, l10n.flowLawShown),
        ],
      };
-@@ -525,10 +528,10 @@ class _PinFlowScreenState extends State<PinFlowScreen>
+@@ -581,10 +584,10 @@ class _PinFlowScreenState extends State<PinFlowScreen>
          _button(l10n.commonContinue, () {
            HapticFeedback.selectionClick();
            _go(
