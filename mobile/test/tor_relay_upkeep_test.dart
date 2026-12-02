@@ -901,17 +901,17 @@ void main() {
       for (var i = 0; i < 170 && n < 0; i++) {
         if (kicked == null && log.contains('kick')) {
           kicked = i;
-          // every socket counted from the kick, the last done 100 s on
+          // every socket counted from the kick, the last done 70 s on
           eng.catchup = (3, 4);
         }
-        if (kicked != null && i == kicked + 100) eng.catchup = (0, 4);
+        if (kicked != null && i == kicked + 70) eng.catchup = (0, 4);
         at = at.add(const Duration(seconds: 1));
         await t.pump(const Duration(seconds: 1));
         if (n >= 0) done = i;
       }
       expect(n, isNot(-1), reason: '$err ${app.lastCheckHow}');
       expect(kicked, isNotNull, reason: app.lastCheckHow);
-      expect(done! - kicked!, greaterThanOrEqualTo(100));
+      expect(done! - kicked!, greaterThanOrEqualTo(70));
       expect(app.lastCheckHow, contains('"how":"ok"'));
     });
 
@@ -947,9 +947,9 @@ void main() {
         took = i;
       }
       expect(n, isNot(-1));
-      // the wait ends 120 s into the job and the tail follows: all of it by
-      // about 137, well before the job's stop at 170
-      expect(took + 40, lessThanOrEqualTo(137));
+      // the wait ends 90 s into the job and the tail follows: all of it by
+      // about 107, well before the job's stop at 120
+      expect(took + 40, lessThanOrEqualTo(107));
       expect(app.lastCheckHow, contains('"how":"ok_capped"'));
     });
 
@@ -1008,8 +1008,8 @@ void main() {
         took = i;
       }
       expect(n, 0);
-      // tor has until 90 s into the job
-      expect(took + 40, lessThanOrEqualTo(92));
+      // tor has until 60 s into the job
+      expect(took + 40, lessThanOrEqualTo(62));
       expect(log, isNot(contains('kick')));
     });
 

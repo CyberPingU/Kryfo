@@ -15,7 +15,7 @@ description: |
   - isolated archive (vault) with a dedicated PIN and automated uniform vault sealing for plausible deniability;
   - asynchronous push notifications via UnifiedPush (UP-Tor bridge and custom ntfy server);
   - zero-drop push delivery: continuous instant push registration by default (with an opt-in toggle in settings to re-enable upstream rest rotation; vault chats remain strictly excluded);
-  - hardened background execution: background JobService timeout shortened from 170s to 35s to prevent Android 14/15 JobScheduler ANRs and wakelock leaks;
+  - hardened background execution: background JobService timeout reduced from 170s to 120s with aligned Dart check-in budgets so Tor wake, relay catch-up, and Tor sleep finish cleanly without socket leaks or battery drain;
   - pure FOSS build, entirely free of Google Play Services and tracking libraries (if you prefer native FCM wake-up push, the `-play.apk` variant is downloadable directly from GitHub Releases via Obtainium);
   - independent Application ID (`work.dreadful.kryfo`) allowing side-by-side installation alongside official Kryfo without conflict.
 

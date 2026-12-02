@@ -55,9 +55,10 @@ class HaloPeriodicJobService : JobService() {
             // a knock owed to a job that was running goes once it has let go
             main.postDelayed({ JobSetup.knockJobsEnded(applicationContext) }, 1_000L)
         }
-        // Dreadful: reduce timeout from 170s to 35s so a stalled network/Tor drain releases
-        // the wakelock cleanly before Android JobScheduler times out (timeout-reg / ANR).
-        main.postDelayed(run.finish, if (staysOn) 60_000 else 35_000)
+        // Dreadful: reduce timeout from 170s to 120s so a stalled network/Tor drain releases
+        // the wakelock cleanly before Android JobScheduler times out (timeout-reg / ANR),
+        // while still leaving enough room for kCheck* budgets + _torSleep() to finish.
+        main.postDelayed(run.finish, if (staysOn) 60_000 else 120_000)
         // a knock from the helper app, or the timer
         val why = params?.extras?.getString("why") ?: "job"
         ask(engine, run, if (staysOn) 0 else 15, up, startedAt, why)

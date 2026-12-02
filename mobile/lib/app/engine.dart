@@ -1763,11 +1763,11 @@ const registryWait = Duration(seconds: 75);
 // a check-in's budget, in seconds from its job's start: tor carries by this,
 // the boot's listeners are up by this, the relays are kicked by this or not
 // at all, and their answers are waited for until this. the tail, about ten
-// seconds, and tor's sleep, six at most, follow. the job stops at 170
-const kCheckReadyBy = 90;
-const kCheckListenedBy = 95;
-const kCheckKickBy = 105;
-const kCheckLoopBy = 120;
+// seconds, and tor's sleep, six at most, follow. the job stops at 120
+const kCheckReadyBy = 60;
+const kCheckListenedBy = 65;
+const kCheckKickBy = 75;
+const kCheckLoopBy = 90;
 // less than this left before kCheckReadyBy, and tor is not woken at all
 const kCheckWakeLeast = Duration(seconds: 5);
 // a job older than this is someone else's clock

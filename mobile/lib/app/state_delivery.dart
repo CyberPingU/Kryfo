@@ -782,8 +782,8 @@ extension AppStateDelivery on AppState {
   set checkClockForTest(DateTime Function() c) => _checkClock = c;
 
   // [jobAt]: when the job began, which may be a while before this runs. the
-  // job is stopped 170 s after it began (HaloPeriodicJobService), and all of
-  // this, tor's sleep too, is over by about 137 s into it (kCheck*)
+  // job is stopped 120 s after it began (HaloPeriodicJobService), and all of
+  // this, tor's sleep too, is over by about 107 s into it (kCheck*)
   Future<int> checkIn({String why = 'job', DateTime? jobAt}) async {
     if (_checking) {
       // a knock while one runs is owed one more, once this one is done

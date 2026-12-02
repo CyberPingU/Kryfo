@@ -34,7 +34,7 @@ Compared to upstream Kryfo, this build introduces specific hardening measures, p
   - **Play (`-play.apk`)**: Native Google Play Services Push (FCM wake-up ping) routed through private self-hosted push gateway at `r.dreadful.work` (ensuring URLs remain under the 512-byte Tor/relay seal limit). Works reliably without battery drain or companion apps on Sandboxed Google Play (GrapheneOS) and standard Android.
 - **Zero-Drop Push Delivery & Battery Hardening**:
   - Adds a configurable **Push contact rotation** toggle in Settings -> Notifications (default: **OFF**). When disabled, 100% of ordinary contacts remain continuously registered to instant push notifications with near-zero background battery usage. Users seeking upstream's paranoia noise for isolated archive masking can re-enable it at will.
-  - Reduces fallback background `HaloPeriodicJobService` timeout from 170s to 35s to prevent Android 14/15 JobScheduler ANRs and wakelock timeouts (`timeout-reg`), allowing battery profile to run on standard "Optimized" without wakelock leaks.
+  - Reduces fallback background `HaloPeriodicJobService` timeout from 170s to 120s and aligns Dart `kCheck*` check-in budgets (`kCheckReadyBy=60s`, `kCheckLoopBy=90s`) so Tor wake, relay catch-up, and `_torSleep()` always finish cleanly before Android JobScheduler freezes the process.
 - **Automated CI & Reproducible Container Toolchain**:
   - Automatically checks and syncs upstream tags via GitHub Actions.
   - Dynamically applies all modular patches (`patches/*.patch`) on clean upstream checkouts.
