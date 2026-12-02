@@ -2,7 +2,7 @@ diff --git a/mobile/android/app/src/main/kotlin/app/kryfo/HaloPeriodicJobService
 index 3383627fc..fea2ec8cb 100644
 --- a/mobile/android/app/src/main/kotlin/app/kryfo/HaloPeriodicJobService.kt
 +++ b/mobile/android/app/src/main/kotlin/app/kryfo/HaloPeriodicJobService.kt
-@@ -55,11 +55,9 @@ class HaloPeriodicJobService : JobService() {
+@@ -55,11 +55,10 @@ class HaloPeriodicJobService : JobService() {
              // a knock owed to a job that was running goes once it has let go
              main.postDelayed({ JobSetup.knockJobsEnded(applicationContext) }, 1_000L)
          }

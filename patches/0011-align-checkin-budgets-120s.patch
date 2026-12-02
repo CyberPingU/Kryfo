@@ -1,0 +1,85 @@
+diff --git a/mobile/lib/app/engine.dart b/mobile/lib/app/engine.dart
+index 727794286..7a74219f9 100644
+--- a/mobile/lib/app/engine.dart
++++ b/mobile/lib/app/engine.dart
+@@ -1763,11 +1763,11 @@ const registryWait = Duration(seconds: 75);
+ // a check-in's budget, in seconds from its job's start: tor carries by this,
+ // the boot's listeners are up by this, the relays are kicked by this or not
+ // at all, and their answers are waited for until this. the tail, about ten
+-// seconds, and tor's sleep, six at most, follow. the job stops at 170
+-const kCheckReadyBy = 90;
+-const kCheckListenedBy = 95;
+-const kCheckKickBy = 105;
+-const kCheckLoopBy = 120;
++// seconds, and tor's sleep, six at most, follow. the job stops at 120
++const kCheckReadyBy = 60;
++const kCheckListenedBy = 65;
++const kCheckKickBy = 75;
++const kCheckLoopBy = 90;
+ // less than this left before kCheckReadyBy, and tor is not woken at all
+ const kCheckWakeLeast = Duration(seconds: 5);
+ // a job older than this is someone else's clock
+diff --git a/mobile/lib/app/state_delivery.dart b/mobile/lib/app/state_delivery.dart
+index 60e4ec146..dbdded98d 100644
+--- a/mobile/lib/app/state_delivery.dart
++++ b/mobile/lib/app/state_delivery.dart
+@@ -782,8 +782,8 @@ extension AppStateDelivery on AppState {
+   set checkClockForTest(DateTime Function() c) => _checkClock = c;
+ 
+   // [jobAt]: when the job began, which may be a while before this runs. the
+-  // job is stopped 170 s after it began (HaloPeriodicJobService), and all of
+-  // this, tor's sleep too, is over by about 137 s into it (kCheck*)
++  // job is stopped 120 s after it began (HaloPeriodicJobService), and all of
++  // this, tor's sleep too, is over by about 107 s into it (kCheck*)
+   Future<int> checkIn({String why = 'job', DateTime? jobAt}) async {
+     if (_checking) {
+       // a knock while one runs is owed one more, once this one is done
+diff --git a/mobile/test/tor_relay_upkeep_test.dart b/mobile/test/tor_relay_upkeep_test.dart
+index 1d303a6b5..0aa81ae0b 100644
+--- a/mobile/test/tor_relay_upkeep_test.dart
++++ b/mobile/test/tor_relay_upkeep_test.dart
+@@ -901,17 +901,17 @@ void main() {
+       for (var i = 0; i < 170 && n < 0; i++) {
+         if (kicked == null && log.contains('kick')) {
+           kicked = i;
+-          // every socket counted from the kick, the last done 100 s on
++          // every socket counted from the kick, the last done 70 s on
+           eng.catchup = (3, 4);
+         }
+-        if (kicked != null && i == kicked + 100) eng.catchup = (0, 4);
++        if (kicked != null && i == kicked + 70) eng.catchup = (0, 4);
+         at = at.add(const Duration(seconds: 1));
+         await t.pump(const Duration(seconds: 1));
+         if (n >= 0) done = i;
+       }
+       expect(n, isNot(-1), reason: '$err ${app.lastCheckHow}');
+       expect(kicked, isNotNull, reason: app.lastCheckHow);
+-      expect(done! - kicked!, greaterThanOrEqualTo(100));
++      expect(done! - kicked!, greaterThanOrEqualTo(70));
+       expect(app.lastCheckHow, contains('"how":"ok"'));
+     });
+ 
+@@ -947,9 +947,9 @@ void main() {
+         took = i;
+       }
+       expect(n, isNot(-1));
+-      // the wait ends 120 s into the job and the tail follows: all of it by
+-      // about 137, well before the job's stop at 170
+-      expect(took + 40, lessThanOrEqualTo(137));
++      // the wait ends 90 s into the job and the tail follows: all of it by
++      // about 107, well before the job's stop at 120
++      expect(took + 40, lessThanOrEqualTo(107));
+       expect(app.lastCheckHow, contains('"how":"ok_capped"'));
+     });
+ 
+@@ -1008,8 +1008,8 @@ void main() {
+         took = i;
+       }
+       expect(n, 0);
+-      // tor has until 90 s into the job
+-      expect(took + 40, lessThanOrEqualTo(92));
++      // tor has until 60 s into the job
++      expect(took + 40, lessThanOrEqualTo(62));
+       expect(log, isNot(contains('kick')));
+     });
+ 
