@@ -45,6 +45,29 @@ index 55c8d9830..b73b294c5 100644
      await letRestoredKeyGo(HaloContainer.everyday);
    });
    if (quiet) return;
+diff --git a/mobile/lib/l10n/app_am.arb b/mobile/lib/l10n/app_am.arb
+index 29e2445c1..fe691ade7 100644
+--- a/mobile/lib/l10n/app_am.arb
++++ b/mobile/lib/l10n/app_am.arb
+@@ -3870,10 +3870,13 @@
+   "handleTakeBack": "በቅርቡ ለቀቁት። መልሰው ሊወስዱት የሚችሉት እርስዎ ብቻ ነዎት።",
+   "contactWhoTheyAre": "ማን ናቸው",
+   "contactWordsAreTheirs": "ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።",
+-  "onboardingProtectionOneTimeTitle": "Initial setup only",
+-  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
+-  "onboardingProtectionDualPinTitle": "Dual PIN protection",
+-  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingProtectionOneTimeTitle": "Available during initial setup only",
++  "onboardingProtectionOneTimeLine": "Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.",
++  "onboardingProtectionDualPinTitle": "Secondary access PIN",
++  "onboardingProtectionDualPinLine": "Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.",
+   "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
+-  "onboardingProtectionSetupVault": "Set up hidden chats"
++  "onboardingProtectionSetupVault": "Set up isolated archive",
++  "onboardingProtectionHeadline": "Isolated archive",
++  "onboardingProtectionLead": "Optional separated space for dedicated conversations on this device.",
++  "onboardingProtectionIgnore": "Ignore"
+ }
 diff --git a/mobile/lib/l10n/app_ar.arb b/mobile/lib/l10n/app_ar.arb
 index 037935da7..d948a0d6b 100644
 --- a/mobile/lib/l10n/app_ar.arb
@@ -67,6 +90,29 @@ index 037935da7..d948a0d6b 100644
 +  "onboardingProtectionHeadline": "أرشيف معزول",
 +  "onboardingProtectionLead": "مساحة منفصلة اختيارية للمحادثات المخصصة على هذا الجهاز.",
 +  "onboardingProtectionIgnore": "تجاهل"
+ }
+diff --git a/mobile/lib/l10n/app_bn.arb b/mobile/lib/l10n/app_bn.arb
+index 1e02eb076..398ac883e 100644
+--- a/mobile/lib/l10n/app_bn.arb
++++ b/mobile/lib/l10n/app_bn.arb
+@@ -3870,10 +3870,13 @@
+   "handleTakeBack": "আপনি সম্প্রতি এটি ছেড়েছেন। শুধু আপনিই এটি ফিরিয়ে নিতে পারবেন।",
+   "contactWhoTheyAre": "ইনি কে",
+   "contactWordsAreTheirs": "এঁর তিনটি শব্দ। নিরাপত্তা নম্বর প্রমাণ করে যে ইনিই তিনি।",
+-  "onboardingProtectionOneTimeTitle": "Initial setup only",
+-  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
+-  "onboardingProtectionDualPinTitle": "Dual PIN protection",
+-  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingProtectionOneTimeTitle": "Available during initial setup only",
++  "onboardingProtectionOneTimeLine": "Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.",
++  "onboardingProtectionDualPinTitle": "Secondary access PIN",
++  "onboardingProtectionDualPinLine": "Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.",
+   "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
+-  "onboardingProtectionSetupVault": "Set up hidden chats"
++  "onboardingProtectionSetupVault": "Set up isolated archive",
++  "onboardingProtectionHeadline": "Isolated archive",
++  "onboardingProtectionLead": "Optional separated space for dedicated conversations on this device.",
++  "onboardingProtectionIgnore": "Ignore"
  }
 diff --git a/mobile/lib/l10n/app_de.arb b/mobile/lib/l10n/app_de.arb
 index 044dee878..d44401f1e 100644
@@ -298,6 +344,52 @@ index 78c1c228a..6d6386d08 100644
 +  "onboardingProtectionLead": "Spazio opzionale separato per conversazioni dedicate su questo dispositivo.",
 +  "onboardingProtectionIgnore": "Ignora"
  }
+diff --git a/mobile/lib/l10n/app_ja.arb b/mobile/lib/l10n/app_ja.arb
+index 7301b8ecc..83885e004 100644
+--- a/mobile/lib/l10n/app_ja.arb
++++ b/mobile/lib/l10n/app_ja.arb
+@@ -3870,10 +3870,13 @@
+   "handleTakeBack": "最近手放した名前です。取り戻せるのはあなただけです。",
+   "contactWhoTheyAre": "この人について",
+   "contactWordsAreTheirs": "この人の3つの単語。安全番号で本人であることを確かめられます。",
+-  "onboardingProtectionOneTimeTitle": "Initial setup only",
+-  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
+-  "onboardingProtectionDualPinTitle": "Dual PIN protection",
+-  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingProtectionOneTimeTitle": "Available during initial setup only",
++  "onboardingProtectionOneTimeLine": "Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.",
++  "onboardingProtectionDualPinTitle": "Secondary access PIN",
++  "onboardingProtectionDualPinLine": "Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.",
+   "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
+-  "onboardingProtectionSetupVault": "Set up hidden chats"
++  "onboardingProtectionSetupVault": "Set up isolated archive",
++  "onboardingProtectionHeadline": "Isolated archive",
++  "onboardingProtectionLead": "Optional separated space for dedicated conversations on this device.",
++  "onboardingProtectionIgnore": "Ignore"
+ }
+diff --git a/mobile/lib/l10n/app_ko.arb b/mobile/lib/l10n/app_ko.arb
+index bea017a54..c893ce482 100644
+--- a/mobile/lib/l10n/app_ko.arb
++++ b/mobile/lib/l10n/app_ko.arb
+@@ -3870,10 +3870,13 @@
+   "handleTakeBack": "최근에 놓아준 이름이에요. 되찾을 수 있는 건 나뿐이에요.",
+   "contactWhoTheyAre": "이 사람은",
+   "contactWordsAreTheirs": "이 사람의 세 단어. 안전 번호로 본인임을 확인할 수 있습니다.",
+-  "onboardingProtectionOneTimeTitle": "Initial setup only",
+-  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
+-  "onboardingProtectionDualPinTitle": "Dual PIN protection",
+-  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingProtectionOneTimeTitle": "Available during initial setup only",
++  "onboardingProtectionOneTimeLine": "Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.",
++  "onboardingProtectionDualPinTitle": "Secondary access PIN",
++  "onboardingProtectionDualPinLine": "Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.",
+   "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
+-  "onboardingProtectionSetupVault": "Set up hidden chats"
++  "onboardingProtectionSetupVault": "Set up isolated archive",
++  "onboardingProtectionHeadline": "Isolated archive",
++  "onboardingProtectionLead": "Optional separated space for dedicated conversations on this device.",
++  "onboardingProtectionIgnore": "Ignore"
+ }
 diff --git a/mobile/lib/l10n/app_localizations.dart b/mobile/lib/l10n/app_localizations.dart
 index f49e9d325..cee559ce6 100644
 --- a/mobile/lib/l10n/app_localizations.dart
@@ -361,6 +453,45 @@ index f49e9d325..cee559ce6 100644
 -  String get onboardingProtectionSetupVault;
 -
  }
+diff --git a/mobile/lib/l10n/app_localizations_am.dart b/mobile/lib/l10n/app_localizations_am.dart
+index ad82d94d8..384e7bac0 100644
+--- a/mobile/lib/l10n/app_localizations_am.dart
++++ b/mobile/lib/l10n/app_localizations_am.dart
+@@ -13383,20 +13383,29 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get contactWordsAreTheirs => 'ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።';
+ 
+   @override
+-  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++  String get onboardingProtectionOneTimeTitle => 'Available during initial setup only';
+ 
+   @override
+-  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++  String get onboardingProtectionOneTimeLine => 'Setting up an isolated archive is only available during this initial phase. If you tap "Ignore", the archive will not be configured and cannot be accessed on this device.';
+ 
+   @override
+-  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++  String get onboardingProtectionDualPinTitle => 'Secondary access PIN';
+ 
+   @override
+-  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++  String get onboardingProtectionDualPinLine => 'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.';
+ 
+   @override
+   String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
+ 
+   @override
+-  String get onboardingProtectionSetupVault => 'Set up hidden chats';
++  String get onboardingProtectionSetupVault => 'Set up isolated archive';
++
++  @override
++  String get onboardingProtectionHeadline => 'Isolated archive';
++
++  @override
++  String get onboardingProtectionLead => 'Optional separated space for dedicated conversations on this device.';
++
++  @override
++  String get onboardingProtectionIgnore => 'Ignore';
+ }
 diff --git a/mobile/lib/l10n/app_localizations_ar.dart b/mobile/lib/l10n/app_localizations_ar.dart
 index 55119e0c4..532d88baa 100644
 --- a/mobile/lib/l10n/app_localizations_ar.dart
@@ -400,6 +531,45 @@ index 55119e0c4..532d88baa 100644
 +  String get onboardingProtectionSetupVault => "إعداد أرشيف معزول";
 +  @override
 +  String get onboardingProtectionIgnore => "تجاهل";
+ }
+diff --git a/mobile/lib/l10n/app_localizations_bn.dart b/mobile/lib/l10n/app_localizations_bn.dart
+index e6d1ce6ed..c11c21bc5 100644
+--- a/mobile/lib/l10n/app_localizations_bn.dart
++++ b/mobile/lib/l10n/app_localizations_bn.dart
+@@ -13383,20 +13383,29 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get contactWordsAreTheirs => 'এঁর তিনটি শব্দ। নিরাপত্তা নম্বর প্রমাণ করে যে ইনিই তিনি।';
+ 
+   @override
+-  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++  String get onboardingProtectionOneTimeTitle => 'Available during initial setup only';
+ 
+   @override
+-  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++  String get onboardingProtectionOneTimeLine => 'Setting up an isolated archive is only available during this initial phase. If you tap "Ignore", the archive will not be configured and cannot be accessed on this device.';
+ 
+   @override
+-  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++  String get onboardingProtectionDualPinTitle => 'Secondary access PIN';
+ 
+   @override
+-  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++  String get onboardingProtectionDualPinLine => 'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.';
+ 
+   @override
+   String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
+ 
+   @override
+-  String get onboardingProtectionSetupVault => 'Set up hidden chats';
++  String get onboardingProtectionSetupVault => 'Set up isolated archive';
++
++  @override
++  String get onboardingProtectionHeadline => 'Isolated archive';
++
++  @override
++  String get onboardingProtectionLead => 'Optional separated space for dedicated conversations on this device.';
++
++  @override
++  String get onboardingProtectionIgnore => 'Ignore';
  }
 diff --git a/mobile/lib/l10n/app_localizations_de.dart b/mobile/lib/l10n/app_localizations_de.dart
 index d6ee8ccec..54500014b 100644
@@ -718,6 +888,123 @@ index 1731daedc..0f8e0f1fd 100644
 +  @override
 +  String get onboardingProtectionIgnore => "Ignora";
  }
+diff --git a/mobile/lib/l10n/app_localizations_ja.dart b/mobile/lib/l10n/app_localizations_ja.dart
+index b5f7a2cd8..b0bc68e57 100644
+--- a/mobile/lib/l10n/app_localizations_ja.dart
++++ b/mobile/lib/l10n/app_localizations_ja.dart
+@@ -13311,20 +13311,29 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get contactWordsAreTheirs => 'この人の3つの単語。安全番号で本人であることを確かめられます。';
+ 
+   @override
+-  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++  String get onboardingProtectionOneTimeTitle => 'Available during initial setup only';
+ 
+   @override
+-  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++  String get onboardingProtectionOneTimeLine => 'Setting up an isolated archive is only available during this initial phase. If you tap "Ignore", the archive will not be configured and cannot be accessed on this device.';
+ 
+   @override
+-  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++  String get onboardingProtectionDualPinTitle => 'Secondary access PIN';
+ 
+   @override
+-  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++  String get onboardingProtectionDualPinLine => 'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.';
+ 
+   @override
+   String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
+ 
+   @override
+-  String get onboardingProtectionSetupVault => 'Set up hidden chats';
++  String get onboardingProtectionSetupVault => 'Set up isolated archive';
++
++  @override
++  String get onboardingProtectionHeadline => 'Isolated archive';
++
++  @override
++  String get onboardingProtectionLead => 'Optional separated space for dedicated conversations on this device.';
++
++  @override
++  String get onboardingProtectionIgnore => 'Ignore';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_ko.dart b/mobile/lib/l10n/app_localizations_ko.dart
+index 7c029a78d..9b9b17c22 100644
+--- a/mobile/lib/l10n/app_localizations_ko.dart
++++ b/mobile/lib/l10n/app_localizations_ko.dart
+@@ -13311,20 +13311,29 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get contactWordsAreTheirs => '이 사람의 세 단어. 안전 번호로 본인임을 확인할 수 있습니다.';
+ 
+   @override
+-  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++  String get onboardingProtectionOneTimeTitle => 'Available during initial setup only';
+ 
+   @override
+-  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++  String get onboardingProtectionOneTimeLine => 'Setting up an isolated archive is only available during this initial phase. If you tap "Ignore", the archive will not be configured and cannot be accessed on this device.';
+ 
+   @override
+-  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++  String get onboardingProtectionDualPinTitle => 'Secondary access PIN';
+ 
+   @override
+-  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++  String get onboardingProtectionDualPinLine => 'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.';
+ 
+   @override
+   String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
+ 
+   @override
+-  String get onboardingProtectionSetupVault => 'Set up hidden chats';
++  String get onboardingProtectionSetupVault => 'Set up isolated archive';
++
++  @override
++  String get onboardingProtectionHeadline => 'Isolated archive';
++
++  @override
++  String get onboardingProtectionLead => 'Optional separated space for dedicated conversations on this device.';
++
++  @override
++  String get onboardingProtectionIgnore => 'Ignore';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_my.dart b/mobile/lib/l10n/app_localizations_my.dart
+index 1d839bf4b..56f71b235 100644
+--- a/mobile/lib/l10n/app_localizations_my.dart
++++ b/mobile/lib/l10n/app_localizations_my.dart
+@@ -13320,20 +13320,29 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get contactWordsAreTheirs => 'သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။';
+ 
+   @override
+-  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++  String get onboardingProtectionOneTimeTitle => 'Available during initial setup only';
+ 
+   @override
+-  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++  String get onboardingProtectionOneTimeLine => 'Setting up an isolated archive is only available during this initial phase. If you tap "Ignore", the archive will not be configured and cannot be accessed on this device.';
+ 
+   @override
+-  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++  String get onboardingProtectionDualPinTitle => 'Secondary access PIN';
+ 
+   @override
+-  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++  String get onboardingProtectionDualPinLine => 'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.';
+ 
+   @override
+   String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
+ 
+   @override
+-  String get onboardingProtectionSetupVault => 'Set up hidden chats';
++  String get onboardingProtectionSetupVault => 'Set up isolated archive';
++
++  @override
++  String get onboardingProtectionHeadline => 'Isolated archive';
++
++  @override
++  String get onboardingProtectionLead => 'Optional separated space for dedicated conversations on this device.';
++
++  @override
++  String get onboardingProtectionIgnore => 'Ignore';
+ }
 diff --git a/mobile/lib/l10n/app_localizations_pl.dart b/mobile/lib/l10n/app_localizations_pl.dart
 index 73966a237..556ad75b8 100644
 --- a/mobile/lib/l10n/app_localizations_pl.dart
@@ -918,6 +1205,45 @@ index b554fa445..cca4f04f0 100644
 +  @override
 +  String get onboardingProtectionIgnore => "Ігнорувати";
  }
+diff --git a/mobile/lib/l10n/app_localizations_ur.dart b/mobile/lib/l10n/app_localizations_ur.dart
+index 20f895154..80d4947c2 100644
+--- a/mobile/lib/l10n/app_localizations_ur.dart
++++ b/mobile/lib/l10n/app_localizations_ur.dart
+@@ -13383,20 +13383,29 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get contactWordsAreTheirs => 'ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔';
+ 
+   @override
+-  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++  String get onboardingProtectionOneTimeTitle => 'Available during initial setup only';
+ 
+   @override
+-  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++  String get onboardingProtectionOneTimeLine => 'Setting up an isolated archive is only available during this initial phase. If you tap "Ignore", the archive will not be configured and cannot be accessed on this device.';
+ 
+   @override
+-  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++  String get onboardingProtectionDualPinTitle => 'Secondary access PIN';
+ 
+   @override
+-  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++  String get onboardingProtectionDualPinLine => 'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.';
+ 
+   @override
+   String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
+ 
+   @override
+-  String get onboardingProtectionSetupVault => 'Set up hidden chats';
++  String get onboardingProtectionSetupVault => 'Set up isolated archive';
++
++  @override
++  String get onboardingProtectionHeadline => 'Isolated archive';
++
++  @override
++  String get onboardingProtectionLead => 'Optional separated space for dedicated conversations on this device.';
++
++  @override
++  String get onboardingProtectionIgnore => 'Ignore';
+ }
 diff --git a/mobile/lib/l10n/app_localizations_vi.dart b/mobile/lib/l10n/app_localizations_vi.dart
 index 29f85b8f0..107d68452 100644
 --- a/mobile/lib/l10n/app_localizations_vi.dart
@@ -1036,6 +1362,29 @@ index 8ceb9d33b..2847b3bc1 100644
 -  String get onboardingProtectionSetupVault => "設定隱藏聊天";
 +  String get onboardingProtectionIgnore => "忽略";
  }
+diff --git a/mobile/lib/l10n/app_my.arb b/mobile/lib/l10n/app_my.arb
+index b664ed264..36137fb08 100644
+--- a/mobile/lib/l10n/app_my.arb
++++ b/mobile/lib/l10n/app_my.arb
+@@ -3870,10 +3870,13 @@
+   "handleTakeBack": "မကြာသေးမီက ၎င်းကို စွန့်လွှတ်ခဲ့သည်။ သင်သာ ပြန်ယူနိုင်သည်။",
+   "contactWhoTheyAre": "ဘယ်သူလဲ",
+   "contactWordsAreTheirs": "သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။",
+-  "onboardingProtectionOneTimeTitle": "Initial setup only",
+-  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
+-  "onboardingProtectionDualPinTitle": "Dual PIN protection",
+-  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingProtectionOneTimeTitle": "Available during initial setup only",
++  "onboardingProtectionOneTimeLine": "Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.",
++  "onboardingProtectionDualPinTitle": "Secondary access PIN",
++  "onboardingProtectionDualPinLine": "Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.",
+   "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
+-  "onboardingProtectionSetupVault": "Set up hidden chats"
++  "onboardingProtectionSetupVault": "Set up isolated archive",
++  "onboardingProtectionHeadline": "Isolated archive",
++  "onboardingProtectionLead": "Optional separated space for dedicated conversations on this device.",
++  "onboardingProtectionIgnore": "Ignore"
+ }
 diff --git a/mobile/lib/l10n/app_pl.arb b/mobile/lib/l10n/app_pl.arb
 index 1d0154a10..a9e597a85 100644
 --- a/mobile/lib/l10n/app_pl.arb
@@ -1150,6 +1499,29 @@ index 71274ef51..0c4933293 100644
 +  "onboardingProtectionHeadline": "Ізольований архів",
 +  "onboardingProtectionLead": "Додатковий окремий простір для спеціальних розмов на цьому пристрої.",
 +  "onboardingProtectionIgnore": "Ігнорувати"
+ }
+diff --git a/mobile/lib/l10n/app_ur.arb b/mobile/lib/l10n/app_ur.arb
+index d822bb179..a0d39bf3c 100644
+--- a/mobile/lib/l10n/app_ur.arb
++++ b/mobile/lib/l10n/app_ur.arb
+@@ -3870,10 +3870,13 @@
+   "handleTakeBack": "آپ نے حال ہی میں اسے چھوڑا ہے۔ صرف آپ اسے واپس لے سکتے ہیں۔",
+   "contactWhoTheyAre": "یہ کون ہیں",
+   "contactWordsAreTheirs": "ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔",
+-  "onboardingProtectionOneTimeTitle": "Initial setup only",
+-  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
+-  "onboardingProtectionDualPinTitle": "Dual PIN protection",
+-  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingProtectionOneTimeTitle": "Available during initial setup only",
++  "onboardingProtectionOneTimeLine": "Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.",
++  "onboardingProtectionDualPinTitle": "Secondary access PIN",
++  "onboardingProtectionDualPinLine": "Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.",
+   "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
+-  "onboardingProtectionSetupVault": "Set up hidden chats"
++  "onboardingProtectionSetupVault": "Set up isolated archive",
++  "onboardingProtectionHeadline": "Isolated archive",
++  "onboardingProtectionLead": "Optional separated space for dedicated conversations on this device.",
++  "onboardingProtectionIgnore": "Ignore"
  }
 diff --git a/mobile/lib/l10n/app_vi.arb b/mobile/lib/l10n/app_vi.arb
 index b2f28c6f3..7cfb98637 100644

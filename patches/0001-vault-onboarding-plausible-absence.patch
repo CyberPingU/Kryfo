@@ -1,3 +1,20 @@
+diff --git a/mobile/lib/l10n/app_am.arb b/mobile/lib/l10n/app_am.arb
+index 4b6a20e80..29e2445c1 100644
+--- a/mobile/lib/l10n/app_am.arb
++++ b/mobile/lib/l10n/app_am.arb
+@@ -3869,5 +3869,11 @@
+   "handleListOn": "በርቷል፦ በፍለጋ ውስጥ ከፊሉን ሲጽፉ @nameዎ ይታያል።",
+   "handleTakeBack": "በቅርቡ ለቀቁት። መልሰው ሊወስዱት የሚችሉት እርስዎ ብቻ ነዎት።",
+   "contactWhoTheyAre": "ማን ናቸው",
+-  "contactWordsAreTheirs": "ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።"
++  "contactWordsAreTheirs": "ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።",
++  "onboardingProtectionOneTimeTitle": "Initial setup only",
++  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
++  "onboardingProtectionDualPinTitle": "Dual PIN protection",
++  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
++  "onboardingProtectionSetupVault": "Set up hidden chats"
+ }
 diff --git a/mobile/lib/l10n/app_ar.arb b/mobile/lib/l10n/app_ar.arb
 index 5b44ecd2f..037935da7 100644
 --- a/mobile/lib/l10n/app_ar.arb
@@ -14,6 +31,23 @@ index 5b44ecd2f..037935da7 100644
 +  "onboardingProtectionDualPinLine": "يفتح رمز PIN الرئيسي (٤ أرقام فأكثر) المحادثات العادية. يفتح الرمز السري (٦ أرقام فأكثر) المحادثات المخفية.",
 +  "onboardingAppLockMandatoryLine": "قفل التطبيق مطلوب لحماية محادثاتك على هذا الجهاز.",
 +  "onboardingProtectionSetupVault": "إعداد المحادثات المخفية"
+ }
+diff --git a/mobile/lib/l10n/app_bn.arb b/mobile/lib/l10n/app_bn.arb
+index 8248291ce..1e02eb076 100644
+--- a/mobile/lib/l10n/app_bn.arb
++++ b/mobile/lib/l10n/app_bn.arb
+@@ -3869,5 +3869,11 @@
+   "handleListOn": "চালু: সার্চে কেউ এর অংশ লিখলে আপনার @name দেখা যাবে।",
+   "handleTakeBack": "আপনি সম্প্রতি এটি ছেড়েছেন। শুধু আপনিই এটি ফিরিয়ে নিতে পারবেন।",
+   "contactWhoTheyAre": "ইনি কে",
+-  "contactWordsAreTheirs": "এঁর তিনটি শব্দ। নিরাপত্তা নম্বর প্রমাণ করে যে ইনিই তিনি।"
++  "contactWordsAreTheirs": "এঁর তিনটি শব্দ। নিরাপত্তা নম্বর প্রমাণ করে যে ইনিই তিনি।",
++  "onboardingProtectionOneTimeTitle": "Initial setup only",
++  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
++  "onboardingProtectionDualPinTitle": "Dual PIN protection",
++  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
++  "onboardingProtectionSetupVault": "Set up hidden chats"
  }
 diff --git a/mobile/lib/l10n/app_de.arb b/mobile/lib/l10n/app_de.arb
 index 299f6bd85..044dee878 100644
@@ -163,6 +197,40 @@ index ae5bd325a..78c1c228a 100644
 +  "onboardingAppLockMandatoryLine": "Il codice di blocco è obbligatorio per proteggere le tue conversazioni su questo dispositivo.",
 +  "onboardingProtectionSetupVault": "Configura chat nascoste"
  }
+diff --git a/mobile/lib/l10n/app_ja.arb b/mobile/lib/l10n/app_ja.arb
+index bd1ae8958..7301b8ecc 100644
+--- a/mobile/lib/l10n/app_ja.arb
++++ b/mobile/lib/l10n/app_ja.arb
+@@ -3869,5 +3869,11 @@
+   "handleListOn": "オン：検索で一部を入力すると、あなたの@nameが表示されます。",
+   "handleTakeBack": "最近手放した名前です。取り戻せるのはあなただけです。",
+   "contactWhoTheyAre": "この人について",
+-  "contactWordsAreTheirs": "この人の3つの単語。安全番号で本人であることを確かめられます。"
++  "contactWordsAreTheirs": "この人の3つの単語。安全番号で本人であることを確かめられます。",
++  "onboardingProtectionOneTimeTitle": "Initial setup only",
++  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
++  "onboardingProtectionDualPinTitle": "Dual PIN protection",
++  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
++  "onboardingProtectionSetupVault": "Set up hidden chats"
+ }
+diff --git a/mobile/lib/l10n/app_ko.arb b/mobile/lib/l10n/app_ko.arb
+index b516a9d40..bea017a54 100644
+--- a/mobile/lib/l10n/app_ko.arb
++++ b/mobile/lib/l10n/app_ko.arb
+@@ -3869,5 +3869,11 @@
+   "handleListOn": "켬: 검색에서 일부만 입력해도 내 @name이 나타나요.",
+   "handleTakeBack": "최근에 놓아준 이름이에요. 되찾을 수 있는 건 나뿐이에요.",
+   "contactWhoTheyAre": "이 사람은",
+-  "contactWordsAreTheirs": "이 사람의 세 단어. 안전 번호로 본인임을 확인할 수 있습니다."
++  "contactWordsAreTheirs": "이 사람의 세 단어. 안전 번호로 본인임을 확인할 수 있습니다.",
++  "onboardingProtectionOneTimeTitle": "Initial setup only",
++  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
++  "onboardingProtectionDualPinTitle": "Dual PIN protection",
++  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
++  "onboardingProtectionSetupVault": "Set up hidden chats"
+ }
 diff --git a/mobile/lib/l10n/app_localizations.dart b/mobile/lib/l10n/app_localizations.dart
 index 02ad9f349..f49e9d325 100644
 --- a/mobile/lib/l10n/app_localizations.dart
@@ -201,6 +269,33 @@ index 02ad9f349..f49e9d325 100644
 +  String get onboardingProtectionSetupVault;
 +
  }
+diff --git a/mobile/lib/l10n/app_localizations_am.dart b/mobile/lib/l10n/app_localizations_am.dart
+index 9572cde86..ad82d94d8 100644
+--- a/mobile/lib/l10n/app_localizations_am.dart
++++ b/mobile/lib/l10n/app_localizations_am.dart
+@@ -13381,4 +13381,22 @@ class AppLocalizationsAm extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'ሶስቱ ቃላቸው። የደህንነት ቁጥሩ እነሱ መሆናቸውን ያረጋግጣል።';
++
++  @override
++  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++
++  @override
++  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++
++  @override
++  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++
++  @override
++  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++
++  @override
++  String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
++
++  @override
++  String get onboardingProtectionSetupVault => 'Set up hidden chats';
+ }
 diff --git a/mobile/lib/l10n/app_localizations_ar.dart b/mobile/lib/l10n/app_localizations_ar.dart
 index 8d18420ba..55119e0c4 100644
 --- a/mobile/lib/l10n/app_localizations_ar.dart
@@ -226,6 +321,33 @@ index 8d18420ba..55119e0c4 100644
 +
 +  @override
 +  String get onboardingProtectionSetupVault => "إعداد المحادثات المخفية";
+ }
+diff --git a/mobile/lib/l10n/app_localizations_bn.dart b/mobile/lib/l10n/app_localizations_bn.dart
+index ba1d4f4f8..e6d1ce6ed 100644
+--- a/mobile/lib/l10n/app_localizations_bn.dart
++++ b/mobile/lib/l10n/app_localizations_bn.dart
+@@ -13381,4 +13381,22 @@ class AppLocalizationsBn extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'এঁর তিনটি শব্দ। নিরাপত্তা নম্বর প্রমাণ করে যে ইনিই তিনি।';
++
++  @override
++  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++
++  @override
++  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++
++  @override
++  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++
++  @override
++  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++
++  @override
++  String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
++
++  @override
++  String get onboardingProtectionSetupVault => 'Set up hidden chats';
  }
 diff --git a/mobile/lib/l10n/app_localizations_de.dart b/mobile/lib/l10n/app_localizations_de.dart
 index 9796eac02..d6ee8ccec 100644
@@ -435,6 +557,87 @@ index f349df213..1731daedc 100644
 +  @override
 +  String get onboardingProtectionSetupVault => "Configura chat nascoste";
  }
+diff --git a/mobile/lib/l10n/app_localizations_ja.dart b/mobile/lib/l10n/app_localizations_ja.dart
+index 09346802f..b5f7a2cd8 100644
+--- a/mobile/lib/l10n/app_localizations_ja.dart
++++ b/mobile/lib/l10n/app_localizations_ja.dart
+@@ -13309,4 +13309,22 @@ class AppLocalizationsJa extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'この人の3つの単語。安全番号で本人であることを確かめられます。';
++
++  @override
++  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++
++  @override
++  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++
++  @override
++  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++
++  @override
++  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++
++  @override
++  String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
++
++  @override
++  String get onboardingProtectionSetupVault => 'Set up hidden chats';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_ko.dart b/mobile/lib/l10n/app_localizations_ko.dart
+index 66cbf96ed..7c029a78d 100644
+--- a/mobile/lib/l10n/app_localizations_ko.dart
++++ b/mobile/lib/l10n/app_localizations_ko.dart
+@@ -13309,4 +13309,22 @@ class AppLocalizationsKo extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => '이 사람의 세 단어. 안전 번호로 본인임을 확인할 수 있습니다.';
++
++  @override
++  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++
++  @override
++  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++
++  @override
++  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++
++  @override
++  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++
++  @override
++  String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
++
++  @override
++  String get onboardingProtectionSetupVault => 'Set up hidden chats';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_my.dart b/mobile/lib/l10n/app_localizations_my.dart
+index df74371da..1d839bf4b 100644
+--- a/mobile/lib/l10n/app_localizations_my.dart
++++ b/mobile/lib/l10n/app_localizations_my.dart
+@@ -13318,4 +13318,22 @@ class AppLocalizationsMy extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။';
++
++  @override
++  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++
++  @override
++  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++
++  @override
++  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++
++  @override
++  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++
++  @override
++  String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
++
++  @override
++  String get onboardingProtectionSetupVault => 'Set up hidden chats';
+ }
 diff --git a/mobile/lib/l10n/app_localizations_pl.dart b/mobile/lib/l10n/app_localizations_pl.dart
 index 645a4d562..73966a237 100644
 --- a/mobile/lib/l10n/app_localizations_pl.dart
@@ -565,6 +768,33 @@ index b2ef076dd..b554fa445 100644
 +  @override
 +  String get onboardingProtectionSetupVault => "Налаштувати приховані чати";
  }
+diff --git a/mobile/lib/l10n/app_localizations_ur.dart b/mobile/lib/l10n/app_localizations_ur.dart
+index aa590746a..20f895154 100644
+--- a/mobile/lib/l10n/app_localizations_ur.dart
++++ b/mobile/lib/l10n/app_localizations_ur.dart
+@@ -13381,4 +13381,22 @@ class AppLocalizationsUr extends AppLocalizations {
+ 
+   @override
+   String get contactWordsAreTheirs => 'ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔';
++
++  @override
++  String get onboardingProtectionOneTimeTitle => 'Initial setup only';
++
++  @override
++  String get onboardingProtectionOneTimeLine => 'This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.';
++
++  @override
++  String get onboardingProtectionDualPinTitle => 'Dual PIN protection';
++
++  @override
++  String get onboardingProtectionDualPinLine => 'Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.';
++
++  @override
++  String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
++
++  @override
++  String get onboardingProtectionSetupVault => 'Set up hidden chats';
+ }
 diff --git a/mobile/lib/l10n/app_localizations_vi.dart b/mobile/lib/l10n/app_localizations_vi.dart
 index 85b479f43..29f85b8f0 100644
 --- a/mobile/lib/l10n/app_localizations_vi.dart
@@ -642,6 +872,23 @@ index 3f05b437b..8ceb9d33b 100644
 +
 +  @override
 +  String get onboardingProtectionSetupVault => "設定隱藏聊天";
+ }
+diff --git a/mobile/lib/l10n/app_my.arb b/mobile/lib/l10n/app_my.arb
+index 847decb52..b664ed264 100644
+--- a/mobile/lib/l10n/app_my.arb
++++ b/mobile/lib/l10n/app_my.arb
+@@ -3869,5 +3869,11 @@
+   "handleListOn": "ဖွင့်: ရှာဖွေရာတွင် တစ်စိတ်တစ်ပိုင်း ရိုက်သောအခါ သင့် @name ပေါ်လာမည်။",
+   "handleTakeBack": "မကြာသေးမီက ၎င်းကို စွန့်လွှတ်ခဲ့သည်။ သင်သာ ပြန်ယူနိုင်သည်။",
+   "contactWhoTheyAre": "ဘယ်သူလဲ",
+-  "contactWordsAreTheirs": "သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။"
++  "contactWordsAreTheirs": "သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။",
++  "onboardingProtectionOneTimeTitle": "Initial setup only",
++  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
++  "onboardingProtectionDualPinTitle": "Dual PIN protection",
++  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
++  "onboardingProtectionSetupVault": "Set up hidden chats"
  }
 diff --git a/mobile/lib/l10n/app_pl.arb b/mobile/lib/l10n/app_pl.arb
 index bc56dcae5..1d0154a10 100644
@@ -727,6 +974,23 @@ index 1ce8cfbef..71274ef51 100644
 +  "onboardingProtectionDualPinLine": "Основний PIN (від 4 цифр) відкриває звичайні чати. Секретний PIN (від 6 цифр) розблоковує приховані чати.",
 +  "onboardingAppLockMandatoryLine": "Блокування застосунку обов'язкове для захисту ваших чатів на цьому пристрої.",
 +  "onboardingProtectionSetupVault": "Налаштувати приховані чати"
+ }
+diff --git a/mobile/lib/l10n/app_ur.arb b/mobile/lib/l10n/app_ur.arb
+index 6d3859ae1..d822bb179 100644
+--- a/mobile/lib/l10n/app_ur.arb
++++ b/mobile/lib/l10n/app_ur.arb
+@@ -3869,5 +3869,11 @@
+   "handleListOn": "آن: سرچ میں کوئی اس کا حصہ ٹائپ کرے تو آپ کا ‎@name نظر آتا ہے۔",
+   "handleTakeBack": "آپ نے حال ہی میں اسے چھوڑا ہے۔ صرف آپ اسے واپس لے سکتے ہیں۔",
+   "contactWhoTheyAre": "یہ کون ہیں",
+-  "contactWordsAreTheirs": "ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔"
++  "contactWordsAreTheirs": "ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔",
++  "onboardingProtectionOneTimeTitle": "Initial setup only",
++  "onboardingProtectionOneTimeLine": "This is only available during setup. For your safety, no hidden chat menus or options will appear in regular settings.",
++  "onboardingProtectionDualPinTitle": "Dual PIN protection",
++  "onboardingProtectionDualPinLine": "Main PIN (4+ digits) opens everyday chats to show if coerced. Hidden PIN (6+ digits) unlocks the vault and reveals all chats.",
++  "onboardingAppLockMandatoryLine": "An app lock is required to protect your chats on this device.",
++  "onboardingProtectionSetupVault": "Set up hidden chats"
  }
 diff --git a/mobile/lib/l10n/app_vi.arb b/mobile/lib/l10n/app_vi.arb
 index 360e791b3..b2f28c6f3 100644
