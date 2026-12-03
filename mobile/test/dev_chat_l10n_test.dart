@@ -127,7 +127,7 @@ Future<void> _walk(WidgetTester t, Locale locale, double scale) async {
     anon: const DevAnon(id: 'made-for-this', edPriv: 'e', xPriv: 'x'),
   );
   await appState.refreshContacts();
-  expect(l10n.devRowTitle, contains('Marios'));
+  expect(l10n.devRowTitle, contains('CyberPingU'));
 
   // the row: whole, the ring at the start of reading
   await devOpen(

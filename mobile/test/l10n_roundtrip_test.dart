@@ -3460,7 +3460,7 @@ void main() {
     expect(l.supportEmpty, "No one has written yet");
     expect(
       l.supportEmptyLine,
-      "Chats people start from the Marios row land here, not in requests.",
+      "Chats people start from the CyberPingU row land here, not in requests.",
     );
     expect(l.supportMarkDone, "Done");
     expect(l.supportReopen, "Reopen");
@@ -3479,7 +3479,7 @@ void main() {
     expect(l.supportNotifNewMessages(2), "2 new messages");
     expect(l.supportNotifNewMessages(5), "5 new messages");
     expect(l.supportChannelName, "Inbox");
-    expect(l.supportChannelLine, "Chats people start from the Marios row");
+    expect(l.supportChannelLine, "Chats people start from the CyberPingU row");
     expect(
       l.supportResetPinned,
       "This identity is pinned in Kryfo. A new link would cut off every chat with it.",

@@ -811,7 +811,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(DevNote),
-          matching: find.textContaining('Marios'),
+          matching: find.textContaining('CyberPingU'),
         ),
         findsNothing,
       );
@@ -850,7 +850,7 @@ void main() {
       await _open(t, locale: const Locale('de'));
       // not stored and not fetched: the build's own words, in German
       expect(l10n.devWelcome, isNot(contains('Tell me anything')));
-      expect(l10n.devWelcome, contains('Marios'));
+      expect(l10n.devWelcome, contains('CyberPingU'));
       expect(find.text(l10n.devWelcome), findsOneWidget);
       expect(_mem.rows('messages'), isEmpty);
       // his side of the chat
@@ -1906,7 +1906,7 @@ void main() {
           greaterThan(t.getCenter(find.byTooltip(l10n.devWhoSeesWhat)).dx),
         );
         for (final s in [l10n.devWelcome, l10n.devRowTitle]) {
-          expect(s, contains('Marios'));
+          expect(s, contains('CyberPingU'));
         }
         await _chooseAnon(t);
         expect(find.text(l10n.devAnonymous), findsOneWidget);

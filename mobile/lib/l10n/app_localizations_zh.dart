@@ -5023,7 +5023,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsReportInKryfo => '在 Kryfo 里写';
 
   @override
-  String get settingsReportInKryfoSub => '和 Marios 的聊天。你可以匿名写。';
+  String get settingsReportInKryfoSub => '和 CyberPingU 的聊天。你可以匿名写。';
 
   @override
   String get settingsReportByEmail => '发送邮件';
@@ -7629,16 +7629,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stickerNewer => '来自更新版本的 Kryfo';
 
   @override
-  String get devLinkMismatch => '这个链接自称是 Marios，但它的密钥不匹配，所以没有添加。';
+  String get devLinkMismatch => '这个链接自称是 CyberPingU，但它的密钥不匹配，所以没有添加。';
 
   @override
-  String get devName => 'Marios';
+  String get devName => 'CyberPingU';
 
   @override
-  String get devRowTitle => 'Marios · Kryfo 的开发者';
+  String get devRowTitle => 'CyberPingU · Kryfo 的开发者';
 
   @override
-  String get devWelcome => '你好，我是 Marios，Kryfo 是我做的。什么都可以跟我说：Bug、想法、问题。每一条我都会看。';
+  String get devWelcome => '你好，我是 CyberPingU，Kryfo 是我做的。什么都可以跟我说：Bug、想法、问题。每一条我都会看。';
 
   @override
   String get devPinned => '内置于 Kryfo';
@@ -7647,7 +7647,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devAnonymous => '匿名';
 
   @override
-  String get devAboutLine => 'Marios 的密钥内置在 Kryfo 里。他发来的每一条消息都会用它核对，所以别人没法冒充他发消息。';
+  String get devAboutLine => 'CyberPingU 的密钥内置在 Kryfo 里。他发来的每一条消息都会用它核对，所以别人没法冒充他发消息。';
 
   @override
   String get devKeyLabel => '他的密钥';
@@ -7659,17 +7659,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devDeleteLineAnon => '每一条消息和为这个聊天生成的名字都会删除，这个聊天也不会再回来。';
 
   @override
-  String get devDeleteLineBack => '每一条消息都会删除，这个聊天也不会再回来。你发出的消息也会从 Marios 的手机上撤回。';
+  String get devDeleteLineBack => '每一条消息都会删除，这个聊天也不会再回来。你发出的消息也会从 CyberPingU 的手机上撤回。';
 
   @override
-  String get devDeleteLineAnonBack => '每一条消息和为这个聊天生成的名字都会删除，这个聊天也不会再回来。你发出的消息也会从 Marios 的手机上撤回。';
+  String get devDeleteLineAnonBack => '每一条消息和为这个聊天生成的名字都会删除，这个聊天也不会再回来。你发出的消息也会从 CyberPingU 的手机上撤回。';
 
   @override
   String devDeleteNotTakenBack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '有 $count 条消息没能从 Marios 的手机上撤回',
+      other: '有 $count 条消息没能从 CyberPingU 的手机上撤回',
     );
     return '$_temp0';
   }
@@ -7708,7 +7708,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportEmpty => 'No one has written yet';
 
   @override
-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
+  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
 
   @override
   String get supportMarkDone => 'Done';
@@ -7757,7 +7757,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportChannelName => 'Inbox';
 
   @override
-  String get supportChannelLine => 'Chats people start from the Marios row';
+  String get supportChannelLine => 'Chats people start from the CyberPingU row';
 
   @override
   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
@@ -7796,13 +7796,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
 
   @override
-  String get settingsWriteToMarios => '给 Marios 发消息';
+  String get settingsWriteToMarios => '给 CyberPingU 发消息';
 
   @override
   String get settingsWriteToMariosHint => 'Bug、想法、问题';
 
   @override
-  String get seenDevChat => '与 Marios 的聊天';
+  String get seenDevChat => '与 CyberPingU 的聊天';
 
   @override
   String get seenDevChatCell => '你发消息时';
@@ -7820,7 +7820,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devWhoSeesWhat => '工作原理';
 
   @override
-  String get devWhoWords => '用你的三个词，这就是一个普通的聊天：Marios 可以回复你，你的头像和支持者徽章留在你这里。';
+  String get devWhoWords => '用你的三个词，这就是一个普通的聊天：CyberPingU 可以回复你，你的头像和支持者徽章留在你这里。';
 
   @override
   String get devWhoAnon => '匿名发送时，Kryfo 会专门为这个聊天生成新的名字和密钥。它们只留在这部手机上，绝不会在别处使用。';
@@ -7838,16 +7838,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devWhoChoiceStays => '你的选择会一直跟着这个聊天。';
 
   @override
-  String get devUpdateToWrite => '更新 Kryfo 后即可给 Marios 发消息。';
+  String get devUpdateToWrite => '更新 Kryfo 后即可给 CyberPingU 发消息。';
 
   @override
-  String get devKeyCheckFailed => '无法核对 Marios 的密钥。什么都没有发送。';
+  String get devKeyCheckFailed => '无法核对 CyberPingU 的密钥。什么都没有发送。';
 
   @override
-  String get devLockLine => 'Marios 会读到这些消息。等他回复后，你就能继续写。';
+  String get devLockLine => 'CyberPingU 会读到这些消息。等他回复后，你就能继续写。';
 
   @override
-  String get devNewKey => 'Marios 有了新密钥';
+  String get devNewKey => 'CyberPingU 有了新密钥';
 
   @override
   String get devStartNewChat => '开始新的聊天';
@@ -7957,7 +7957,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appKeyBlocked => '你已屏蔽这个密钥。请在设置的“已屏蔽”中取消屏蔽后再添加。';
 
   @override
-  String get devLinkGone => '你已删除与 Marios 的聊天。要开始新的聊天，请在设置中点按“给 Marios 发消息”。';
+  String get devLinkGone => '你已删除与 CyberPingU 的聊天。要开始新的聊天，请在设置中点按“给 CyberPingU 发消息”。';
 
   @override
   String lockTooManyTriesFor(Object left) {
@@ -11529,7 +11529,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connCheckAgain => '再检查一次';
 
   @override
-  String get connCheckSend => '发给 Marios';
+  String get connCheckSend => '发给 CyberPingU';
 
   @override
   String get storyRow => '分享你的故事';
@@ -16645,7 +16645,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsReportInKryfo => '在 Kryfo 裡寫';
 
   @override
-  String get settingsReportInKryfoSub => '和 Marios 的聊天。你可以匿名寫。';
+  String get settingsReportInKryfoSub => '和 CyberPingU 的聊天。你可以匿名寫。';
 
   @override
   String get settingsReportByEmail => '傳送電子郵件';
@@ -19251,16 +19251,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get stickerNewer => '來自較新版的 Kryfo';
 
   @override
-  String get devLinkMismatch => '這個連結自稱是 Marios，但它的金鑰不相符，所以沒有新增。';
+  String get devLinkMismatch => '這個連結自稱是 CyberPingU，但它的金鑰不相符，所以沒有新增。';
 
   @override
-  String get devName => 'Marios';
+  String get devName => 'CyberPingU';
 
   @override
-  String get devRowTitle => 'Marios · Kryfo 的開發者';
+  String get devRowTitle => 'CyberPingU · Kryfo 的開發者';
 
   @override
-  String get devWelcome => '你好，我是 Marios，Kryfo 是我做的。什麼都可以跟我說：錯誤、想法、問題。每一則我都會看。';
+  String get devWelcome => '你好，我是 CyberPingU，Kryfo 是我做的。什麼都可以跟我說：錯誤、想法、問題。每一則我都會看。';
 
   @override
   String get devPinned => '內建於 Kryfo';
@@ -19269,7 +19269,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devAnonymous => '匿名';
 
   @override
-  String get devAboutLine => 'Marios 的金鑰內建在 Kryfo 裡。他傳來的每則訊息都會用它核對，所以別人無法冒充他傳訊息。';
+  String get devAboutLine => 'CyberPingU 的金鑰內建在 Kryfo 裡。他傳來的每則訊息都會用它核對，所以別人無法冒充他傳訊息。';
 
   @override
   String get devKeyLabel => '他的金鑰';
@@ -19281,17 +19281,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devDeleteLineAnon => '每則訊息和為這個聊天產生的名字都會刪除，這個聊天也不會再回來。';
 
   @override
-  String get devDeleteLineBack => '每則訊息都會刪除，這個聊天也不會再回來。你傳出的訊息也會從 Marios 的手機上收回。';
+  String get devDeleteLineBack => '每則訊息都會刪除，這個聊天也不會再回來。你傳出的訊息也會從 CyberPingU 的手機上收回。';
 
   @override
-  String get devDeleteLineAnonBack => '每則訊息和為這個聊天產生的名字都會刪除，這個聊天也不會再回來。你傳出的訊息也會從 Marios 的手機上收回。';
+  String get devDeleteLineAnonBack => '每則訊息和為這個聊天產生的名字都會刪除，這個聊天也不會再回來。你傳出的訊息也會從 CyberPingU 的手機上收回。';
 
   @override
   String devDeleteNotTakenBack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '有 $count 則訊息沒能從 Marios 的手機上收回',
+      other: '有 $count 則訊息沒能從 CyberPingU 的手機上收回',
     );
     return '$_temp0';
   }
@@ -19300,13 +19300,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devDeleteFailed => '無法刪除這個聊天。請再試一次。';
 
   @override
-  String get settingsWriteToMarios => '傳訊息給 Marios';
+  String get settingsWriteToMarios => '傳訊息給 CyberPingU';
 
   @override
   String get settingsWriteToMariosHint => '錯誤、想法、問題';
 
   @override
-  String get seenDevChat => '與 Marios 的聊天';
+  String get seenDevChat => '與 CyberPingU 的聊天';
 
   @override
   String get seenDevChatCell => '你傳訊息時';
@@ -19324,7 +19324,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devWhoSeesWhat => '運作方式';
 
   @override
-  String get devWhoWords => '用你的三個詞，這就是一個普通的聊天：Marios 可以回覆你，你的頭像和支持者徽章留在你這裡。';
+  String get devWhoWords => '用你的三個詞，這就是一個普通的聊天：CyberPingU 可以回覆你，你的頭像和支持者徽章留在你這裡。';
 
   @override
   String get devWhoAnon => '匿名傳送時，Kryfo 會專門為這個聊天產生新的名字和金鑰。它們只留在這支手機上，絕不會在別處使用。';
@@ -19342,16 +19342,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devWhoChoiceStays => '你的選擇會一直跟著這個聊天。';
 
   @override
-  String get devUpdateToWrite => '更新 Kryfo 後即可傳訊息給 Marios。';
+  String get devUpdateToWrite => '更新 Kryfo 後即可傳訊息給 CyberPingU。';
 
   @override
-  String get devKeyCheckFailed => '無法核對 Marios 的金鑰。什麼都沒有傳送。';
+  String get devKeyCheckFailed => '無法核對 CyberPingU 的金鑰。什麼都沒有傳送。';
 
   @override
-  String get devLockLine => 'Marios 會讀到這些訊息。等他回覆後，你就能繼續寫。';
+  String get devLockLine => 'CyberPingU 會讀到這些訊息。等他回覆後，你就能繼續寫。';
 
   @override
-  String get devNewKey => 'Marios 有了新金鑰';
+  String get devNewKey => 'CyberPingU 有了新金鑰';
 
   @override
   String get devStartNewChat => '開始新的聊天';
@@ -19461,7 +19461,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appKeyBlocked => '你已封鎖這個金鑰。請在設定的「已封鎖」中解除封鎖後再新增。';
 
   @override
-  String get devLinkGone => '你已刪除與 Marios 的聊天。要開始新的聊天，請在設定中點按「傳訊息給 Marios」。';
+  String get devLinkGone => '你已刪除與 CyberPingU 的聊天。要開始新的聊天，請在設定中點按「傳訊息給 CyberPingU」。';
 
   @override
   String lockTooManyTriesFor(Object left) {
@@ -23033,7 +23033,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get connCheckAgain => '再檢查一次';
 
   @override
-  String get connCheckSend => '傳給 Marios';
+  String get connCheckSend => '傳給 CyberPingU';
 
   @override
   String get storyRow => '分享你的故事';

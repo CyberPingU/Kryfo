@@ -6718,7 +6718,7 @@
   "@settingsReportInKryfo": {
     "description": "screens/settings_screen.dart"
   },
-  "settingsReportInKryfoSub": "The chat with Marios. You can write anonymously.",
+  "settingsReportInKryfoSub": "The chat with CyberPingU. You can write anonymously.",
   "@settingsReportInKryfoSub": {
     "description": "screens/settings_screen.dart"
   },
@@ -10311,19 +10311,19 @@
   "@stickerNewer": {
     "description": "under a sticker this version does not have (stickers/sticker_bubble.dart)"
   },
-  "devLinkMismatch": "This link says it is Marios, but its key does not match. It was not added.",
+  "devLinkMismatch": "This link says it is CyberPingU, but its key does not match. It was not added.",
   "@devLinkMismatch": {
     "description": "a scanned or pasted card with the developer's three words and another key (app/links.dart, handleHaloUriAdded). \"Marios\" stays in Latin letters"
   },
-  "devName": "Marios",
+  "devName": "CyberPingU",
   "@devName": {
     "description": "screens/search_screen.dart: the developer's name. Latin letters in every language"
   },
-  "devRowTitle": "Marios · built Kryfo",
+  "devRowTitle": "CyberPingU · built Kryfo",
   "@devRowTitle": {
     "description": "screens/home_screen.dart, screens/archived_screen.dart, screens/search_screen.dart, screens/dev_about_sheet.dart: the developer chat's title on home, in search and on its sheet: his name, then what he did. Marios stays in Latin letters, the middle dot keeps its spaces"
   },
-  "devWelcome": "Hi, I'm Marios, I build Kryfo. Tell me anything: bugs, ideas, questions. I read everything.",
+  "devWelcome": "Hi, I'm CyberPingU, I build Kryfo. Tell me anything: bugs, ideas, questions. I read everything.",
   "@devWelcome": {
     "description": "screens/home_screen.dart, screens/archived_screen.dart: the first line of the developer chat, in his words. also the row's preview until a message says more"
   },
@@ -10335,7 +10335,7 @@
   "@devAnonymous": {
     "description": "screens/dev_about_sheet.dart: a small chip: this chat with the developer was started under a name made for it"
   },
-  "devAboutLine": "Marios's key is built into Kryfo. Every message from him is checked against it, so nobody else can write as him.",
+  "devAboutLine": "CyberPingU's key is built into Kryfo. Every message from him is checked against it, so nobody else can write as him.",
   "@devAboutLine": {
     "description": "screens/dev_about_sheet.dart: the developer chat's sheet: why nobody else can write as him"
   },
@@ -10351,15 +10351,15 @@
   "@devDeleteLineAnon": {
     "description": "screens/dev_about_sheet.dart: asked before a developer chat started anonymously is deleted"
   },
-  "devDeleteLineBack": "Every message goes, and the chat will not come back. What you sent is taken back from Marios's phone too.",
+  "devDeleteLineBack": "Every message goes, and the chat will not come back. What you sent is taken back from CyberPingU's phone too.",
   "@devDeleteLineBack": {
     "description": "screens/dev_about_sheet.dart: asked before the developer chat is deleted, when what was sent there is taken back from his phone too. Marios stays in Latin letters"
   },
-  "devDeleteLineAnonBack": "Every message and the name made for this chat go, and the chat will not come back. What you sent is taken back from Marios's phone too.",
+  "devDeleteLineAnonBack": "Every message and the name made for this chat go, and the chat will not come back. What you sent is taken back from CyberPingU's phone too.",
   "@devDeleteLineAnonBack": {
     "description": "screens/dev_about_sheet.dart: asked before a developer chat started anonymously is deleted, when what was sent there is taken back from his phone too. Marios stays in Latin letters"
   },
-  "devDeleteNotTakenBack": "{count, plural, one{{count} message could not be taken back from Marios's phone} other{{count} messages could not be taken back from Marios's phone}}",
+  "devDeleteNotTakenBack": "{count, plural, one{{count} message could not be taken back from CyberPingU's phone} other{{count} messages could not be taken back from CyberPingU's phone}}",
   "@devDeleteNotTakenBack": {
     "description": "screens/dev_about_sheet.dart: a toast after the developer chat was deleted, when some of what was sent could not be taken back from his phone in time. Marios stays in Latin letters",
     "placeholders": {
@@ -10402,7 +10402,7 @@
   "@supportEmpty": {
     "description": "screens/support_screen.dart: the empty inbox. Only the developer's own phone shows it, in English."
   },
-  "supportEmptyLine": "Chats people start from the Marios row land here, not in requests.",
+  "supportEmptyLine": "Chats people start from the CyberPingU row land here, not in requests.",
   "@supportEmptyLine": {
     "description": "screens/support_screen.dart: under No one has written yet. Only the developer's own phone shows it, in English."
   },
@@ -10450,7 +10450,7 @@
   "@supportChannelName": {
     "description": "notifications.dart: the name of the notification channel in android's settings. Only the developer's own phone shows it, in English."
   },
-  "supportChannelLine": "Chats people start from the Marios row",
+  "supportChannelLine": "Chats people start from the CyberPingU row",
   "@supportChannelLine": {
     "description": "notifications.dart: the channel's line in android's settings. Only the developer's own phone shows it, in English."
   },
@@ -10502,7 +10502,7 @@
   "@supportDevCardOff": {
     "description": "screens/settings_screen.dart: a toast after supportCopyDevCard when the card could not be read or is not the pinned one. Only the developer's own phone shows it, in English."
   },
-  "settingsWriteToMarios": "Write to Marios",
+  "settingsWriteToMarios": "Write to CyberPingU",
   "@settingsWriteToMarios": {
     "description": "screens/settings_screen.dart: opens the chat with the developer, and brings it back after a delete"
   },
@@ -10510,7 +10510,7 @@
   "@settingsWriteToMariosHint": {
     "description": "screens/settings_screen.dart: under Write to Marios"
   },
-  "seenDevChat": "The Marios chat",
+  "seenDevChat": "The CyberPingU chat",
   "@seenDevChat": {
     "description": "screens/seen_screen.dart: a row of the table: the chat with the developer"
   },
@@ -10534,7 +10534,7 @@
   "@devWhoSeesWhat": {
     "description": "widgets/dev_note.dart: the (i) of the note and the title of its sheet"
   },
-  "devWhoWords": "With your three words, it is a chat like any other: Marios can write back, and your face and supporter badge stay with you.",
+  "devWhoWords": "With your three words, it is a chat like any other: CyberPingU can write back, and your face and supporter badge stay with you.",
   "@devWhoWords": {
     "description": "widgets/dev_note.dart: the sheet Who sees what, writing with the three words"
   },
@@ -10558,19 +10558,19 @@
   "@devWhoChoiceStays": {
     "description": "widgets/dev_note.dart: the last line of the sheet Who sees what: after the first message the choice is fixed"
   },
-  "devUpdateToWrite": "Update Kryfo to message Marios.",
+  "devUpdateToWrite": "Update Kryfo to message CyberPingU.",
   "@devUpdateToWrite": {
     "description": "screens/chat_screen.dart, dev chat: the card of Marios this app has built in is from before Kryfo 0.6 and has no post-quantum key, so no new chat with him can start; a later app has his new card. calm, not an error"
   },
-  "devKeyCheckFailed": "Could not check Marios's key. Nothing was sent.",
+  "devKeyCheckFailed": "Could not check CyberPingU's key. Nothing was sent.",
   "@devKeyCheckFailed": {
     "description": "screens/chat_screen.dart: above the composer of the developer chat when his pinned key did not check out"
   },
-  "devLockLine": "Marios will read these. You can write more once he replies.",
+  "devLockLine": "CyberPingU will read these. You can write more once he replies.",
   "@devLockLine": {
     "description": "screens/chat_screen.dart: in place of the composer of the developer chat once the messages allowed before he answers are sent"
   },
-  "devNewKey": "Marios has a new key",
+  "devNewKey": "CyberPingU has a new key",
   "@devNewKey": {
     "description": "screens/chat_screen.dart: a quiet line at the top of the developer chat once a newer key of his is built into the app"
   },
@@ -10726,7 +10726,7 @@
   "@appKeyBlocked": {
     "description": "app/links.dart, handleHaloUriAdded: a link, card, code or handle whose key was blocked by notThemButton. the Blocked page lets it back"
   },
-  "devLinkGone": "You deleted the chat with Marios. To start a new one, tap Write to Marios in Settings.",
+  "devLinkGone": "You deleted the chat with CyberPingU. To start a new one, tap Write to CyberPingU in Settings.",
   "@devLinkGone": {
     "description": "app/links.dart: the developer's card opened after his chat was deleted; only the settings row starts a new one"
   },
@@ -15763,7 +15763,7 @@
   "@connCheckAgain": {
     "description": "screens/conn_check_sheet.dart: builds the report again from what the app sees now"
   },
-  "connCheckSend": "Send to Marios",
+  "connCheckSend": "Send to CyberPingU",
   "@connCheckSend": {
     "description": "screens/conn_check_sheet.dart: opens the chat with the developer with the report in the composer, for the person to send. Marios stays in Latin letters"
   },

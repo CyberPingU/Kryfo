@@ -5023,7 +5023,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsReportInKryfo => 'Viết trong Kryfo';
 
   @override
-  String get settingsReportInKryfoSub => 'Cuộc trò chuyện với Marios. Bạn có thể viết ẩn danh.';
+  String get settingsReportInKryfoSub => 'Cuộc trò chuyện với CyberPingU. Bạn có thể viết ẩn danh.';
 
   @override
   String get settingsReportByEmail => 'Gửi email';
@@ -7629,16 +7629,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stickerNewer => 'Từ một bản Kryfo mới hơn';
 
   @override
-  String get devLinkMismatch => 'Liên kết này tự nhận là Marios, nhưng khóa không khớp. Không có gì được thêm.';
+  String get devLinkMismatch => 'Liên kết này tự nhận là CyberPingU, nhưng khóa không khớp. Không có gì được thêm.';
 
   @override
-  String get devName => 'Marios';
+  String get devName => 'CyberPingU';
 
   @override
-  String get devRowTitle => 'Marios · người làm ra Kryfo';
+  String get devRowTitle => 'CyberPingU · người làm ra Kryfo';
 
   @override
-  String get devWelcome => 'Chào bạn, tôi là Marios, tôi làm ra Kryfo. Cứ nói với tôi bất cứ điều gì: lỗi, ý tưởng, câu hỏi. Tôi đọc hết.';
+  String get devWelcome => 'Chào bạn, tôi là CyberPingU, tôi làm ra Kryfo. Cứ nói với tôi bất cứ điều gì: lỗi, ý tưởng, câu hỏi. Tôi đọc hết.';
 
   @override
   String get devPinned => 'Gắn sẵn trong Kryfo';
@@ -7647,7 +7647,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get devAnonymous => 'Ẩn danh';
 
   @override
-  String get devAboutLine => 'Khóa của Marios được gắn sẵn trong Kryfo. Mọi tin nhắn từ anh ấy đều được đối chiếu với khóa đó, nên không ai khác có thể viết dưới tên anh ấy.';
+  String get devAboutLine => 'Khóa của CyberPingU được gắn sẵn trong Kryfo. Mọi tin nhắn từ anh ấy đều được đối chiếu với khóa đó, nên không ai khác có thể viết dưới tên anh ấy.';
 
   @override
   String get devKeyLabel => 'Khóa của anh ấy';
@@ -7659,17 +7659,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get devDeleteLineAnon => 'Mọi tin nhắn và cái tên được tạo cho cuộc trò chuyện này sẽ bị xóa, và cuộc trò chuyện sẽ không quay lại.';
 
   @override
-  String get devDeleteLineBack => 'Mọi tin nhắn sẽ bị xóa, và cuộc trò chuyện sẽ không quay lại. Những gì bạn đã gửi cũng được thu hồi khỏi điện thoại của Marios.';
+  String get devDeleteLineBack => 'Mọi tin nhắn sẽ bị xóa, và cuộc trò chuyện sẽ không quay lại. Những gì bạn đã gửi cũng được thu hồi khỏi điện thoại của CyberPingU.';
 
   @override
-  String get devDeleteLineAnonBack => 'Mọi tin nhắn và cái tên được tạo cho cuộc trò chuyện này sẽ bị xóa, và cuộc trò chuyện sẽ không quay lại. Những gì bạn đã gửi cũng được thu hồi khỏi điện thoại của Marios.';
+  String get devDeleteLineAnonBack => 'Mọi tin nhắn và cái tên được tạo cho cuộc trò chuyện này sẽ bị xóa, và cuộc trò chuyện sẽ không quay lại. Những gì bạn đã gửi cũng được thu hồi khỏi điện thoại của CyberPingU.';
 
   @override
   String devDeleteNotTakenBack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Không thu hồi được $count tin nhắn khỏi điện thoại của Marios',
+      other: 'Không thu hồi được $count tin nhắn khỏi điện thoại của CyberPingU',
     );
     return '$_temp0';
   }
@@ -7708,7 +7708,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get supportEmpty => 'No one has written yet';
 
   @override
-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
+  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
 
   @override
   String get supportMarkDone => 'Done';
@@ -7757,7 +7757,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get supportChannelName => 'Inbox';
 
   @override
-  String get supportChannelLine => 'Chats people start from the Marios row';
+  String get supportChannelLine => 'Chats people start from the CyberPingU row';
 
   @override
   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
@@ -7796,13 +7796,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
 
   @override
-  String get settingsWriteToMarios => 'Nhắn cho Marios';
+  String get settingsWriteToMarios => 'Nhắn cho CyberPingU';
 
   @override
   String get settingsWriteToMariosHint => 'Lỗi, ý tưởng, câu hỏi';
 
   @override
-  String get seenDevChat => 'Cuộc trò chuyện với Marios';
+  String get seenDevChat => 'Cuộc trò chuyện với CyberPingU';
 
   @override
   String get seenDevChatCell => 'Khi bạn viết';
@@ -7820,7 +7820,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get devWhoSeesWhat => 'Cách hoạt động';
 
   @override
-  String get devWhoWords => 'Với ba từ của bạn, đây là một cuộc trò chuyện như mọi cuộc khác: Marios có thể trả lời, còn khuôn mặt và huy hiệu người ủng hộ của bạn vẫn ở lại với bạn.';
+  String get devWhoWords => 'Với ba từ của bạn, đây là một cuộc trò chuyện như mọi cuộc khác: CyberPingU có thể trả lời, còn khuôn mặt và huy hiệu người ủng hộ của bạn vẫn ở lại với bạn.';
 
   @override
   String get devWhoAnon => 'Khi viết ẩn danh, Kryfo tạo một cái tên và các khóa mới chỉ cho cuộc trò chuyện này. Chúng ở lại trên điện thoại này và không bao giờ được dùng ở nơi khác.';
@@ -7838,16 +7838,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get devWhoChoiceStays => 'Lựa chọn của bạn gắn liền với cuộc trò chuyện này.';
 
   @override
-  String get devUpdateToWrite => 'Hãy cập nhật Kryfo để nhắn tin cho Marios.';
+  String get devUpdateToWrite => 'Hãy cập nhật Kryfo để nhắn tin cho CyberPingU.';
 
   @override
-  String get devKeyCheckFailed => 'Không thể kiểm tra khóa của Marios. Không có gì được gửi đi.';
+  String get devKeyCheckFailed => 'Không thể kiểm tra khóa của CyberPingU. Không có gì được gửi đi.';
 
   @override
-  String get devLockLine => 'Marios sẽ đọc những tin này. Bạn có thể viết thêm khi anh ấy trả lời.';
+  String get devLockLine => 'CyberPingU sẽ đọc những tin này. Bạn có thể viết thêm khi anh ấy trả lời.';
 
   @override
-  String get devNewKey => 'Marios có khóa mới';
+  String get devNewKey => 'CyberPingU có khóa mới';
 
   @override
   String get devStartNewChat => 'Bắt đầu cuộc trò chuyện mới';
@@ -7957,7 +7957,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appKeyBlocked => 'Bạn đã chặn khóa này. Hãy bỏ chặn trong mục “Đã chặn” ở Cài đặt để thêm.';
 
   @override
-  String get devLinkGone => 'Bạn đã xóa cuộc trò chuyện với Marios. Để bắt đầu cuộc mới, hãy chạm “Nhắn cho Marios” trong Cài đặt.';
+  String get devLinkGone => 'Bạn đã xóa cuộc trò chuyện với CyberPingU. Để bắt đầu cuộc mới, hãy chạm “Nhắn cho CyberPingU” trong Cài đặt.';
 
   @override
   String lockTooManyTriesFor(Object left) {
@@ -11529,7 +11529,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get connCheckAgain => 'Kiểm tra lại';
 
   @override
-  String get connCheckSend => 'Gửi cho Marios';
+  String get connCheckSend => 'Gửi cho CyberPingU';
 
   @override
   String get storyRow => 'Chia sẻ câu chuyện của bạn';

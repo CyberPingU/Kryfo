@@ -5124,7 +5124,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsReportInKryfo => 'Написать в Kryfo';
 
   @override
-  String get settingsReportInKryfoSub => 'Чат с Marios. Можно писать анонимно.';
+  String get settingsReportInKryfoSub => 'Чат с CyberPingU. Можно писать анонимно.';
 
   @override
   String get settingsReportByEmail => 'Отправить письмо';
@@ -7786,16 +7786,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stickerNewer => 'Из более новой версии Kryfo';
 
   @override
-  String get devLinkMismatch => 'В этой ссылке указан Marios, но её ключ не совпадает. Ничего не добавлено.';
+  String get devLinkMismatch => 'В этой ссылке указан CyberPingU, но её ключ не совпадает. Ничего не добавлено.';
 
   @override
-  String get devName => 'Marios';
+  String get devName => 'CyberPingU';
 
   @override
-  String get devRowTitle => 'Marios · создал Kryfo';
+  String get devRowTitle => 'CyberPingU · создал Kryfo';
 
   @override
-  String get devWelcome => 'Привет, я Marios, я делаю Kryfo. Пиши мне о чём угодно: ошибки, идеи, вопросы. Я читаю всё.';
+  String get devWelcome => 'Привет, я CyberPingU, я делаю Kryfo. Пиши мне о чём угодно: ошибки, идеи, вопросы. Я читаю всё.';
 
   @override
   String get devPinned => 'Встроен в Kryfo';
@@ -7804,7 +7804,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get devAnonymous => 'Анонимно';
 
   @override
-  String get devAboutLine => 'Ключ Marios встроен в Kryfo. Каждое его сообщение проверяется по этому ключу, поэтому никто другой не может писать от его имени.';
+  String get devAboutLine => 'Ключ CyberPingU встроен в Kryfo. Каждое его сообщение проверяется по этому ключу, поэтому никто другой не может писать от его имени.';
 
   @override
   String get devKeyLabel => 'Его ключ';
@@ -7816,20 +7816,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get devDeleteLineAnon => 'Все сообщения и имя, созданное для этого чата, удаляются, и чат больше не вернётся.';
 
   @override
-  String get devDeleteLineBack => 'Все сообщения удаляются, и чат больше не вернётся. Отправленное вами тоже отзывается с телефона Marios.';
+  String get devDeleteLineBack => 'Все сообщения удаляются, и чат больше не вернётся. Отправленное вами тоже отзывается с телефона CyberPingU.';
 
   @override
-  String get devDeleteLineAnonBack => 'Все сообщения и имя, созданное для этого чата, удаляются, и чат больше не вернётся. Отправленное вами тоже отзывается с телефона Marios.';
+  String get devDeleteLineAnonBack => 'Все сообщения и имя, созданное для этого чата, удаляются, и чат больше не вернётся. Отправленное вами тоже отзывается с телефона CyberPingU.';
 
   @override
   String devDeleteNotTakenBack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count сообщения не удалось отозвать с телефона Marios',
-      many: '$count сообщений не удалось отозвать с телефона Marios',
-      few: '$count сообщения не удалось отозвать с телефона Marios',
-      one: '$count сообщение не удалось отозвать с телефона Marios',
+      other: '$count сообщения не удалось отозвать с телефона CyberPingU',
+      many: '$count сообщений не удалось отозвать с телефона CyberPingU',
+      few: '$count сообщения не удалось отозвать с телефона CyberPingU',
+      one: '$count сообщение не удалось отозвать с телефона CyberPingU',
     );
     return '$_temp0';
   }
@@ -7868,7 +7868,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supportEmpty => 'No one has written yet';
 
   @override
-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
+  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
 
   @override
   String get supportMarkDone => 'Done';
@@ -7917,7 +7917,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supportChannelName => 'Inbox';
 
   @override
-  String get supportChannelLine => 'Chats people start from the Marios row';
+  String get supportChannelLine => 'Chats people start from the CyberPingU row';
 
   @override
   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
@@ -7956,13 +7956,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
 
   @override
-  String get settingsWriteToMarios => 'Написать Marios';
+  String get settingsWriteToMarios => 'Написать CyberPingU';
 
   @override
   String get settingsWriteToMariosHint => 'Ошибки, идеи, вопросы';
 
   @override
-  String get seenDevChat => 'Чат с Marios';
+  String get seenDevChat => 'Чат с CyberPingU';
 
   @override
   String get seenDevChatCell => 'Если напишешь';
@@ -7980,7 +7980,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get devWhoSeesWhat => 'Как это работает';
 
   @override
-  String get devWhoWords => 'С твоими тремя словами это обычный чат: Marios может ответить тебе, а твоё лицо и значок сторонника остаются у тебя.';
+  String get devWhoWords => 'С твоими тремя словами это обычный чат: CyberPingU может ответить тебе, а твоё лицо и значок сторонника остаются у тебя.';
 
   @override
   String get devWhoAnon => 'Если писать анонимно, Kryfo создаёт новое имя и ключи только для этого чата. Они остаются на этом телефоне и больше нигде не используются.';
@@ -7998,16 +7998,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get devWhoChoiceStays => 'Твой выбор сохранится для этого чата.';
 
   @override
-  String get devUpdateToWrite => 'Обнови Kryfo, чтобы написать Marios.';
+  String get devUpdateToWrite => 'Обнови Kryfo, чтобы написать CyberPingU.';
 
   @override
-  String get devKeyCheckFailed => 'Не удалось проверить ключ Marios. Ничего не отправлено.';
+  String get devKeyCheckFailed => 'Не удалось проверить ключ CyberPingU. Ничего не отправлено.';
 
   @override
-  String get devLockLine => 'Marios их прочитает. Ты сможешь написать ещё, когда он ответит.';
+  String get devLockLine => 'CyberPingU их прочитает. Ты сможешь написать ещё, когда он ответит.';
 
   @override
-  String get devNewKey => 'У Marios новый ключ';
+  String get devNewKey => 'У CyberPingU новый ключ';
 
   @override
   String get devStartNewChat => 'Начать новый чат';
@@ -8117,7 +8117,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appKeyBlocked => 'Этот ключ заблокирован. Разблокируй его в настройках, в разделе «Заблокированные», чтобы добавить.';
 
   @override
-  String get devLinkGone => 'Чат с Marios удалён. Чтобы начать новый, нажми «Написать Marios» в настройках.';
+  String get devLinkGone => 'Чат с CyberPingU удалён. Чтобы начать новый, нажми «Написать CyberPingU» в настройках.';
 
   @override
   String lockTooManyTriesFor(Object left) {
@@ -11731,7 +11731,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get connCheckAgain => 'Проверить снова';
 
   @override
-  String get connCheckSend => 'Отправить Marios';
+  String get connCheckSend => 'Отправить CyberPingU';
 
   @override
   String get storyRow => 'Поделитесь своей историей';

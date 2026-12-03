@@ -5051,7 +5051,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsReportInKryfo => 'نوشتن در Kryfo';
 
   @override
-  String get settingsReportInKryfoSub => 'گفت‌وگو با Marios. می‌توانید ناشناس بنویسید.';
+  String get settingsReportInKryfoSub => 'گفت‌وگو با CyberPingU. می‌توانید ناشناس بنویسید.';
 
   @override
   String get settingsReportByEmail => 'فرستادن ایمیل';
@@ -7673,16 +7673,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get stickerNewer => 'از نسخه‌ی جدیدتر Kryfo';
 
   @override
-  String get devLinkMismatch => 'این پیوند خود را Marios معرفی می‌کند، اما کلیدش مطابقت ندارد. چیزی افزوده نشد.';
+  String get devLinkMismatch => 'این پیوند خود را CyberPingU معرفی می‌کند، اما کلیدش مطابقت ندارد. چیزی افزوده نشد.';
 
   @override
-  String get devName => 'Marios';
+  String get devName => 'CyberPingU';
 
   @override
-  String get devRowTitle => 'Marios · سازنده‌ی Kryfo';
+  String get devRowTitle => 'CyberPingU · سازنده‌ی Kryfo';
 
   @override
-  String get devWelcome => 'سلام، من Marios هستم و Kryfo را می‌سازم. هر چه می‌خواهید بگویید: باگ، ایده، سؤال. همه را می‌خوانم.';
+  String get devWelcome => 'سلام، من CyberPingU هستم و Kryfo را می‌سازم. هر چه می‌خواهید بگویید: باگ، ایده، سؤال. همه را می‌خوانم.';
 
   @override
   String get devPinned => 'در Kryfo تعبیه‌شده';
@@ -7691,7 +7691,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get devAnonymous => 'ناشناس';
 
   @override
-  String get devAboutLine => 'کلید Marios درون Kryfo تعبیه شده است. هر پیامی که از او می‌رسد با آن سنجیده می‌شود، پس هیچ‌کس دیگری نمی‌تواند به جای او بنویسد.';
+  String get devAboutLine => 'کلید CyberPingU درون Kryfo تعبیه شده است. هر پیامی که از او می‌رسد با آن سنجیده می‌شود، پس هیچ‌کس دیگری نمی‌تواند به جای او بنویسد.';
 
   @override
   String get devKeyLabel => 'کلید او';
@@ -7703,18 +7703,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get devDeleteLineAnon => 'همه‌ی پیام‌ها و نامی که برای این گفت‌وگو ساخته شد حذف می‌شوند و این گفت‌وگو دیگر برنمی‌گردد.';
 
   @override
-  String get devDeleteLineBack => 'همه‌ی پیام‌ها حذف می‌شوند و این گفت‌وگو دیگر برنمی‌گردد. آنچه فرستاده‌اید از گوشی Marios هم پس گرفته می‌شود.';
+  String get devDeleteLineBack => 'همه‌ی پیام‌ها حذف می‌شوند و این گفت‌وگو دیگر برنمی‌گردد. آنچه فرستاده‌اید از گوشی CyberPingU هم پس گرفته می‌شود.';
 
   @override
-  String get devDeleteLineAnonBack => 'همه‌ی پیام‌ها و نامی که برای این گفت‌وگو ساخته شد حذف می‌شوند و این گفت‌وگو دیگر برنمی‌گردد. آنچه فرستاده‌اید از گوشی Marios هم پس گرفته می‌شود.';
+  String get devDeleteLineAnonBack => 'همه‌ی پیام‌ها و نامی که برای این گفت‌وگو ساخته شد حذف می‌شوند و این گفت‌وگو دیگر برنمی‌گردد. آنچه فرستاده‌اید از گوشی CyberPingU هم پس گرفته می‌شود.';
 
   @override
   String devDeleteNotTakenBack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count پیام از گوشی Marios پس گرفته نشد',
-      one: '$count پیام از گوشی Marios پس گرفته نشد',
+      other: '$count پیام از گوشی CyberPingU پس گرفته نشد',
+      one: '$count پیام از گوشی CyberPingU پس گرفته نشد',
     );
     return '$_temp0';
   }
@@ -7753,7 +7753,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get supportEmpty => 'No one has written yet';
 
   @override
-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
+  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
 
   @override
   String get supportMarkDone => 'Done';
@@ -7802,7 +7802,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get supportChannelName => 'Inbox';
 
   @override
-  String get supportChannelLine => 'Chats people start from the Marios row';
+  String get supportChannelLine => 'Chats people start from the CyberPingU row';
 
   @override
   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
@@ -7841,13 +7841,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
 
   @override
-  String get settingsWriteToMarios => 'پیام به Marios';
+  String get settingsWriteToMarios => 'پیام به CyberPingU';
 
   @override
   String get settingsWriteToMariosHint => 'باگ، ایده، سؤال';
 
   @override
-  String get seenDevChat => 'گفت‌وگو با Marios';
+  String get seenDevChat => 'گفت‌وگو با CyberPingU';
 
   @override
   String get seenDevChatCell => 'اگر بنویسید';
@@ -7865,7 +7865,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get devWhoSeesWhat => 'این چطور کار می‌کند';
 
   @override
-  String get devWhoWords => 'با سه واژه‌ی شما، این گفت‌وگویی مثل بقیه است: Marios می‌تواند پاسخ دهد و چهره و نشان هوادار شما پیش خودتان می‌ماند.';
+  String get devWhoWords => 'با سه واژه‌ی شما، این گفت‌وگویی مثل بقیه است: CyberPingU می‌تواند پاسخ دهد و چهره و نشان هوادار شما پیش خودتان می‌ماند.';
 
   @override
   String get devWhoAnon => 'اگر ناشناس بنویسید، Kryfo نام و کلیدهای تازه‌ای فقط برای این گفت‌وگو می‌سازد. این‌ها روی همین گوشی می‌مانند و هرگز جای دیگری به کار نمی‌روند.';
@@ -7883,16 +7883,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get devWhoChoiceStays => 'انتخاب شما با این گفت‌وگو می‌ماند.';
 
   @override
-  String get devUpdateToWrite => 'برای پیام دادن به Marios، Kryfo را به‌روز کنید.';
+  String get devUpdateToWrite => 'برای پیام دادن به CyberPingU، Kryfo را به‌روز کنید.';
 
   @override
-  String get devKeyCheckFailed => 'بررسی کلید Marios ممکن نشد. چیزی فرستاده نشد.';
+  String get devKeyCheckFailed => 'بررسی کلید CyberPingU ممکن نشد. چیزی فرستاده نشد.';
 
   @override
-  String get devLockLine => 'Marios این‌ها را می‌خواند. وقتی پاسخ داد، می‌توانید بیشتر بنویسید.';
+  String get devLockLine => 'CyberPingU این‌ها را می‌خواند. وقتی پاسخ داد، می‌توانید بیشتر بنویسید.';
 
   @override
-  String get devNewKey => 'Marios کلید تازه‌ای دارد';
+  String get devNewKey => 'CyberPingU کلید تازه‌ای دارد';
 
   @override
   String get devStartNewChat => 'شروع گفت‌وگوی تازه';
@@ -8002,7 +8002,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appKeyBlocked => 'این کلید را مسدود کرده‌اید. برای افزودنش، از «مسدودشده‌ها» در تنظیمات رفع مسدودیت کنید.';
 
   @override
-  String get devLinkGone => 'گفتگو با Marios را حذف کرده‌اید. برای شروع گفتگوی تازه، در تنظیمات روی «پیام به Marios» بزنید.';
+  String get devLinkGone => 'گفتگو با CyberPingU را حذف کرده‌اید. برای شروع گفتگوی تازه، در تنظیمات روی «پیام به CyberPingU» بزنید.';
 
   @override
   String lockTooManyTriesFor(Object left) {
@@ -11579,7 +11579,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get connCheckAgain => 'بررسی دوباره';
 
   @override
-  String get connCheckSend => 'ارسال برای Marios';
+  String get connCheckSend => 'ارسال برای CyberPingU';
 
   @override
   String get storyRow => 'داستانت را بگو';
