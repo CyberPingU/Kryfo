@@ -1,8 +1,93 @@
+diff --git a/mobile/lib/l10n/app_am.arb b/mobile/lib/l10n/app_am.arb
+index fe691ade7..b7da80516 100644
+--- a/mobile/lib/l10n/app_am.arb
++++ b/mobile/lib/l10n/app_am.arb
+@@ -1454,7 +1454,7 @@
+   "settingsVersion": "ስሪት",
+   "settingsReportAnIssue": "ችግር ያሳውቁ",
+   "settingsReportInKryfo": "በKryfo ይጻፉ",
+-  "settingsReportInKryfoSub": "ከMarios ጋር ያለው ውይይት። ማንነትዎን ሳያሳውቁ መጻፍ ይችላሉ።",
++  "settingsReportInKryfoSub": "ከCyberPingU ጋር ያለው ውይይት። ማንነትዎን ሳያሳውቁ መጻፍ ይችላሉ።",
+   "settingsReportByEmail": "ኢሜይል ይላኩ",
+   "settingsReportByEmailSub": "gnosiworks@proton.me፣ ከኢሜይል መተግበሪያዎ",
+   "settingsBugOrSecurityFlaw": "ስህተት ወይም የደህንነት ጉድለት",
+@@ -2238,38 +2238,38 @@
+   "stickerLabel": "ተለጣፊ",
+   "timedMessageLabel": "ጊዜ ያለው መልእክት",
+   "stickerNewer": "ከአዲስ የKryfo ስሪት",
+-  "devLinkMismatch": "ይህ ሊንክ Marios ነኝ ይላል፣ ግን ቁልፉ አይዛመድም። አልታከለም።",
+-  "devName": "Marios",
+-  "devRowTitle": "Marios · Kryfoን የሠራው",
+-  "devWelcome": "ሰላም፣ Marios ነኝ፣ Kryfoን እሠራለሁ። ማንኛውንም ነገር ይንገሩኝ፦ ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች። ሁሉንም አነባለሁ።",
++  "devLinkMismatch": "ይህ ሊንክ CyberPingU ነኝ ይላል፣ ግን ቁልፉ አይዛመድም። አልታከለም።",
++  "devName": "CyberPingU",
++  "devRowTitle": "CyberPingU · Kryfoን የሠራው",
++  "devWelcome": "ሰላም፣ CyberPingU ነኝ፣ Kryfoን እሠራለሁ። ማንኛውንም ነገር ይንገሩኝ፦ ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች። ሁሉንም አነባለሁ።",
+   "devPinned": "በKryfo ውስጥ የተሰካ",
+   "devAnonymous": "ማንነት ያልታወቀ",
+-  "devAboutLine": "የMarios ቁልፍ በKryfo ውስጥ ተሠርቷል። ከእሱ የሚመጣ እያንዳንዱ መልእክት ከእሱ ጋር ይረጋገጣል፣ ስለዚህ ሌላ ማንም እንደ እሱ ሊጽፍ አይችልም።",
++  "devAboutLine": "የCyberPingU ቁልፍ በKryfo ውስጥ ተሠርቷል። ከእሱ የሚመጣ እያንዳንዱ መልእክት ከእሱ ጋር ይረጋገጣል፣ ስለዚህ ሌላ ማንም እንደ እሱ ሊጽፍ አይችልም።",
+   "devKeyLabel": "የእሱ ቁልፍ",
+   "devDeleteLine": "እያንዳንዱ መልእክት ይጠፋል፣ ውይይቱም አይመለስም።",
+   "devDeleteLineAnon": "እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም።",
+-  "devDeleteLineBack": "እያንዳንዱ መልእክት ይጠፋል፣ ውይይቱም አይመለስም። የላኩት ከMarios ስልክም ይመለሳል።",
+-  "devDeleteLineAnonBack": "እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም። የላኩት ከMarios ስልክም ይመለሳል።",
+-  "devDeleteNotTakenBack": "{count, plural, one{{count} መልእክት ከMarios ስልክ ሊመለስ አልቻለም} other{{count} መልእክቶች ከMarios ስልክ ሊመለሱ አልቻሉም}}",
++  "devDeleteLineBack": "እያንዳንዱ መልእክት ይጠፋል፣ ውይይቱም አይመለስም። የላኩት ከCyberPingU ስልክም ይመለሳል።",
++  "devDeleteLineAnonBack": "እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም። የላኩት ከCyberPingU ስልክም ይመለሳል።",
++  "devDeleteNotTakenBack": "{count, plural, one{{count} መልእክት ከCyberPingU ስልክ ሊመለስ አልቻለም} other{{count} መልእክቶች ከCyberPingU ስልክ ሊመለሱ አልቻሉም}}",
+   "devDeleteFailed": "ውይይቱ ሊሰረዝ አልቻለም። እንደገና ይሞክሩ።",
+-  "settingsWriteToMarios": "ለMarios ይጻፉ",
++  "settingsWriteToMarios": "ለCyberPingU ይጻፉ",
+   "settingsWriteToMariosHint": "ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች",
+-  "seenDevChat": "የMarios ውይይት",
++  "seenDevChat": "የCyberPingU ውይይት",
+   "seenDevChatCell": "ከጻፉ",
+   "seenDevChatLine": "እስኪጽፉ ድረስ ምንም። ከዚያ የሚልኩት፣ እና ማንነትዎን ሳያሳውቁ ካልጻፉ ሦስቱ ቃላትዎ።",
+   "devWriteAnonymously": "ማንነቴን ሳላሳውቅ ልጻፍ",
+   "devUseMyWords": "ሦስቱን ቃላቴን ተጠቀም",
+   "devWhoSeesWhat": "ይህ እንዴት እንደሚሠራ",
+-  "devWhoWords": "በሦስቱ ቃላትዎ እንደማንኛውም ውይይት ነው፦ Marios መልሶ ሊጽፍ ይችላል፣ ፊትዎ እና የደጋፊ ባጅዎ ከእርስዎ ጋር ይቆያሉ።",
++  "devWhoWords": "በሦስቱ ቃላትዎ እንደማንኛውም ውይይት ነው፦ CyberPingU መልሶ ሊጽፍ ይችላል፣ ፊትዎ እና የደጋፊ ባጅዎ ከእርስዎ ጋር ይቆያሉ።",
+   "devWhoAnon": "ማንነትዎን ሳያሳውቁ ሲሆን Kryfo ለዚህ ውይይት ብቻ አዲስ ስም እና ቁልፎች ይሠራል። በዚህ ስልክ ላይ ይቆያሉ፣ ሌላ ቦታም በጭራሽ አይውሉም።",
+   "devWhoAnonDesk": "ማንነትዎን ሳያሳውቁ ሲሆን Kryfo ለዚህ ውይይት ብቻ አዲስ ስም እና ቁልፎች ይሠራል። በዚህ ኮምፒውተር ላይ ይቆያሉ፣ ሌላ ቦታም በጭራሽ አይውሉም።",
+   "devWhoNothingYet": "የመጀመሪያ መልእክትዎን እስኪልኩ ድረስ ምንም ከስልክዎ አይወጣም።",
+   "devWhoNothingYetDesk": "የመጀመሪያ መልእክትዎን እስኪልኩ ድረስ ምንም ከኮምፒውተርዎ አይወጣም።",
+   "devWhoChoiceStays": "ምርጫዎ ከዚህ ውይይት ጋር ይቆያል።",
+-  "devUpdateToWrite": "ለMarios መልእክት ለመላክ Kryfoን ያዘምኑ።",
+-  "devKeyCheckFailed": "የMarios ቁልፍ ሊረጋገጥ አልቻለም። ምንም አልተላከም።",
+-  "devLockLine": "Marios እነዚህን ያነባል። ሲመልስ ተጨማሪ መጻፍ ይችላሉ።",
+-  "devNewKey": "Marios አዲስ ቁልፍ አለው",
++  "devUpdateToWrite": "ለCyberPingU መልእክት ለመላክ Kryfoን ያዘምኑ።",
++  "devKeyCheckFailed": "የCyberPingU ቁልፍ ሊረጋገጥ አልቻለም። ምንም አልተላከም።",
++  "devLockLine": "CyberPingU እነዚህን ያነባል። ሲመልስ ተጨማሪ መጻፍ ይችላሉ።",
++  "devNewKey": "CyberPingU አዲስ ቁልፍ አለው",
+   "devStartNewChat": "አዲስ ውይይት ጀምር",
+   "devKeyRetired": "ይህ ቁልፍ ጡረታ ወጥቷል። እዚህ ምንም ተጨማሪ መላክም መቀበልም አይቻልም።",
+   "devNamelessLine": "ለዚህ ውይይት የተሠራው ስም በተሠራበት ስልክ ላይ ይቆያል፣ ስለዚህ እዚህ ማንበብ ብቻ ይቻላል።",
+@@ -2303,7 +2303,7 @@
+   "groupAdminGoneLineDesk": "አስተዳዳሪው ከዚህ ኮምፒውተር ተወግዷል። የቡድን ለውጦች ከአሁን በኋላ አይደርሱዎትም።",
+   "blockedKey": "የታገደ ቁልፍ",
+   "appKeyBlocked": "ይህን ቁልፍ አግደዋል። ለማከል በቅንብሮች ውስጥ በየታገዱ ስር እገዳውን ያንሱ።",
+-  "devLinkGone": "ከMarios ጋር ያለውን ውይይት ሰርዘዋል። አዲስ ለመጀመር በቅንብሮች ውስጥ ለMarios ይጻፉ የሚለውን መታ ያድርጉ።",
++  "devLinkGone": "ከCyberPingU ጋር ያለውን ውይይት ሰርዘዋል። አዲስ ለመጀመር በቅንብሮች ውስጥ ለCyberPingU ይጻፉ የሚለውን መታ ያድርጉ።",
+   "lockTooManyTriesFor": "በጣም ብዙ ሙከራዎች · {left}",
+   "gifBadge": "GIF",
+   "gifPlay": "GIF አጫውት",
+@@ -3369,7 +3369,7 @@
+   "connCheckLine": "የሚጋራው ሁሉ ይህ ነው፦ Tor እዚህ እንዴት እንደሚወጣ፣ ምን ያህል ጊዜ እንደወሰደ እና ምን እንዳላለፈ። የIP አድራሻ የለም፣ አካባቢ የለም፣ የድልድይ መስመሮች የሉም፣ መሣሪያዎን የሚጠቅስ ምንም የለም። እስኪቀዱት ወይም እስኪልኩት ድረስ ምንም አይወጣም።",
+   "connCheckEnglish": "ፍተሻው በእንግሊዝኛ ነው፣ ስለዚህ በሁሉም ቦታ በተመሳሳይ ይነበባል።",
+   "connCheckAgain": "እንደገና ፈትሽ",
+-  "connCheckSend": "ለMarios ላክ",
++  "connCheckSend": "ለCyberPingU ላክ",
+   "storyRow": "ታሪክዎን ያጋሩ",
+   "storyHint": "Kryfoን ለምን እንደሚጠቀሙ፣ በራስዎ ቃላት። ታሪኮች የሚጋሩት በፈቃድዎ ብቻ ነው።",
+   "storyHintAnon": "Kryfoን ለምን እንደሚጠቀሙ፣ በራስዎ ቃላት። ማንነትዎን ሳያሳውቁ መጻፍ ይችላሉ፣ ታሪኮችም የሚጋሩት በፈቃድዎ ብቻ ነው።",
 diff --git a/mobile/lib/l10n/app_ar.arb b/mobile/lib/l10n/app_ar.arb
-index 98c3f0e49..3141368ca 100644
+index d948a0d6b..17eb9392a 100644
 --- a/mobile/lib/l10n/app_ar.arb
 +++ b/mobile/lib/l10n/app_ar.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "الإصدار",
    "settingsReportAnIssue": "الإبلاغ عن مشكلة",
    "settingsReportInKryfo": "الكتابة في Kryfo",
@@ -11,7 +96,7 @@ index 98c3f0e49..3141368ca 100644
    "settingsReportByEmail": "إرسال بريد إلكتروني",
    "settingsReportByEmailSub": "gnosiworks@proton.me، من تطبيق البريد لديك",
    "settingsBugOrSecurityFlaw": "خلل أو ثغرة أمنية",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "ملصق",
    "timedMessageLabel": "رسالة مؤقتة",
    "stickerNewer": "من إصدار أحدث من Kryfo",
@@ -65,7 +150,7 @@ index 98c3f0e49..3141368ca 100644
    "devStartNewChat": "ابدأ محادثة جديدة",
    "devKeyRetired": "أُوقف هذا المفتاح. لا يمكن إرسال أي شيء أو استلامه هنا بعد الآن.",
    "devNamelessLine": "يبقى الاسم الذي صُنع لهذه المحادثة على الهاتف الذي صُنع عليه، لذا يمكن هنا قراءتها فقط.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "أُزيل مشرفها من هذا الحاسوب. لم تعد تغييرات المجموعة تصل إليك.",
    "blockedKey": "مفتاح محظور",
    "appKeyBlocked": "لقد حظرت هذا المفتاح. ألغِ حظره من «المحظورون» في الإعدادات لتضيفه.",
@@ -74,7 +159,7 @@ index 98c3f0e49..3141368ca 100644
    "lockTooManyTriesFor": "محاولات كثيرة جدًا · ⁨{left}⁩",
    "gifBadge": "GIF",
    "gifPlay": "تشغيل GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "هذا كل ما ستتم مشاركته: كيف يخرج Tor من هنا، وكم استغرق، وما الذي لم ينجح. لا عنوان IP، ولا موقع، ولا أسطر جسور، ولا معرّفات أجهزة. لا يخرج شيء حتى تنسخه أو ترسله بنفسك.",
    "connCheckEnglish": "الفحص باللغة الإنجليزية، ليُقرأ بالطريقة نفسها في كل مكان.",
    "connCheckAgain": "افحص مجددًا",
@@ -83,11 +168,96 @@ index 98c3f0e49..3141368ca 100644
    "storyRow": "شارك قصتك",
    "storyHint": "لماذا تستخدم Kryfo، بكلماتك أنت. لا تُشارَك القصص إلا بموافقتك.",
    "storyHintAnon": "لماذا تستخدم Kryfo، بكلماتك أنت. يمكنك الكتابة دون الكشف عن هويتك، ولا تُشارَك القصص إلا بموافقتك.",
+diff --git a/mobile/lib/l10n/app_bn.arb b/mobile/lib/l10n/app_bn.arb
+index 398ac883e..a37f04d1a 100644
+--- a/mobile/lib/l10n/app_bn.arb
++++ b/mobile/lib/l10n/app_bn.arb
+@@ -1454,7 +1454,7 @@
+   "settingsVersion": "সংস্করণ",
+   "settingsReportAnIssue": "সমস্যা জানান",
+   "settingsReportInKryfo": "Kryfo-তে লিখুন",
+-  "settingsReportInKryfoSub": "Marios-এর সাথে চ্যাট। নাম গোপন রেখে লিখতে পারেন।",
++  "settingsReportInKryfoSub": "CyberPingU-এর সাথে চ্যাট। নাম গোপন রেখে লিখতে পারেন।",
+   "settingsReportByEmail": "ইমেল পাঠান",
+   "settingsReportByEmailSub": "gnosiworks@proton.me, আপনার মেইল অ্যাপ থেকে",
+   "settingsBugOrSecurityFlaw": "বাগ বা নিরাপত্তার ত্রুটি",
+@@ -2238,38 +2238,38 @@
+   "stickerLabel": "স্টিকার",
+   "timedMessageLabel": "সময় বাঁধা মেসেজ",
+   "stickerNewer": "Kryfo-র নতুন সংস্করণ থেকে",
+-  "devLinkMismatch": "এই লিংক বলছে এটি Marios, কিন্তু এর চাবি মেলে না। এটি যোগ করা হয়নি।",
+-  "devName": "Marios",
+-  "devRowTitle": "Marios · Kryfo বানিয়েছেন",
+-  "devWelcome": "হ্যালো, আমি Marios, Kryfo বানাই। যা খুশি বলুন: বাগ, আইডিয়া, প্রশ্ন। আমি সব পড়ি।",
++  "devLinkMismatch": "এই লিংক বলছে এটি CyberPingU, কিন্তু এর চাবি মেলে না। এটি যোগ করা হয়নি।",
++  "devName": "CyberPingU",
++  "devRowTitle": "CyberPingU · Kryfo বানিয়েছেন",
++  "devWelcome": "হ্যালো, আমি CyberPingU, Kryfo বানাই। যা খুশি বলুন: বাগ, আইডিয়া, প্রশ্ন। আমি সব পড়ি।",
+   "devPinned": "Kryfo-তে বসানো",
+   "devAnonymous": "নাম গোপন",
+-  "devAboutLine": "Marios-এর চাবি Kryfo-র ভেতরেই বসানো। তাঁর প্রতিটি মেসেজ এর সাথে মিলিয়ে দেখা হয়, তাই অন্য কেউ তাঁর নামে লিখতে পারে না।",
++  "devAboutLine": "CyberPingU-এর চাবি Kryfo-র ভেতরেই বসানো। তাঁর প্রতিটি মেসেজ এর সাথে মিলিয়ে দেখা হয়, তাই অন্য কেউ তাঁর নামে লিখতে পারে না।",
+   "devKeyLabel": "তাঁর চাবি",
+   "devDeleteLine": "প্রতিটি মেসেজ চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না।",
+   "devDeleteLineAnon": "প্রতিটি মেসেজ আর এই চ্যাটের জন্য তৈরি নামটি চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না।",
+-  "devDeleteLineBack": "প্রতিটি মেসেজ চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা Marios-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।",
+-  "devDeleteLineAnonBack": "প্রতিটি মেসেজ আর এই চ্যাটের জন্য তৈরি নামটি চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা Marios-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।",
+-  "devDeleteNotTakenBack": "{count, plural, one{{count}টি মেসেজ Marios-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি} other{{count}টি মেসেজ Marios-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি}}",
++  "devDeleteLineBack": "প্রতিটি মেসেজ চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা CyberPingU-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।",
++  "devDeleteLineAnonBack": "প্রতিটি মেসেজ আর এই চ্যাটের জন্য তৈরি নামটি চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা CyberPingU-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।",
++  "devDeleteNotTakenBack": "{count, plural, one{{count}টি মেসেজ CyberPingU-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি} other{{count}টি মেসেজ CyberPingU-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি}}",
+   "devDeleteFailed": "চ্যাটটি ডিলিট করা যায়নি। আবার চেষ্টা করুন।",
+-  "settingsWriteToMarios": "Marios-কে লিখুন",
++  "settingsWriteToMarios": "CyberPingU-কে লিখুন",
+   "settingsWriteToMariosHint": "বাগ, আইডিয়া, প্রশ্ন",
+-  "seenDevChat": "Marios-এর সাথে চ্যাট",
++  "seenDevChat": "CyberPingU-এর সাথে চ্যাট",
+   "seenDevChatCell": "আপনি লিখলে",
+   "seenDevChatLine": "আপনি না লেখা পর্যন্ত কিছুই না। তারপর আপনি যা পাঠান, আর আপনার তিনটি শব্দ, যদি না নাম গোপন রেখে লেখেন।",
+   "devWriteAnonymously": "নাম গোপন রেখে লিখুন",
+   "devUseMyWords": "আমার তিনটি শব্দ ব্যবহার করুন",
+   "devWhoSeesWhat": "এটি কীভাবে কাজ করে",
+-  "devWhoWords": "আপনার তিনটি শব্দ দিয়ে লিখলে এটি অন্য যেকোনো চ্যাটের মতোই: Marios উত্তর দিতে পারেন, আর আপনার মুখ ও সমর্থক ব্যাজ আপনার সাথেই থাকে।",
++  "devWhoWords": "আপনার তিনটি শব্দ দিয়ে লিখলে এটি অন্য যেকোনো চ্যাটের মতোই: CyberPingU উত্তর দিতে পারেন, আর আপনার মুখ ও সমর্থক ব্যাজ আপনার সাথেই থাকে।",
+   "devWhoAnon": "নাম গোপন রাখলে Kryfo শুধু এই চ্যাটের জন্য একটি নতুন নাম আর চাবি তৈরি করে। সেগুলো এই ফোনেই থাকে এবং আর কোথাও কখনো ব্যবহার হয় না।",
+   "devWhoAnonDesk": "নাম গোপন রাখলে Kryfo শুধু এই চ্যাটের জন্য একটি নতুন নাম আর চাবি তৈরি করে। সেগুলো এই কম্পিউটারেই থাকে এবং আর কোথাও কখনো ব্যবহার হয় না।",
+   "devWhoNothingYet": "প্রথম মেসেজ না পাঠানো পর্যন্ত কিছুই আপনার ফোন ছেড়ে যায় না।",
+   "devWhoNothingYetDesk": "প্রথম মেসেজ না পাঠানো পর্যন্ত কিছুই আপনার কম্পিউটার ছেড়ে যায় না।",
+   "devWhoChoiceStays": "আপনার বেছে নেওয়াটা এই চ্যাটের সাথেই থাকে।",
+-  "devUpdateToWrite": "Marios-কে মেসেজ করতে Kryfo আপডেট করুন।",
+-  "devKeyCheckFailed": "Marios-এর চাবি যাচাই করা গেল না। কিছুই পাঠানো হয়নি।",
+-  "devLockLine": "Marios এগুলো পড়বেন। তিনি উত্তর দিলে আরও লিখতে পারবেন।",
+-  "devNewKey": "Marios-এর একটি নতুন চাবি আছে",
++  "devUpdateToWrite": "CyberPingU-কে মেসেজ করতে Kryfo আপডেট করুন।",
++  "devKeyCheckFailed": "CyberPingU-এর চাবি যাচাই করা গেল না। কিছুই পাঠানো হয়নি।",
++  "devLockLine": "CyberPingU এগুলো পড়বেন। তিনি উত্তর দিলে আরও লিখতে পারবেন।",
++  "devNewKey": "CyberPingU-এর একটি নতুন চাবি আছে",
+   "devStartNewChat": "নতুন চ্যাট শুরু করুন",
+   "devKeyRetired": "এই চাবি অবসরে গেছে। এখানে আর কিছু পাঠানো বা পাওয়া যাবে না।",
+   "devNamelessLine": "এই চ্যাটের জন্য তৈরি নামটি যে ফোনে তৈরি হয়েছিল সেখানেই থাকে, তাই এখানে এটি শুধু পড়া যায়।",
+@@ -2303,7 +2303,7 @@
+   "groupAdminGoneLineDesk": "এর অ্যাডমিনকে এই কম্পিউটার থেকে সরানো হয়েছে। গ্রুপের পরিবর্তন আর আপনার কাছে পৌঁছায় না।",
+   "blockedKey": "ব্লক করা চাবি",
+   "appKeyBlocked": "আপনি এই চাবি ব্লক করেছেন। যোগ করতে সেটিংসে ব্লক করা-এর মধ্যে এটি আনব্লক করুন।",
+-  "devLinkGone": "আপনি Marios-এর সাথে চ্যাট ডিলিট করেছেন। নতুন একটি শুরু করতে সেটিংসে Marios-কে লিখুন-এ ট্যাপ করুন।",
++  "devLinkGone": "আপনি CyberPingU-এর সাথে চ্যাট ডিলিট করেছেন। নতুন একটি শুরু করতে সেটিংসে CyberPingU-কে লিখুন-এ ট্যাপ করুন।",
+   "lockTooManyTriesFor": "অনেকবার চেষ্টা হয়েছে · {left}",
+   "gifBadge": "GIF",
+   "gifPlay": "GIF চালান",
+@@ -3369,7 +3369,7 @@
+   "connCheckLine": "যা শেয়ার হবে তার সবই এটি: এখানে Tor কীভাবে বের হয়, কত সময় লেগেছে আর কী পৌঁছায়নি। কোনো IP ঠিকানা নেই, লোকেশন নেই, ব্রিজ লাইন নেই, আপনার ডিভাইস চেনায় এমন কিছুই নেই। আপনি কপি বা পাঠানো না পর্যন্ত কিছুই বাইরে যায় না।",
+   "connCheckEnglish": "যাচাইটি ইংরেজিতে, যাতে সব জায়গায় একইভাবে পড়া যায়।",
+   "connCheckAgain": "আবার দেখুন",
+-  "connCheckSend": "Marios-কে পাঠান",
++  "connCheckSend": "CyberPingU-কে পাঠান",
+   "storyRow": "আপনার গল্প বলুন",
+   "storyHint": "আপনি কেন Kryfo ব্যবহার করেন, আপনার নিজের ভাষায়। গল্প শুধু আপনার সম্মতিতেই শেয়ার হয়।",
+   "storyHintAnon": "আপনি কেন Kryfo ব্যবহার করেন, আপনার নিজের ভাষায়। নাম গোপন রেখে লিখতে পারেন, আর গল্প শুধু আপনার সম্মতিতেই শেয়ার হয়।",
 diff --git a/mobile/lib/l10n/app_de.arb b/mobile/lib/l10n/app_de.arb
-index 0bf525976..f01f782a5 100644
+index d44401f1e..ba416a85e 100644
 --- a/mobile/lib/l10n/app_de.arb
 +++ b/mobile/lib/l10n/app_de.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Version",
    "settingsReportAnIssue": "Problem melden",
    "settingsReportInKryfo": "In Kryfo schreiben",
@@ -96,7 +266,7 @@ index 0bf525976..f01f782a5 100644
    "settingsReportByEmail": "E-Mail senden",
    "settingsReportByEmailSub": "gnosiworks@proton.me, aus deiner Mail-App",
    "settingsBugOrSecurityFlaw": "Fehler oder Sicherheitslücke",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Sticker",
    "timedMessageLabel": "Befristete Nachricht",
    "stickerNewer": "Aus einem neueren Kryfo",
@@ -150,7 +320,7 @@ index 0bf525976..f01f782a5 100644
    "devStartNewChat": "Neuen Chat beginnen",
    "devKeyRetired": "Dieser Schlüssel wurde stillgelegt. Hier kann nichts mehr gesendet oder empfangen werden.",
    "devNamelessLine": "Der Name, der für diesen Chat gemacht wurde, bleibt auf dem Handy, auf dem er entstand. Hier kann der Chat nur gelesen werden.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Der Admin wurde von diesem Computer entfernt. Änderungen an der Gruppe kommen nicht mehr bei dir an.",
    "blockedKey": "Blockierter Schlüssel",
    "appKeyBlocked": "Du hast diesen Schlüssel blockiert. Gib ihn unter „Blockiert“ in den Einstellungen frei, um ihn hinzuzufügen.",
@@ -159,7 +329,7 @@ index 0bf525976..f01f782a5 100644
    "lockTooManyTriesFor": "Zu viele Versuche · {left}",
    "gifBadge": "GIF",
    "gifPlay": "GIF abspielen",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Das ist alles, was geteilt würde: wie Tor hier rauskommt, wie lange es gedauert hat und was nicht durchkam. Keine IP-Adresse, kein Standort, keine Brückenzeilen, keine Gerätekennungen. Nichts verlässt das Gerät, bis du es kopierst oder sendest.",
    "connCheckEnglish": "Der Bericht ist auf Englisch, damit er überall gleich lesbar ist.",
    "connCheckAgain": "Erneut prüfen",
@@ -169,10 +339,10 @@ index 0bf525976..f01f782a5 100644
    "storyHint": "Warum du Kryfo nutzt, in deinen eigenen Worten. Geschichten werden nur mit deiner Zustimmung geteilt.",
    "storyHintAnon": "Warum du Kryfo nutzt, in deinen eigenen Worten. Du kannst anonym schreiben, und Geschichten werden nur mit deiner Zustimmung geteilt.",
 diff --git a/mobile/lib/l10n/app_en.arb b/mobile/lib/l10n/app_en.arb
-index 1827adb5b..8a70f4c1f 100644
+index 64442eefc..1ccb6d1ff 100644
 --- a/mobile/lib/l10n/app_en.arb
 +++ b/mobile/lib/l10n/app_en.arb
-@@ -6718,7 +6718,7 @@
+@@ -6794,7 +6794,7 @@
    "@settingsReportInKryfo": {
      "description": "screens/settings_screen.dart"
    },
@@ -181,7 +351,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@settingsReportInKryfoSub": {
      "description": "screens/settings_screen.dart"
    },
-@@ -10311,19 +10311,19 @@
+@@ -10519,19 +10519,19 @@
    "@stickerNewer": {
      "description": "under a sticker this version does not have (stickers/sticker_bubble.dart)"
    },
@@ -205,7 +375,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@devWelcome": {
      "description": "screens/home_screen.dart, screens/archived_screen.dart: the first line of the developer chat, in his words. also the row's preview until a message says more"
    },
-@@ -10335,7 +10335,7 @@
+@@ -10543,7 +10543,7 @@
    "@devAnonymous": {
      "description": "screens/dev_about_sheet.dart: a small chip: this chat with the developer was started under a name made for it"
    },
@@ -214,7 +384,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@devAboutLine": {
      "description": "screens/dev_about_sheet.dart: the developer chat's sheet: why nobody else can write as him"
    },
-@@ -10351,15 +10351,15 @@
+@@ -10559,15 +10559,15 @@
    "@devDeleteLineAnon": {
      "description": "screens/dev_about_sheet.dart: asked before a developer chat started anonymously is deleted"
    },
@@ -233,7 +403,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@devDeleteNotTakenBack": {
      "description": "screens/dev_about_sheet.dart: a toast after the developer chat was deleted, when some of what was sent could not be taken back from his phone in time. Marios stays in Latin letters",
      "placeholders": {
-@@ -10402,7 +10402,7 @@
+@@ -10610,7 +10610,7 @@
    "@supportEmpty": {
      "description": "screens/support_screen.dart: the empty inbox. Only the developer's own phone shows it, in English."
    },
@@ -242,7 +412,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@supportEmptyLine": {
      "description": "screens/support_screen.dart: under No one has written yet. Only the developer's own phone shows it, in English."
    },
-@@ -10450,7 +10450,7 @@
+@@ -10658,7 +10658,7 @@
    "@supportChannelName": {
      "description": "notifications.dart: the name of the notification channel in android's settings. Only the developer's own phone shows it, in English."
    },
@@ -251,7 +421,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@supportChannelLine": {
      "description": "notifications.dart: the channel's line in android's settings. Only the developer's own phone shows it, in English."
    },
-@@ -10502,7 +10502,7 @@
+@@ -10710,7 +10710,7 @@
    "@supportDevCardOff": {
      "description": "screens/settings_screen.dart: a toast after supportCopyDevCard when the card could not be read or is not the pinned one. Only the developer's own phone shows it, in English."
    },
@@ -260,7 +430,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@settingsWriteToMarios": {
      "description": "screens/settings_screen.dart: opens the chat with the developer, and brings it back after a delete"
    },
-@@ -10510,7 +10510,7 @@
+@@ -10718,7 +10718,7 @@
    "@settingsWriteToMariosHint": {
      "description": "screens/settings_screen.dart: under Write to Marios"
    },
@@ -269,7 +439,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@seenDevChat": {
      "description": "screens/seen_screen.dart: a row of the table: the chat with the developer"
    },
-@@ -10534,7 +10534,7 @@
+@@ -10742,7 +10742,7 @@
    "@devWhoSeesWhat": {
      "description": "widgets/dev_note.dart: the (i) of the note and the title of its sheet"
    },
@@ -278,7 +448,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@devWhoWords": {
      "description": "widgets/dev_note.dart: the sheet Who sees what, writing with the three words"
    },
-@@ -10558,19 +10558,19 @@
+@@ -10766,19 +10766,19 @@
    "@devWhoChoiceStays": {
      "description": "widgets/dev_note.dart: the last line of the sheet Who sees what: after the first message the choice is fixed"
    },
@@ -302,7 +472,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@devNewKey": {
      "description": "screens/chat_screen.dart: a quiet line at the top of the developer chat once a newer key of his is built into the app"
    },
-@@ -10726,7 +10726,7 @@
+@@ -10934,7 +10934,7 @@
    "@appKeyBlocked": {
      "description": "app/links.dart, handleHaloUriAdded: a link, card, code or handle whose key was blocked by notThemButton. the Blocked page lets it back"
    },
@@ -311,7 +481,7 @@ index 1827adb5b..8a70f4c1f 100644
    "@devLinkGone": {
      "description": "app/links.dart: the developer's card opened after his chat was deleted; only the settings row starts a new one"
    },
-@@ -15763,7 +15763,7 @@
+@@ -16223,7 +16223,7 @@
    "@connCheckAgain": {
      "description": "screens/conn_check_sheet.dart: builds the report again from what the app sees now"
    },
@@ -321,10 +491,10 @@ index 1827adb5b..8a70f4c1f 100644
      "description": "screens/conn_check_sheet.dart: opens the chat with the developer with the report in the composer, for the person to send. Marios stays in Latin letters"
    },
 diff --git a/mobile/lib/l10n/app_es.arb b/mobile/lib/l10n/app_es.arb
-index 045528ec9..7be52bd5c 100644
+index 27ae56837..152202d2f 100644
 --- a/mobile/lib/l10n/app_es.arb
 +++ b/mobile/lib/l10n/app_es.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Versión",
    "settingsReportAnIssue": "Informar de un problema",
    "settingsReportInKryfo": "Escribir en Kryfo",
@@ -333,7 +503,7 @@ index 045528ec9..7be52bd5c 100644
    "settingsReportByEmail": "Enviar un correo",
    "settingsReportByEmailSub": "gnosiworks@proton.me, desde tu app de correo",
    "settingsBugOrSecurityFlaw": "Error o fallo de seguridad",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Sticker",
    "timedMessageLabel": "Mensaje temporal",
    "stickerNewer": "De un Kryfo más nuevo",
@@ -387,7 +557,7 @@ index 045528ec9..7be52bd5c 100644
    "devStartNewChat": "Empezar un chat nuevo",
    "devKeyRetired": "Esta clave se retiró. Aquí ya no se puede enviar ni recibir nada.",
    "devNamelessLine": "El nombre creado para este chat se queda en el teléfono donde se creó, así que aquí el chat solo se puede leer.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Su admin se quitó de este ordenador. Los cambios del grupo ya no te llegan.",
    "blockedKey": "Clave bloqueada",
    "appKeyBlocked": "Bloqueaste esta clave. Desbloquéala en «Bloqueados», en Ajustes, para añadirla.",
@@ -396,7 +566,7 @@ index 045528ec9..7be52bd5c 100644
    "lockTooManyTriesFor": "Demasiados intentos · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Reproducir GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Esto es todo lo que se compartiría: cómo sale Tor desde aquí, cuánto tardó y qué no pasó. Sin dirección IP, sin ubicación, sin líneas de puente, sin identificadores del dispositivo. Nada sale hasta que lo copies o lo envíes.",
    "connCheckEnglish": "La revisión está en inglés, para que se lea igual en todas partes.",
    "connCheckAgain": "Revisar de nuevo",
@@ -406,10 +576,10 @@ index 045528ec9..7be52bd5c 100644
    "storyHint": "Por qué usas Kryfo, con tus propias palabras. Las historias solo se comparten con tu consentimiento.",
    "storyHintAnon": "Por qué usas Kryfo, con tus propias palabras. Puedes escribir de forma anónima, y las historias solo se comparten con tu consentimiento.",
 diff --git a/mobile/lib/l10n/app_fa.arb b/mobile/lib/l10n/app_fa.arb
-index 9449275bd..1fc146fde 100644
+index cbff5cc71..521aa7c5b 100644
 --- a/mobile/lib/l10n/app_fa.arb
 +++ b/mobile/lib/l10n/app_fa.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "نسخه",
    "settingsReportAnIssue": "گزارش مشکل",
    "settingsReportInKryfo": "نوشتن در Kryfo",
@@ -418,7 +588,7 @@ index 9449275bd..1fc146fde 100644
    "settingsReportByEmail": "فرستادن ایمیل",
    "settingsReportByEmailSub": "gnosiworks@proton.me، از برنامه‌ی ایمیل شما",
    "settingsBugOrSecurityFlaw": "باگ یا نقص امنیتی",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "استیکر",
    "timedMessageLabel": "پیام زمان‌دار",
    "stickerNewer": "از نسخه‌ی جدیدتر Kryfo",
@@ -472,7 +642,7 @@ index 9449275bd..1fc146fde 100644
    "devStartNewChat": "شروع گفت‌وگوی تازه",
    "devKeyRetired": "این کلید کنار گذاشته شده است. دیگر این‌جا چیزی فرستاده یا دریافت نمی‌شود.",
    "devNamelessLine": "نامی که برای این گفت‌وگو ساخته شد روی همان گوشی‌ای می‌ماند که در آن ساخته شده، پس این‌جا این گفت‌وگو فقط خواندنی است.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "مدیر آن از این رایانه حذف شد. تغییرات گروه دیگر به شما نمی‌رسد.",
    "blockedKey": "کلید مسدودشده",
    "appKeyBlocked": "این کلید را مسدود کرده‌اید. برای افزودنش، از «مسدودشده‌ها» در تنظیمات رفع مسدودیت کنید.",
@@ -481,7 +651,7 @@ index 9449275bd..1fc146fde 100644
    "lockTooManyTriesFor": "تلاش بیش از حد · ⁨{left}⁩",
    "gifBadge": "GIF",
    "gifPlay": "پخش گیف",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "این همه چیزی است که به اشتراک گذاشته می‌شود: Tor از اینجا چطور بیرون می‌رود، چقدر طول کشید و چه چیزی رد نشد. بدون نشانی IP، بدون مکان، بدون خطوط پل، بدون شناسه دستگاه. تا وقتی خودتان کپی یا ارسالش نکنید، چیزی بیرون نمی‌رود.",
    "connCheckEnglish": "این گزارش به انگلیسی است تا همه‌جا یکسان خوانده شود.",
    "connCheckAgain": "بررسی دوباره",
@@ -491,10 +661,10 @@ index 9449275bd..1fc146fde 100644
    "storyHint": "چرا از Kryfo استفاده می‌کنید، با کلمات خودتان. داستان‌ها فقط با رضایت شما به اشتراک گذاشته می‌شوند.",
    "storyHintAnon": "چرا از Kryfo استفاده می‌کنید، با کلمات خودتان. می‌توانید ناشناس بنویسید و داستان‌ها فقط با رضایت شما به اشتراک گذاشته می‌شوند.",
 diff --git a/mobile/lib/l10n/app_fr.arb b/mobile/lib/l10n/app_fr.arb
-index 3f9bdffe8..6b4dc3997 100644
+index 8dee7a7d9..d973cdf32 100644
 --- a/mobile/lib/l10n/app_fr.arb
 +++ b/mobile/lib/l10n/app_fr.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Version",
    "settingsReportAnIssue": "Signaler un problème",
    "settingsReportInKryfo": "Écrire dans Kryfo",
@@ -503,7 +673,7 @@ index 3f9bdffe8..6b4dc3997 100644
    "settingsReportByEmail": "Envoyer un e-mail",
    "settingsReportByEmailSub": "gnosiworks@proton.me, depuis votre app de messagerie",
    "settingsBugOrSecurityFlaw": "Bug ou faille de sécurité",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Sticker",
    "timedMessageLabel": "Message éphémère",
    "stickerNewer": "D’un Kryfo plus récent",
@@ -557,7 +727,7 @@ index 3f9bdffe8..6b4dc3997 100644
    "devStartNewChat": "Commencer une nouvelle discussion",
    "devKeyRetired": "Cette clé a été retirée. Plus rien ne peut être envoyé ni reçu ici.",
    "devNamelessLine": "Le nom créé pour cette discussion reste sur le téléphone où il a été créé. Ici, la discussion ne peut qu’être lue.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Son admin a été retiré de cet ordinateur. Les changements du groupe ne vous parviennent plus.",
    "blockedKey": "Clé bloquée",
    "appKeyBlocked": "Vous avez bloqué cette clé. Débloquez-la dans « Bloqués », dans les Paramètres, pour l’ajouter.",
@@ -566,7 +736,7 @@ index 3f9bdffe8..6b4dc3997 100644
    "lockTooManyTriesFor": "Trop d’essais · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Lire le GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Voici tout ce qui serait partagé : comment Tor sort d’ici, combien de temps cela a pris et ce qui n’est pas passé. Pas d’adresse IP, pas de position, pas de lignes de pont, pas d’identifiants d’appareil. Rien ne part tant que vous ne le copiez pas ou ne l’envoyez pas.",
    "connCheckEnglish": "Le rapport est en anglais, pour qu’il se lise partout de la même façon.",
    "connCheckAgain": "Vérifier à nouveau",
@@ -576,10 +746,10 @@ index 3f9bdffe8..6b4dc3997 100644
    "storyHint": "Pourquoi vous utilisez Kryfo, avec vos propres mots. Les histoires ne sont partagées qu’avec votre accord.",
    "storyHintAnon": "Pourquoi vous utilisez Kryfo, avec vos propres mots. Vous pouvez écrire anonymement, et les histoires ne sont partagées qu’avec votre accord.",
 diff --git a/mobile/lib/l10n/app_hi.arb b/mobile/lib/l10n/app_hi.arb
-index 2997eceb9..64c980d1b 100644
+index f226718e6..41e23a7dc 100644
 --- a/mobile/lib/l10n/app_hi.arb
 +++ b/mobile/lib/l10n/app_hi.arb
-@@ -1434,7 +1434,7 @@
+@@ -1446,7 +1446,7 @@
    "settingsVersion": "वर्शन",
    "settingsReportAnIssue": "समस्या बताएँ",
    "settingsReportInKryfo": "Kryfo में लिखें",
@@ -588,7 +758,7 @@ index 2997eceb9..64c980d1b 100644
    "settingsReportByEmail": "ईमेल भेजें",
    "settingsReportByEmailSub": "gnosiworks@proton.me, आपके मेल ऐप से",
    "settingsBugOrSecurityFlaw": "बग या सुरक्षा में ख़ामी",
-@@ -2184,38 +2184,38 @@
+@@ -2229,38 +2229,38 @@
    "stickerLabel": "स्टिकर",
    "timedMessageLabel": "मिटने वाला मैसेज",
    "stickerNewer": "Kryfo के नए वर्शन से",
@@ -642,7 +812,7 @@ index 2997eceb9..64c980d1b 100644
    "devStartNewChat": "नई चैट शुरू करें",
    "devKeyRetired": "यह कुंजी हटा दी गई है। यहाँ अब कुछ भेजा या पाया नहीं जा सकता।",
    "devNamelessLine": "इस चैट के लिए बना नाम उसी फ़ोन पर रहता है जिस पर बना था, इसलिए यहाँ इसे सिर्फ़ पढ़ा जा सकता है।",
-@@ -2249,7 +2249,7 @@
+@@ -2294,7 +2294,7 @@
    "groupAdminGoneLineDesk": "इसके एडमिन को इस कंप्यूटर से हटा दिया गया। ग्रुप के बदलाव अब आप तक नहीं पहुँचते।",
    "blockedKey": "ब्लॉक की गई कुंजी",
    "appKeyBlocked": "आपने यह कुंजी ब्लॉक की है। इसे जोड़ने के लिए सेटिंग में ब्लॉक किए गए में जाकर अनब्लॉक करें।",
@@ -651,7 +821,7 @@ index 2997eceb9..64c980d1b 100644
    "lockTooManyTriesFor": "बहुत ज़्यादा कोशिशें · {left}",
    "gifBadge": "GIF",
    "gifPlay": "GIF चलाएँ",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "बस यही साझा होगा: Tor यहां से कैसे बाहर निकलता है, इसमें कितना समय लगा और क्या नहीं हो पाया। कोई IP पता नहीं, कोई लोकेशन नहीं, कोई ब्रिज लाइन नहीं, डिवाइस की कोई पहचान नहीं। जब तक आप इसे कॉपी या भेजते नहीं, कुछ भी बाहर नहीं जाता।",
    "connCheckEnglish": "यह जांच अंग्रेज़ी में है, ताकि हर जगह एक जैसी पढ़ी जाए।",
    "connCheckAgain": "फिर से जांचें",
@@ -661,10 +831,10 @@ index 2997eceb9..64c980d1b 100644
    "storyHint": "आप Kryfo क्यों इस्तेमाल करते हैं, अपने शब्दों में। कहानियां सिर्फ़ आपकी सहमति से साझा होती हैं।",
    "storyHintAnon": "आप Kryfo क्यों इस्तेमाल करते हैं, अपने शब्दों में। आप गुमनाम रहकर लिख सकते हैं, और कहानियां सिर्फ़ आपकी सहमति से साझा होती हैं।",
 diff --git a/mobile/lib/l10n/app_id.arb b/mobile/lib/l10n/app_id.arb
-index cf21d2507..99d4870df 100644
+index ce224ab32..d15d98668 100644
 --- a/mobile/lib/l10n/app_id.arb
 +++ b/mobile/lib/l10n/app_id.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Versi",
    "settingsReportAnIssue": "Laporkan masalah",
    "settingsReportInKryfo": "Tulis di Kryfo",
@@ -673,7 +843,7 @@ index cf21d2507..99d4870df 100644
    "settingsReportByEmail": "Kirim email",
    "settingsReportByEmailSub": "gnosiworks@proton.me, dari aplikasi email-mu",
    "settingsBugOrSecurityFlaw": "Bug atau celah keamanan",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Stiker",
    "timedMessageLabel": "Pesan berwaktu",
    "stickerNewer": "Dari Kryfo versi lebih baru",
@@ -727,7 +897,7 @@ index cf21d2507..99d4870df 100644
    "devStartNewChat": "Mulai obrolan baru",
    "devKeyRetired": "Kunci ini sudah tidak dipakai lagi. Tidak ada lagi yang bisa dikirim atau diterima di sini.",
    "devNamelessLine": "Nama yang dibuat untuk obrolan ini tetap di ponsel tempat nama itu dibuat, jadi di sini obrolan ini hanya bisa dibaca.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Admin grup ini sudah dihapus dari komputer ini. Perubahan grup tidak lagi sampai ke kamu.",
    "blockedKey": "Kunci diblokir",
    "appKeyBlocked": "Kamu memblokir kunci ini. Buka blokirnya di “Diblokir” pada Pengaturan untuk menambahkannya.",
@@ -736,7 +906,7 @@ index cf21d2507..99d4870df 100644
    "lockTooManyTriesFor": "Terlalu banyak percobaan · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Putar GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Inilah semua yang akan dibagikan: cara Tor keluar dari sini, berapa lama waktunya, dan apa yang tidak tembus. Tanpa alamat IP, tanpa lokasi, tanpa baris jembatan, tanpa penanda perangkat. Tidak ada yang keluar sampai kamu menyalin atau mengirimnya.",
    "connCheckEnglish": "Pemeriksaan ini dalam bahasa Inggris, agar terbaca sama di mana saja.",
    "connCheckAgain": "Periksa lagi",
@@ -746,10 +916,10 @@ index cf21d2507..99d4870df 100644
    "storyHint": "Kenapa kamu memakai Kryfo, dengan kata-katamu sendiri. Cerita hanya dibagikan dengan persetujuanmu.",
    "storyHintAnon": "Kenapa kamu memakai Kryfo, dengan kata-katamu sendiri. Kamu bisa menulis secara anonim, dan cerita hanya dibagikan dengan persetujuanmu.",
 diff --git a/mobile/lib/l10n/app_it.arb b/mobile/lib/l10n/app_it.arb
-index daf2a5b4f..edc22a310 100644
+index 6d6386d08..394a93713 100644
 --- a/mobile/lib/l10n/app_it.arb
 +++ b/mobile/lib/l10n/app_it.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Versione",
    "settingsReportAnIssue": "Segnala un problema",
    "settingsReportInKryfo": "Scrivi in Kryfo",
@@ -758,7 +928,7 @@ index daf2a5b4f..edc22a310 100644
    "settingsReportByEmail": "Invia un'email",
    "settingsReportByEmailSub": "gnosiworks@proton.me, dalla tua app di posta",
    "settingsBugOrSecurityFlaw": "Bug o falla di sicurezza",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Sticker",
    "timedMessageLabel": "Messaggio a tempo",
    "stickerNewer": "Da un Kryfo più recente",
@@ -812,7 +982,7 @@ index daf2a5b4f..edc22a310 100644
    "devStartNewChat": "Inizia una nuova chat",
    "devKeyRetired": "Questa chiave è stata ritirata. Qui non si può più inviare né ricevere nulla.",
    "devNamelessLine": "Il nome creato per questa chat resta sul telefono dove è stato creato, quindi qui la chat si può solo leggere.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Il suo admin è stato rimosso da questo computer. Le modifiche al gruppo non ti arrivano più.",
    "blockedKey": "Chiave bloccata",
    "appKeyBlocked": "Hai bloccato questa chiave. Sbloccala da «Bloccati» nelle Impostazioni per aggiungerla.",
@@ -821,7 +991,7 @@ index daf2a5b4f..edc22a310 100644
    "lockTooManyTriesFor": "Troppi tentativi · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Riproduci la GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Questo è tutto ciò che verrebbe condiviso: come Tor esce da qui, quanto ci ha messo e cosa non è passato. Nessun indirizzo IP, nessuna posizione, nessuna riga di bridge, nessun identificativo del dispositivo. Non esce nulla finché non lo copi o lo invii.",
    "connCheckEnglish": "Il controllo è in inglese, così si legge allo stesso modo ovunque.",
    "connCheckAgain": "Controlla di nuovo",
@@ -830,11 +1000,329 @@ index daf2a5b4f..edc22a310 100644
    "storyRow": "Racconta la tua storia",
    "storyHint": "Perché usi Kryfo, con parole tue. Le storie si condividono solo con il tuo consenso.",
    "storyHintAnon": "Perché usi Kryfo, con parole tue. Puoi scrivere in modo anonimo, e le storie si condividono solo con il tuo consenso.",
+diff --git a/mobile/lib/l10n/app_ja.arb b/mobile/lib/l10n/app_ja.arb
+index 83885e004..6d9c1db84 100644
+--- a/mobile/lib/l10n/app_ja.arb
++++ b/mobile/lib/l10n/app_ja.arb
+@@ -1454,7 +1454,7 @@
+   "settingsVersion": "バージョン",
+   "settingsReportAnIssue": "問題を報告",
+   "settingsReportInKryfo": "Kryfoで書く",
+-  "settingsReportInKryfoSub": "Mariosとのチャットです。匿名でも書けます。",
++  "settingsReportInKryfoSub": "CyberPingUとのチャットです。匿名でも書けます。",
+   "settingsReportByEmail": "メールを送る",
+   "settingsReportByEmailSub": "gnosiworks@proton.me、メールアプリから",
+   "settingsBugOrSecurityFlaw": "バグやセキュリティの欠陥",
+@@ -2238,38 +2238,38 @@
+   "stickerLabel": "スタンプ",
+   "timedMessageLabel": "時限メッセージ",
+   "stickerNewer": "新しいKryfoから",
+-  "devLinkMismatch": "このリンクはMariosだと名乗っていますが、鍵が一致しません。追加していません。",
+-  "devName": "Marios",
+-  "devRowTitle": "Marios · Kryfoの開発者",
+-  "devWelcome": "こんにちは、Kryfoを作っているMariosです。バグ、アイデア、質問、何でも話してください。全部読んでいます。",
++  "devLinkMismatch": "このリンクはCyberPingUだと名乗っていますが、鍵が一致しません。追加していません。",
++  "devName": "CyberPingU",
++  "devRowTitle": "CyberPingU · Kryfoの開発者",
++  "devWelcome": "こんにちは、Kryfoを作っているCyberPingUです。バグ、アイデア、質問、何でも話してください。全部読んでいます。",
+   "devPinned": "Kryfoに組み込み済み",
+   "devAnonymous": "匿名",
+-  "devAboutLine": "Mariosの鍵はKryfoに組み込まれています。彼からのメッセージはすべてその鍵で確認されるので、他の誰も彼になりすまして書けません。",
++  "devAboutLine": "CyberPingUの鍵はKryfoに組み込まれています。彼からのメッセージはすべてその鍵で確認されるので、他の誰も彼になりすまして書けません。",
+   "devKeyLabel": "彼の鍵",
+   "devDeleteLine": "すべてのメッセージが消え、このチャットは戻ってきません。",
+   "devDeleteLineAnon": "すべてのメッセージと、このチャット用に作った名前が消え、このチャットは戻ってきません。",
+-  "devDeleteLineBack": "すべてのメッセージが消え、このチャットは戻ってきません。あなたが送ったものはMariosのスマホからも取り消されます。",
+-  "devDeleteLineAnonBack": "すべてのメッセージと、このチャット用に作った名前が消え、このチャットは戻ってきません。あなたが送ったものはMariosのスマホからも取り消されます。",
+-  "devDeleteNotTakenBack": "{count, plural, other{{count}件のメッセージをMariosのスマホから取り消せませんでした}}",
++  "devDeleteLineBack": "すべてのメッセージが消え、このチャットは戻ってきません。あなたが送ったものはCyberPingUのスマホからも取り消されます。",
++  "devDeleteLineAnonBack": "すべてのメッセージと、このチャット用に作った名前が消え、このチャットは戻ってきません。あなたが送ったものはCyberPingUのスマホからも取り消されます。",
++  "devDeleteNotTakenBack": "{count, plural, other{{count}件のメッセージをCyberPingUのスマホから取り消せませんでした}}",
+   "devDeleteFailed": "チャットを削除できませんでした。もう一度お試しください。",
+-  "settingsWriteToMarios": "Mariosに書く",
++  "settingsWriteToMarios": "CyberPingUに書く",
+   "settingsWriteToMariosHint": "バグ、アイデア、質問",
+-  "seenDevChat": "Mariosとのチャット",
++  "seenDevChat": "CyberPingUとのチャット",
+   "seenDevChatCell": "書いた場合",
+   "seenDevChatLine": "書くまでは何も見えません。書いた後は、送った内容と、匿名で書かない限りあなたの3つの単語が見えます。",
+   "devWriteAnonymously": "匿名で書く",
+   "devUseMyWords": "自分の3つの単語を使う",
+   "devWhoSeesWhat": "仕組み",
+-  "devWhoWords": "3つの単語を使うと、他と同じ普通のチャットです。Mariosは返信でき、あなたのアイコンとサポーターバッジもそのままです。",
++  "devWhoWords": "3つの単語を使うと、他と同じ普通のチャットです。CyberPingUは返信でき、あなたのアイコンとサポーターバッジもそのままです。",
+   "devWhoAnon": "匿名の場合、Kryfoはこのチャット専用の新しい名前と鍵を作ります。それらはこのスマホに残り、他の場所で使われることはありません。",
+   "devWhoAnonDesk": "匿名の場合、Kryfoはこのチャット専用の新しい名前と鍵を作ります。それらはこのパソコンに残り、他の場所で使われることはありません。",
+   "devWhoNothingYet": "最初のメッセージを送るまで、スマホの外には何も出ません。",
+   "devWhoNothingYetDesk": "最初のメッセージを送るまで、パソコンの外には何も出ません。",
+   "devWhoChoiceStays": "選んだ方法は、このチャットでずっと使われます。",
+-  "devUpdateToWrite": "Mariosにメッセージを送るには、Kryfoを更新してください。",
+-  "devKeyCheckFailed": "Mariosの鍵を確認できませんでした。何も送信していません。",
+-  "devLockLine": "Mariosがこれを読みます。彼が返信したら、続けて書けます。",
+-  "devNewKey": "Mariosの鍵が新しくなりました",
++  "devUpdateToWrite": "CyberPingUにメッセージを送るには、Kryfoを更新してください。",
++  "devKeyCheckFailed": "CyberPingUの鍵を確認できませんでした。何も送信していません。",
++  "devLockLine": "CyberPingUがこれを読みます。彼が返信したら、続けて書けます。",
++  "devNewKey": "CyberPingUの鍵が新しくなりました",
+   "devStartNewChat": "新しいチャットを始める",
+   "devKeyRetired": "この鍵は使われなくなりました。ここではもう何も送受信できません。",
+   "devNamelessLine": "このチャット用に作った名前は、作ったスマホにだけあるので、ここでは読むことしかできません。",
+@@ -2303,7 +2303,7 @@
+   "groupAdminGoneLineDesk": "このグループの管理者はこのパソコンから外されました。グループの変更はもう届きません。",
+   "blockedKey": "ブロックした鍵",
+   "appKeyBlocked": "この鍵をブロックしています。追加するには、設定の「ブロック中」でブロックを解除してください。",
+-  "devLinkGone": "Mariosとのチャットを削除しました。新しく始めるには、設定の「Mariosに書く」をタップしてください。",
++  "devLinkGone": "CyberPingUとのチャットを削除しました。新しく始めるには、設定の「CyberPingUに書く」をタップしてください。",
+   "lockTooManyTriesFor": "試行回数が多すぎます · {left}",
+   "gifBadge": "GIF",
+   "gifPlay": "GIFを再生",
+@@ -3369,7 +3369,7 @@
+   "connCheckLine": "共有されるのはこれですべてです。ここでTorがどう外に出るか、どれくらいかかったか、何が通らなかったか。IPアドレス、位置、ブリッジ行、端末を特定するものは含みません。コピーするか送信するまで、何も外に出ません。",
+   "connCheckEnglish": "どこでも同じように読めるよう、確認結果は英語です。",
+   "connCheckAgain": "もう一度確認",
+-  "connCheckSend": "Mariosに送る",
++  "connCheckSend": "CyberPingUに送る",
+   "storyRow": "あなたの体験を共有",
+   "storyHint": "Kryfoを使う理由を、あなたの言葉で。体験は同意を得た場合にだけ共有します。",
+   "storyHintAnon": "Kryfoを使う理由を、あなたの言葉で。匿名でも書けます。体験は同意を得た場合にだけ共有します。",
+diff --git a/mobile/lib/l10n/app_ko.arb b/mobile/lib/l10n/app_ko.arb
+index c893ce482..a461a2862 100644
+--- a/mobile/lib/l10n/app_ko.arb
++++ b/mobile/lib/l10n/app_ko.arb
+@@ -1454,7 +1454,7 @@
+   "settingsVersion": "버전",
+   "settingsReportAnIssue": "문제 신고",
+   "settingsReportInKryfo": "Kryfo에서 쓰기",
+-  "settingsReportInKryfoSub": "Marios와의 채팅이에요. 익명으로 쓸 수 있어요.",
++  "settingsReportInKryfoSub": "CyberPingU와의 채팅이에요. 익명으로 쓸 수 있어요.",
+   "settingsReportByEmail": "이메일 보내기",
+   "settingsReportByEmailSub": "gnosiworks@proton.me, 메일 앱에서",
+   "settingsBugOrSecurityFlaw": "버그나 보안 결함",
+@@ -2238,38 +2238,38 @@
+   "stickerLabel": "스티커",
+   "timedMessageLabel": "시한 메시지",
+   "stickerNewer": "새 버전 Kryfo에서 보냄",
+-  "devLinkMismatch": "이 링크는 Marios라고 하지만 키가 맞지 않아요. 추가하지 않았어요.",
+-  "devName": "Marios",
+-  "devRowTitle": "Marios · Kryfo 개발자",
+-  "devWelcome": "안녕하세요, Kryfo를 만드는 Marios예요. 버그, 아이디어, 질문, 뭐든 말해 주세요. 전부 읽어요.",
++  "devLinkMismatch": "이 링크는 CyberPingU라고 하지만 키가 맞지 않아요. 추가하지 않았어요.",
++  "devName": "CyberPingU",
++  "devRowTitle": "CyberPingU · Kryfo 개발자",
++  "devWelcome": "안녕하세요, Kryfo를 만드는 CyberPingU예요. 버그, 아이디어, 질문, 뭐든 말해 주세요. 전부 읽어요.",
+   "devPinned": "Kryfo에 내장됨",
+   "devAnonymous": "익명",
+-  "devAboutLine": "Marios의 키는 Kryfo에 내장되어 있어요. 그의 모든 메시지를 이 키로 확인하기 때문에, 다른 누구도 그인 척 쓸 수 없어요.",
++  "devAboutLine": "CyberPingU의 키는 Kryfo에 내장되어 있어요. 그의 모든 메시지를 이 키로 확인하기 때문에, 다른 누구도 그인 척 쓸 수 없어요.",
+   "devKeyLabel": "그의 키",
+   "devDeleteLine": "모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요.",
+   "devDeleteLineAnon": "모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요.",
+-  "devDeleteLineBack": "모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.",
+-  "devDeleteLineAnonBack": "모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.",
+-  "devDeleteNotTakenBack": "{count, plural, other{메시지 {count}개를 Marios의 휴대폰에서 회수하지 못했어요}}",
++  "devDeleteLineBack": "모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 CyberPingU의 휴대폰에서도 회수돼요.",
++  "devDeleteLineAnonBack": "모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 CyberPingU의 휴대폰에서도 회수돼요.",
++  "devDeleteNotTakenBack": "{count, plural, other{메시지 {count}개를 CyberPingU의 휴대폰에서 회수하지 못했어요}}",
+   "devDeleteFailed": "채팅을 삭제할 수 없었어요. 다시 시도해 주세요.",
+-  "settingsWriteToMarios": "Marios에게 쓰기",
++  "settingsWriteToMarios": "CyberPingU에게 쓰기",
+   "settingsWriteToMariosHint": "버그, 아이디어, 질문",
+-  "seenDevChat": "Marios와의 채팅",
++  "seenDevChat": "CyberPingU와의 채팅",
+   "seenDevChatCell": "내가 쓰면",
+   "seenDevChatLine": "쓰기 전까지는 아무것도 못 봐요. 쓴 뒤에는 내가 보낸 것과, 익명으로 쓰지 않는 한 내 세 단어를 봐요.",
+   "devWriteAnonymously": "익명으로 쓰기",
+   "devUseMyWords": "내 세 단어 쓰기",
+   "devWhoSeesWhat": "작동 방식",
+-  "devWhoWords": "내 세 단어를 쓰면 다른 채팅과 똑같아요. Marios가 답장할 수 있고, 내 프로필 그림과 서포터 배지도 그대로예요.",
++  "devWhoWords": "내 세 단어를 쓰면 다른 채팅과 똑같아요. CyberPingU가 답장할 수 있고, 내 프로필 그림과 서포터 배지도 그대로예요.",
+   "devWhoAnon": "익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 휴대폰에 남고, 다른 곳에서는 절대 쓰이지 않아요.",
+   "devWhoAnonDesk": "익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 컴퓨터에 남고, 다른 곳에서는 절대 쓰이지 않아요.",
+   "devWhoNothingYet": "첫 메시지를 보내기 전까지는 휴대폰 밖으로 아무것도 나가지 않아요.",
+   "devWhoNothingYetDesk": "첫 메시지를 보내기 전까지는 컴퓨터 밖으로 아무것도 나가지 않아요.",
+   "devWhoChoiceStays": "고른 방식은 이 채팅에서 계속 유지돼요.",
+-  "devUpdateToWrite": "Marios에게 메시지를 보내려면 Kryfo를 업데이트하세요.",
+-  "devKeyCheckFailed": "Marios의 키를 확인할 수 없었어요. 아무것도 보내지 않았어요.",
+-  "devLockLine": "Marios가 이걸 읽을 거예요. 답장이 오면 더 쓸 수 있어요.",
+-  "devNewKey": "Marios의 키가 새로 바뀌었어요",
++  "devUpdateToWrite": "CyberPingU에게 메시지를 보내려면 Kryfo를 업데이트하세요.",
++  "devKeyCheckFailed": "CyberPingU의 키를 확인할 수 없었어요. 아무것도 보내지 않았어요.",
++  "devLockLine": "CyberPingU가 이걸 읽을 거예요. 답장이 오면 더 쓸 수 있어요.",
++  "devNewKey": "CyberPingU의 키가 새로 바뀌었어요",
+   "devStartNewChat": "새 채팅 시작",
+   "devKeyRetired": "이 키는 더 이상 쓰지 않아요. 여기서는 더 이상 아무것도 주고받을 수 없어요.",
+   "devNamelessLine": "이 채팅을 위해 만든 이름은 그걸 만든 휴대폰에만 있어서, 여기서는 읽기만 할 수 있어요.",
+@@ -2303,7 +2303,7 @@
+   "groupAdminGoneLineDesk": "이 그룹의 관리자가 이 컴퓨터에서 지워졌어요. 그룹 변경 사항은 더 이상 오지 않아요.",
+   "blockedKey": "차단한 키",
+   "appKeyBlocked": "이 키를 차단했어요. 추가하려면 설정의 ‘차단됨’에서 차단을 해제하세요.",
+-  "devLinkGone": "Marios와의 채팅을 삭제했어요. 새로 시작하려면 설정에서 ‘Marios에게 쓰기’를 누르세요.",
++  "devLinkGone": "CyberPingU와의 채팅을 삭제했어요. 새로 시작하려면 설정에서 ‘CyberPingU에게 쓰기’를 누르세요.",
+   "lockTooManyTriesFor": "시도가 너무 많아요 · {left}",
+   "gifBadge": "GIF",
+   "gifPlay": "GIF 재생",
+@@ -3369,7 +3369,7 @@
+   "connCheckLine": "공유되는 건 이게 전부예요. 여기서 Tor가 어떻게 나가는지, 얼마나 걸렸는지, 무엇이 통하지 않았는지. IP 주소, 위치, 브리지 줄, 내 기기를 알아볼 수 있는 건 없어요. 복사하거나 보내기 전까지는 아무것도 나가지 않아요.",
+   "connCheckEnglish": "어디서나 똑같이 읽히도록 확인 결과는 영어로 되어 있어요.",
+   "connCheckAgain": "다시 확인",
+-  "connCheckSend": "Marios에게 보내기",
++  "connCheckSend": "CyberPingU에게 보내기",
+   "storyRow": "내 이야기 나누기",
+   "storyHint": "Kryfo를 쓰는 이유를 내 말로. 이야기는 동의가 있을 때만 공유돼요.",
+   "storyHintAnon": "Kryfo를 쓰는 이유를 내 말로. 익명으로 써도 되고, 이야기는 동의가 있을 때만 공유돼요.",
+diff --git a/mobile/lib/l10n/app_localizations_am.dart b/mobile/lib/l10n/app_localizations_am.dart
+index 384e7bac0..17dabd4d5 100644
+--- a/mobile/lib/l10n/app_localizations_am.dart
++++ b/mobile/lib/l10n/app_localizations_am.dart
+@@ -5108,7 +5108,7 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get settingsReportInKryfo => 'በKryfo ይጻፉ';
+ 
+   @override
+-  String get settingsReportInKryfoSub => 'ከMarios ጋር ያለው ውይይት። ማንነትዎን ሳያሳውቁ መጻፍ ይችላሉ።';
++  String get settingsReportInKryfoSub => 'ከCyberPingU ጋር ያለው ውይይት። ማንነትዎን ሳያሳውቁ መጻፍ ይችላሉ።';
+ 
+   @override
+   String get settingsReportByEmail => 'ኢሜይል ይላኩ';
+@@ -7829,16 +7829,16 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get stickerNewer => 'ከአዲስ የKryfo ስሪት';
+ 
+   @override
+-  String get devLinkMismatch => 'ይህ ሊንክ Marios ነኝ ይላል፣ ግን ቁልፉ አይዛመድም። አልታከለም።';
++  String get devLinkMismatch => 'ይህ ሊንክ CyberPingU ነኝ ይላል፣ ግን ቁልፉ አይዛመድም። አልታከለም።';
+ 
+   @override
+-  String get devName => 'Marios';
++  String get devName => 'CyberPingU';
+ 
+   @override
+-  String get devRowTitle => 'Marios · Kryfoን የሠራው';
++  String get devRowTitle => 'CyberPingU · Kryfoን የሠራው';
+ 
+   @override
+-  String get devWelcome => 'ሰላም፣ Marios ነኝ፣ Kryfoን እሠራለሁ። ማንኛውንም ነገር ይንገሩኝ፦ ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች። ሁሉንም አነባለሁ።';
++  String get devWelcome => 'ሰላም፣ CyberPingU ነኝ፣ Kryfoን እሠራለሁ። ማንኛውንም ነገር ይንገሩኝ፦ ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች። ሁሉንም አነባለሁ።';
+ 
+   @override
+   String get devPinned => 'በKryfo ውስጥ የተሰካ';
+@@ -7847,7 +7847,7 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get devAnonymous => 'ማንነት ያልታወቀ';
+ 
+   @override
+-  String get devAboutLine => 'የMarios ቁልፍ በKryfo ውስጥ ተሠርቷል። ከእሱ የሚመጣ እያንዳንዱ መልእክት ከእሱ ጋር ይረጋገጣል፣ ስለዚህ ሌላ ማንም እንደ እሱ ሊጽፍ አይችልም።';
++  String get devAboutLine => 'የCyberPingU ቁልፍ በKryfo ውስጥ ተሠርቷል። ከእሱ የሚመጣ እያንዳንዱ መልእክት ከእሱ ጋር ይረጋገጣል፣ ስለዚህ ሌላ ማንም እንደ እሱ ሊጽፍ አይችልም።';
+ 
+   @override
+   String get devKeyLabel => 'የእሱ ቁልፍ';
+@@ -7859,18 +7859,18 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get devDeleteLineAnon => 'እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም።';
+ 
+   @override
+-  String get devDeleteLineBack => 'እያንዳንዱ መልእክት ይጠፋል፣ ውይይቱም አይመለስም። የላኩት ከMarios ስልክም ይመለሳል።';
++  String get devDeleteLineBack => 'እያንዳንዱ መልእክት ይጠፋል፣ ውይይቱም አይመለስም። የላኩት ከCyberPingU ስልክም ይመለሳል።';
+ 
+   @override
+-  String get devDeleteLineAnonBack => 'እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም። የላኩት ከMarios ስልክም ይመለሳል።';
++  String get devDeleteLineAnonBack => 'እያንዳንዱ መልእክት እና ለዚህ ውይይት የተሠራው ስም ይጠፋሉ፣ ውይይቱም አይመለስም። የላኩት ከCyberPingU ስልክም ይመለሳል።';
+ 
+   @override
+   String devDeleteNotTakenBack(int count) {
+     String _temp0 = intl.Intl.pluralLogic(
+       count,
+       locale: localeName,
+-      other: '$count መልእክቶች ከMarios ስልክ ሊመለሱ አልቻሉም',
+-      one: '$count መልእክት ከMarios ስልክ ሊመለስ አልቻለም',
++      other: '$count መልእክቶች ከCyberPingU ስልክ ሊመለሱ አልቻሉም',
++      one: '$count መልእክት ከCyberPingU ስልክ ሊመለስ አልቻለም',
+     );
+     return '$_temp0';
+   }
+@@ -7909,7 +7909,7 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get supportEmpty => 'No one has written yet';
+ 
+   @override
+-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
++  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
+ 
+   @override
+   String get supportMarkDone => 'Done';
+@@ -7958,7 +7958,7 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get supportChannelName => 'Inbox';
+ 
+   @override
+-  String get supportChannelLine => 'Chats people start from the Marios row';
++  String get supportChannelLine => 'Chats people start from the CyberPingU row';
+ 
+   @override
+   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+@@ -7997,13 +7997,13 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
+ 
+   @override
+-  String get settingsWriteToMarios => 'ለMarios ይጻፉ';
++  String get settingsWriteToMarios => 'ለCyberPingU ይጻፉ';
+ 
+   @override
+   String get settingsWriteToMariosHint => 'ስህተቶች፣ ሐሳቦች፣ ጥያቄዎች';
+ 
+   @override
+-  String get seenDevChat => 'የMarios ውይይት';
++  String get seenDevChat => 'የCyberPingU ውይይት';
+ 
+   @override
+   String get seenDevChatCell => 'ከጻፉ';
+@@ -8021,7 +8021,7 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get devWhoSeesWhat => 'ይህ እንዴት እንደሚሠራ';
+ 
+   @override
+-  String get devWhoWords => 'በሦስቱ ቃላትዎ እንደማንኛውም ውይይት ነው፦ Marios መልሶ ሊጽፍ ይችላል፣ ፊትዎ እና የደጋፊ ባጅዎ ከእርስዎ ጋር ይቆያሉ።';
++  String get devWhoWords => 'በሦስቱ ቃላትዎ እንደማንኛውም ውይይት ነው፦ CyberPingU መልሶ ሊጽፍ ይችላል፣ ፊትዎ እና የደጋፊ ባጅዎ ከእርስዎ ጋር ይቆያሉ።';
+ 
+   @override
+   String get devWhoAnon => 'ማንነትዎን ሳያሳውቁ ሲሆን Kryfo ለዚህ ውይይት ብቻ አዲስ ስም እና ቁልፎች ይሠራል። በዚህ ስልክ ላይ ይቆያሉ፣ ሌላ ቦታም በጭራሽ አይውሉም።';
+@@ -8039,16 +8039,16 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get devWhoChoiceStays => 'ምርጫዎ ከዚህ ውይይት ጋር ይቆያል።';
+ 
+   @override
+-  String get devUpdateToWrite => 'ለMarios መልእክት ለመላክ Kryfoን ያዘምኑ።';
++  String get devUpdateToWrite => 'ለCyberPingU መልእክት ለመላክ Kryfoን ያዘምኑ።';
+ 
+   @override
+-  String get devKeyCheckFailed => 'የMarios ቁልፍ ሊረጋገጥ አልቻለም። ምንም አልተላከም።';
++  String get devKeyCheckFailed => 'የCyberPingU ቁልፍ ሊረጋገጥ አልቻለም። ምንም አልተላከም።';
+ 
+   @override
+-  String get devLockLine => 'Marios እነዚህን ያነባል። ሲመልስ ተጨማሪ መጻፍ ይችላሉ።';
++  String get devLockLine => 'CyberPingU እነዚህን ያነባል። ሲመልስ ተጨማሪ መጻፍ ይችላሉ።';
+ 
+   @override
+-  String get devNewKey => 'Marios አዲስ ቁልፍ አለው';
++  String get devNewKey => 'CyberPingU አዲስ ቁልፍ አለው';
+ 
+   @override
+   String get devStartNewChat => 'አዲስ ውይይት ጀምር';
+@@ -8158,7 +8158,7 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get appKeyBlocked => 'ይህን ቁልፍ አግደዋል። ለማከል በቅንብሮች ውስጥ በየታገዱ ስር እገዳውን ያንሱ።';
+ 
+   @override
+-  String get devLinkGone => 'ከMarios ጋር ያለውን ውይይት ሰርዘዋል። አዲስ ለመጀመር በቅንብሮች ውስጥ ለMarios ይጻፉ የሚለውን መታ ያድርጉ።';
++  String get devLinkGone => 'ከCyberPingU ጋር ያለውን ውይይት ሰርዘዋል። አዲስ ለመጀመር በቅንብሮች ውስጥ ለCyberPingU ይጻፉ የሚለውን መታ ያድርጉ።';
+ 
+   @override
+   String lockTooManyTriesFor(Object left) {
+@@ -11900,7 +11900,7 @@ class AppLocalizationsAm extends AppLocalizations {
+   String get connCheckAgain => 'እንደገና ፈትሽ';
+ 
+   @override
+-  String get connCheckSend => 'ለMarios ላክ';
++  String get connCheckSend => 'ለCyberPingU ላክ';
+ 
+   @override
+   String get storyRow => 'ታሪክዎን ያጋሩ';
 diff --git a/mobile/lib/l10n/app_localizations_ar.dart b/mobile/lib/l10n/app_localizations_ar.dart
-index 2bbd78a60..fd7d0890a 100644
+index 532d88baa..8defbaea3 100644
 --- a/mobile/lib/l10n/app_localizations_ar.dart
 +++ b/mobile/lib/l10n/app_localizations_ar.dart
-@@ -5181,7 +5181,7 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -5235,7 +5235,7 @@ class AppLocalizationsAr extends AppLocalizations {
    String get settingsReportInKryfo => 'الكتابة في Kryfo';
  
    @override
@@ -843,7 +1331,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get settingsReportByEmail => 'إرسال بريد إلكتروني';
-@@ -7872,16 +7872,16 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8025,16 +8025,16 @@ class AppLocalizationsAr extends AppLocalizations {
    String get stickerNewer => 'من إصدار أحدث من Kryfo';
  
    @override
@@ -864,7 +1352,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get devPinned => 'مدمج في Kryfo';
-@@ -7890,7 +7890,7 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8043,7 +8043,7 @@ class AppLocalizationsAr extends AppLocalizations {
    String get devAnonymous => 'مجهول الهوية';
  
    @override
@@ -873,7 +1361,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get devKeyLabel => 'مفتاحه';
-@@ -7902,22 +7902,22 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8055,22 +8055,22 @@ class AppLocalizationsAr extends AppLocalizations {
    String get devDeleteLineAnon => 'تُحذف كل رسالة والاسم الذي صُنع لهذه المحادثة، ولن تعود هذه المحادثة.';
  
    @override
@@ -904,7 +1392,7 @@ index 2bbd78a60..fd7d0890a 100644
      );
      return '$_temp0';
    }
-@@ -7956,7 +7956,7 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8109,7 +8109,7 @@ class AppLocalizationsAr extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -913,7 +1401,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -8005,7 +8005,7 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8158,7 +8158,7 @@ class AppLocalizationsAr extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -922,7 +1410,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -8044,13 +8044,13 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8197,13 +8197,13 @@ class AppLocalizationsAr extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -938,7 +1426,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get seenDevChatCell => 'إن كتبت';
-@@ -8068,7 +8068,7 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8221,7 +8221,7 @@ class AppLocalizationsAr extends AppLocalizations {
    String get devWhoSeesWhat => 'كيف يعمل هذا';
  
    @override
@@ -947,7 +1435,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get devWhoAnon => 'إن كتبت بهوية مجهولة، يصنع Kryfo اسمًا ومفاتيح جديدة لهذه المحادثة وحدها. تبقى على هذا الهاتف ولا تُستخدم في أي مكان آخر أبدًا.';
-@@ -8086,16 +8086,16 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8239,16 +8239,16 @@ class AppLocalizationsAr extends AppLocalizations {
    String get devWhoChoiceStays => 'يبقى اختيارك مع هذه المحادثة.';
  
    @override
@@ -968,7 +1456,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get devStartNewChat => 'ابدأ محادثة جديدة';
-@@ -8205,7 +8205,7 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -8358,7 +8358,7 @@ class AppLocalizationsAr extends AppLocalizations {
    String get appKeyBlocked => 'لقد حظرت هذا المفتاح. ألغِ حظره من «المحظورون» في الإعدادات لتضيفه.';
  
    @override
@@ -977,7 +1465,7 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11839,7 +11839,7 @@ class AppLocalizationsAr extends AppLocalizations {
+@@ -12154,7 +12154,7 @@ class AppLocalizationsAr extends AppLocalizations {
    String get connCheckAgain => 'افحص مجددًا';
  
    @override
@@ -986,11 +1474,159 @@ index 2bbd78a60..fd7d0890a 100644
  
    @override
    String get storyRow => 'شارك قصتك';
+diff --git a/mobile/lib/l10n/app_localizations_bn.dart b/mobile/lib/l10n/app_localizations_bn.dart
+index c11c21bc5..af5ad30e3 100644
+--- a/mobile/lib/l10n/app_localizations_bn.dart
++++ b/mobile/lib/l10n/app_localizations_bn.dart
+@@ -5108,7 +5108,7 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get settingsReportInKryfo => 'Kryfo-তে লিখুন';
+ 
+   @override
+-  String get settingsReportInKryfoSub => 'Marios-এর সাথে চ্যাট। নাম গোপন রেখে লিখতে পারেন।';
++  String get settingsReportInKryfoSub => 'CyberPingU-এর সাথে চ্যাট। নাম গোপন রেখে লিখতে পারেন।';
+ 
+   @override
+   String get settingsReportByEmail => 'ইমেল পাঠান';
+@@ -7829,16 +7829,16 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get stickerNewer => 'Kryfo-র নতুন সংস্করণ থেকে';
+ 
+   @override
+-  String get devLinkMismatch => 'এই লিংক বলছে এটি Marios, কিন্তু এর চাবি মেলে না। এটি যোগ করা হয়নি।';
++  String get devLinkMismatch => 'এই লিংক বলছে এটি CyberPingU, কিন্তু এর চাবি মেলে না। এটি যোগ করা হয়নি।';
+ 
+   @override
+-  String get devName => 'Marios';
++  String get devName => 'CyberPingU';
+ 
+   @override
+-  String get devRowTitle => 'Marios · Kryfo বানিয়েছেন';
++  String get devRowTitle => 'CyberPingU · Kryfo বানিয়েছেন';
+ 
+   @override
+-  String get devWelcome => 'হ্যালো, আমি Marios, Kryfo বানাই। যা খুশি বলুন: বাগ, আইডিয়া, প্রশ্ন। আমি সব পড়ি।';
++  String get devWelcome => 'হ্যালো, আমি CyberPingU, Kryfo বানাই। যা খুশি বলুন: বাগ, আইডিয়া, প্রশ্ন। আমি সব পড়ি।';
+ 
+   @override
+   String get devPinned => 'Kryfo-তে বসানো';
+@@ -7847,7 +7847,7 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get devAnonymous => 'নাম গোপন';
+ 
+   @override
+-  String get devAboutLine => 'Marios-এর চাবি Kryfo-র ভেতরেই বসানো। তাঁর প্রতিটি মেসেজ এর সাথে মিলিয়ে দেখা হয়, তাই অন্য কেউ তাঁর নামে লিখতে পারে না।';
++  String get devAboutLine => 'CyberPingU-এর চাবি Kryfo-র ভেতরেই বসানো। তাঁর প্রতিটি মেসেজ এর সাথে মিলিয়ে দেখা হয়, তাই অন্য কেউ তাঁর নামে লিখতে পারে না।';
+ 
+   @override
+   String get devKeyLabel => 'তাঁর চাবি';
+@@ -7859,18 +7859,18 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get devDeleteLineAnon => 'প্রতিটি মেসেজ আর এই চ্যাটের জন্য তৈরি নামটি চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না।';
+ 
+   @override
+-  String get devDeleteLineBack => 'প্রতিটি মেসেজ চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা Marios-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।';
++  String get devDeleteLineBack => 'প্রতিটি মেসেজ চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা CyberPingU-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।';
+ 
+   @override
+-  String get devDeleteLineAnonBack => 'প্রতিটি মেসেজ আর এই চ্যাটের জন্য তৈরি নামটি চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা Marios-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।';
++  String get devDeleteLineAnonBack => 'প্রতিটি মেসেজ আর এই চ্যাটের জন্য তৈরি নামটি চলে যাবে, আর চ্যাটটি আর ফিরে আসবে না। আপনি যা পাঠিয়েছেন তা CyberPingU-এর ফোন থেকেও ফিরিয়ে নেওয়া হবে।';
+ 
+   @override
+   String devDeleteNotTakenBack(int count) {
+     String _temp0 = intl.Intl.pluralLogic(
+       count,
+       locale: localeName,
+-      other: '$countটি মেসেজ Marios-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি',
+-      one: '$countটি মেসেজ Marios-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি',
++      other: '$countটি মেসেজ CyberPingU-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি',
++      one: '$countটি মেসেজ CyberPingU-এর ফোন থেকে ফিরিয়ে নেওয়া যায়নি',
+     );
+     return '$_temp0';
+   }
+@@ -7909,7 +7909,7 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get supportEmpty => 'No one has written yet';
+ 
+   @override
+-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
++  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
+ 
+   @override
+   String get supportMarkDone => 'Done';
+@@ -7958,7 +7958,7 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get supportChannelName => 'Inbox';
+ 
+   @override
+-  String get supportChannelLine => 'Chats people start from the Marios row';
++  String get supportChannelLine => 'Chats people start from the CyberPingU row';
+ 
+   @override
+   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+@@ -7997,13 +7997,13 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
+ 
+   @override
+-  String get settingsWriteToMarios => 'Marios-কে লিখুন';
++  String get settingsWriteToMarios => 'CyberPingU-কে লিখুন';
+ 
+   @override
+   String get settingsWriteToMariosHint => 'বাগ, আইডিয়া, প্রশ্ন';
+ 
+   @override
+-  String get seenDevChat => 'Marios-এর সাথে চ্যাট';
++  String get seenDevChat => 'CyberPingU-এর সাথে চ্যাট';
+ 
+   @override
+   String get seenDevChatCell => 'আপনি লিখলে';
+@@ -8021,7 +8021,7 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get devWhoSeesWhat => 'এটি কীভাবে কাজ করে';
+ 
+   @override
+-  String get devWhoWords => 'আপনার তিনটি শব্দ দিয়ে লিখলে এটি অন্য যেকোনো চ্যাটের মতোই: Marios উত্তর দিতে পারেন, আর আপনার মুখ ও সমর্থক ব্যাজ আপনার সাথেই থাকে।';
++  String get devWhoWords => 'আপনার তিনটি শব্দ দিয়ে লিখলে এটি অন্য যেকোনো চ্যাটের মতোই: CyberPingU উত্তর দিতে পারেন, আর আপনার মুখ ও সমর্থক ব্যাজ আপনার সাথেই থাকে।';
+ 
+   @override
+   String get devWhoAnon => 'নাম গোপন রাখলে Kryfo শুধু এই চ্যাটের জন্য একটি নতুন নাম আর চাবি তৈরি করে। সেগুলো এই ফোনেই থাকে এবং আর কোথাও কখনো ব্যবহার হয় না।';
+@@ -8039,16 +8039,16 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get devWhoChoiceStays => 'আপনার বেছে নেওয়াটা এই চ্যাটের সাথেই থাকে।';
+ 
+   @override
+-  String get devUpdateToWrite => 'Marios-কে মেসেজ করতে Kryfo আপডেট করুন।';
++  String get devUpdateToWrite => 'CyberPingU-কে মেসেজ করতে Kryfo আপডেট করুন।';
+ 
+   @override
+-  String get devKeyCheckFailed => 'Marios-এর চাবি যাচাই করা গেল না। কিছুই পাঠানো হয়নি।';
++  String get devKeyCheckFailed => 'CyberPingU-এর চাবি যাচাই করা গেল না। কিছুই পাঠানো হয়নি।';
+ 
+   @override
+-  String get devLockLine => 'Marios এগুলো পড়বেন। তিনি উত্তর দিলে আরও লিখতে পারবেন।';
++  String get devLockLine => 'CyberPingU এগুলো পড়বেন। তিনি উত্তর দিলে আরও লিখতে পারবেন।';
+ 
+   @override
+-  String get devNewKey => 'Marios-এর একটি নতুন চাবি আছে';
++  String get devNewKey => 'CyberPingU-এর একটি নতুন চাবি আছে';
+ 
+   @override
+   String get devStartNewChat => 'নতুন চ্যাট শুরু করুন';
+@@ -8158,7 +8158,7 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get appKeyBlocked => 'আপনি এই চাবি ব্লক করেছেন। যোগ করতে সেটিংসে ব্লক করা-এর মধ্যে এটি আনব্লক করুন।';
+ 
+   @override
+-  String get devLinkGone => 'আপনি Marios-এর সাথে চ্যাট ডিলিট করেছেন। নতুন একটি শুরু করতে সেটিংসে Marios-কে লিখুন-এ ট্যাপ করুন।';
++  String get devLinkGone => 'আপনি CyberPingU-এর সাথে চ্যাট ডিলিট করেছেন। নতুন একটি শুরু করতে সেটিংসে CyberPingU-কে লিখুন-এ ট্যাপ করুন।';
+ 
+   @override
+   String lockTooManyTriesFor(Object left) {
+@@ -11900,7 +11900,7 @@ class AppLocalizationsBn extends AppLocalizations {
+   String get connCheckAgain => 'আবার দেখুন';
+ 
+   @override
+-  String get connCheckSend => 'Marios-কে পাঠান';
++  String get connCheckSend => 'CyberPingU-কে পাঠান';
+ 
+   @override
+   String get storyRow => 'আপনার গল্প বলুন';
 diff --git a/mobile/lib/l10n/app_localizations_de.dart b/mobile/lib/l10n/app_localizations_de.dart
-index dc0e8ae19..3f6d60ec9 100644
+index 54500014b..da5efc67d 100644
 --- a/mobile/lib/l10n/app_localizations_de.dart
 +++ b/mobile/lib/l10n/app_localizations_de.dart
-@@ -5056,7 +5056,7 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -5110,7 +5110,7 @@ class AppLocalizationsDe extends AppLocalizations {
    String get settingsReportInKryfo => 'In Kryfo schreiben';
  
    @override
@@ -999,7 +1635,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get settingsReportByEmail => 'E-Mail senden';
-@@ -7678,16 +7678,16 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -7831,16 +7831,16 @@ class AppLocalizationsDe extends AppLocalizations {
    String get stickerNewer => 'Aus einem neueren Kryfo';
  
    @override
@@ -1020,7 +1656,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get devPinned => 'Fest in Kryfo eingebaut';
-@@ -7696,7 +7696,7 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -7849,7 +7849,7 @@ class AppLocalizationsDe extends AppLocalizations {
    String get devAnonymous => 'Anonym';
  
    @override
@@ -1029,7 +1665,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get devKeyLabel => 'Sein Schlüssel';
-@@ -7708,18 +7708,18 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -7861,18 +7861,18 @@ class AppLocalizationsDe extends AppLocalizations {
    String get devDeleteLineAnon => 'Jede Nachricht und der Name, der nur für diesen Chat gemacht wurde, werden gelöscht, und der Chat kommt nicht wieder.';
  
    @override
@@ -1052,7 +1688,7 @@ index dc0e8ae19..3f6d60ec9 100644
      );
      return '$_temp0';
    }
-@@ -7758,7 +7758,7 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -7911,7 +7911,7 @@ class AppLocalizationsDe extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -1061,7 +1697,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7807,7 +7807,7 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -7960,7 +7960,7 @@ class AppLocalizationsDe extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -1070,7 +1706,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7846,13 +7846,13 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -7999,13 +7999,13 @@ class AppLocalizationsDe extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -1086,7 +1722,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get seenDevChatCell => 'Wenn du schreibst';
-@@ -7870,7 +7870,7 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -8023,7 +8023,7 @@ class AppLocalizationsDe extends AppLocalizations {
    String get devWhoSeesWhat => 'So funktioniert es';
  
    @override
@@ -1095,7 +1731,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get devWhoAnon => 'Wenn du anonym schreibst, macht Kryfo einen neuen Namen und neue Schlüssel nur für diesen Chat. Sie bleiben auf diesem Handy und werden nirgends sonst benutzt.';
-@@ -7888,16 +7888,16 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -8041,16 +8041,16 @@ class AppLocalizationsDe extends AppLocalizations {
    String get devWhoChoiceStays => 'Deine Wahl bleibt für diesen Chat bestehen.';
  
    @override
@@ -1116,7 +1752,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String get devStartNewChat => 'Neuen Chat beginnen';
-@@ -8007,7 +8007,7 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -8160,7 +8160,7 @@ class AppLocalizationsDe extends AppLocalizations {
    String get appKeyBlocked => 'Du hast diesen Schlüssel blockiert. Gib ihn unter „Blockiert“ in den Einstellungen frei, um ihn hinzuzufügen.';
  
    @override
@@ -1125,7 +1761,7 @@ index dc0e8ae19..3f6d60ec9 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11599,7 +11599,7 @@ class AppLocalizationsDe extends AppLocalizations {
+@@ -11902,7 +11902,7 @@ class AppLocalizationsDe extends AppLocalizations {
    String get connCheckAgain => 'Erneut prüfen';
  
    @override
@@ -1135,10 +1771,10 @@ index dc0e8ae19..3f6d60ec9 100644
    @override
    String get storyRow => 'Erzähl deine Geschichte';
 diff --git a/mobile/lib/l10n/app_localizations_en.dart b/mobile/lib/l10n/app_localizations_en.dart
-index 4e08fea24..2ffbe8a54 100644
+index 926e17359..feef88d42 100644
 --- a/mobile/lib/l10n/app_localizations_en.dart
 +++ b/mobile/lib/l10n/app_localizations_en.dart
-@@ -5051,7 +5051,7 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -5105,7 +5105,7 @@ class AppLocalizationsEn extends AppLocalizations {
    String get settingsReportInKryfo => 'Write in Kryfo';
  
    @override
@@ -1147,7 +1783,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get settingsReportByEmail => 'Send an email';
-@@ -7673,16 +7673,16 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -7826,16 +7826,16 @@ class AppLocalizationsEn extends AppLocalizations {
    String get stickerNewer => 'From a newer Kryfo';
  
    @override
@@ -1168,7 +1804,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get devPinned => 'Pinned in Kryfo';
-@@ -7691,7 +7691,7 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -7844,7 +7844,7 @@ class AppLocalizationsEn extends AppLocalizations {
    String get devAnonymous => 'Anonymous';
  
    @override
@@ -1177,7 +1813,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get devKeyLabel => 'His key';
-@@ -7703,18 +7703,18 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -7856,18 +7856,18 @@ class AppLocalizationsEn extends AppLocalizations {
    String get devDeleteLineAnon => 'Every message and the name made for this chat go, and the chat will not come back.';
  
    @override
@@ -1200,7 +1836,7 @@ index 4e08fea24..2ffbe8a54 100644
      );
      return '$_temp0';
    }
-@@ -7753,7 +7753,7 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -7906,7 +7906,7 @@ class AppLocalizationsEn extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -1209,7 +1845,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7802,7 +7802,7 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -7955,7 +7955,7 @@ class AppLocalizationsEn extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -1218,7 +1854,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7841,13 +7841,13 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -7994,13 +7994,13 @@ class AppLocalizationsEn extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -1234,7 +1870,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get seenDevChatCell => 'If you write';
-@@ -7865,7 +7865,7 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -8018,7 +8018,7 @@ class AppLocalizationsEn extends AppLocalizations {
    String get devWhoSeesWhat => 'How this works';
  
    @override
@@ -1243,7 +1879,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get devWhoAnon => 'Anonymously, Kryfo makes a new name and keys for this chat only. They stay on this phone and are never used anywhere else.';
-@@ -7883,16 +7883,16 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -8036,16 +8036,16 @@ class AppLocalizationsEn extends AppLocalizations {
    String get devWhoChoiceStays => 'Your choice stays with this chat.';
  
    @override
@@ -1264,7 +1900,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String get devStartNewChat => 'Start a new chat';
-@@ -8002,7 +8002,7 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -8155,7 +8155,7 @@ class AppLocalizationsEn extends AppLocalizations {
    String get appKeyBlocked => 'You blocked this key. Unblock it under Blocked in Settings to add it.';
  
    @override
@@ -1273,7 +1909,7 @@ index 4e08fea24..2ffbe8a54 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11594,7 +11594,7 @@ class AppLocalizationsEn extends AppLocalizations {
+@@ -11897,7 +11897,7 @@ class AppLocalizationsEn extends AppLocalizations {
    String get connCheckAgain => 'Check again';
  
    @override
@@ -1283,10 +1919,10 @@ index 4e08fea24..2ffbe8a54 100644
    @override
    String get storyRow => 'Share your story';
 diff --git a/mobile/lib/l10n/app_localizations_es.dart b/mobile/lib/l10n/app_localizations_es.dart
-index 4aa7c42fa..80148dcf2 100644
+index aeb5e4dbc..477a51471 100644
 --- a/mobile/lib/l10n/app_localizations_es.dart
 +++ b/mobile/lib/l10n/app_localizations_es.dart
-@@ -5056,7 +5056,7 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -5110,7 +5110,7 @@ class AppLocalizationsEs extends AppLocalizations {
    String get settingsReportInKryfo => 'Escribir en Kryfo';
  
    @override
@@ -1295,7 +1931,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get settingsReportByEmail => 'Enviar un correo';
-@@ -7679,16 +7679,16 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -7832,16 +7832,16 @@ class AppLocalizationsEs extends AppLocalizations {
    String get stickerNewer => 'De un Kryfo más nuevo';
  
    @override
@@ -1316,7 +1952,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get devPinned => 'Integrado en Kryfo';
-@@ -7697,7 +7697,7 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -7850,7 +7850,7 @@ class AppLocalizationsEs extends AppLocalizations {
    String get devAnonymous => 'Anónimo';
  
    @override
@@ -1325,7 +1961,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get devKeyLabel => 'Su clave';
-@@ -7709,18 +7709,18 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -7862,18 +7862,18 @@ class AppLocalizationsEs extends AppLocalizations {
    String get devDeleteLineAnon => 'Se van todos los mensajes y el nombre creado para este chat, y el chat no volverá.';
  
    @override
@@ -1348,7 +1984,7 @@ index 4aa7c42fa..80148dcf2 100644
      );
      return '$_temp0';
    }
-@@ -7759,7 +7759,7 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -7912,7 +7912,7 @@ class AppLocalizationsEs extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -1357,7 +1993,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7808,7 +7808,7 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -7961,7 +7961,7 @@ class AppLocalizationsEs extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -1366,7 +2002,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7847,13 +7847,13 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -8000,13 +8000,13 @@ class AppLocalizationsEs extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -1382,7 +2018,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get seenDevChatCell => 'Si escribes';
-@@ -7871,7 +7871,7 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -8024,7 +8024,7 @@ class AppLocalizationsEs extends AppLocalizations {
    String get devWhoSeesWhat => 'Cómo funciona';
  
    @override
@@ -1391,7 +2027,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get devWhoAnon => 'Si escribes de forma anónima, Kryfo crea un nombre y claves nuevos solo para este chat. Se quedan en este teléfono y nunca se usan en ningún otro sitio.';
-@@ -7889,16 +7889,16 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -8042,16 +8042,16 @@ class AppLocalizationsEs extends AppLocalizations {
    String get devWhoChoiceStays => 'Tu elección se mantiene en este chat.';
  
    @override
@@ -1412,7 +2048,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String get devStartNewChat => 'Empezar un chat nuevo';
-@@ -8008,7 +8008,7 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -8161,7 +8161,7 @@ class AppLocalizationsEs extends AppLocalizations {
    String get appKeyBlocked => 'Bloqueaste esta clave. Desbloquéala en «Bloqueados», en Ajustes, para añadirla.';
  
    @override
@@ -1421,7 +2057,7 @@ index 4aa7c42fa..80148dcf2 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11600,7 +11600,7 @@ class AppLocalizationsEs extends AppLocalizations {
+@@ -11903,7 +11903,7 @@ class AppLocalizationsEs extends AppLocalizations {
    String get connCheckAgain => 'Revisar de nuevo';
  
    @override
@@ -1431,10 +2067,10 @@ index 4aa7c42fa..80148dcf2 100644
    @override
    String get storyRow => 'Comparte tu historia';
 diff --git a/mobile/lib/l10n/app_localizations_fa.dart b/mobile/lib/l10n/app_localizations_fa.dart
-index 5df7c7703..4aa096528 100644
+index 1717ad7a4..53723a576 100644
 --- a/mobile/lib/l10n/app_localizations_fa.dart
 +++ b/mobile/lib/l10n/app_localizations_fa.dart
-@@ -5051,7 +5051,7 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -5105,7 +5105,7 @@ class AppLocalizationsFa extends AppLocalizations {
    String get settingsReportInKryfo => 'نوشتن در Kryfo';
  
    @override
@@ -1443,7 +2079,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get settingsReportByEmail => 'فرستادن ایمیل';
-@@ -7673,16 +7673,16 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -7826,16 +7826,16 @@ class AppLocalizationsFa extends AppLocalizations {
    String get stickerNewer => 'از نسخه‌ی جدیدتر Kryfo';
  
    @override
@@ -1464,7 +2100,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get devPinned => 'در Kryfo تعبیه‌شده';
-@@ -7691,7 +7691,7 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -7844,7 +7844,7 @@ class AppLocalizationsFa extends AppLocalizations {
    String get devAnonymous => 'ناشناس';
  
    @override
@@ -1473,7 +2109,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get devKeyLabel => 'کلید او';
-@@ -7703,18 +7703,18 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -7856,18 +7856,18 @@ class AppLocalizationsFa extends AppLocalizations {
    String get devDeleteLineAnon => 'همه‌ی پیام‌ها و نامی که برای این گفت‌وگو ساخته شد حذف می‌شوند و این گفت‌وگو دیگر برنمی‌گردد.';
  
    @override
@@ -1496,7 +2132,7 @@ index 5df7c7703..4aa096528 100644
      );
      return '$_temp0';
    }
-@@ -7753,7 +7753,7 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -7906,7 +7906,7 @@ class AppLocalizationsFa extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -1505,7 +2141,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7802,7 +7802,7 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -7955,7 +7955,7 @@ class AppLocalizationsFa extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -1514,7 +2150,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7841,13 +7841,13 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -7994,13 +7994,13 @@ class AppLocalizationsFa extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -1530,7 +2166,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get seenDevChatCell => 'اگر بنویسید';
-@@ -7865,7 +7865,7 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -8018,7 +8018,7 @@ class AppLocalizationsFa extends AppLocalizations {
    String get devWhoSeesWhat => 'این چطور کار می‌کند';
  
    @override
@@ -1539,7 +2175,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get devWhoAnon => 'اگر ناشناس بنویسید، Kryfo نام و کلیدهای تازه‌ای فقط برای این گفت‌وگو می‌سازد. این‌ها روی همین گوشی می‌مانند و هرگز جای دیگری به کار نمی‌روند.';
-@@ -7883,16 +7883,16 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -8036,16 +8036,16 @@ class AppLocalizationsFa extends AppLocalizations {
    String get devWhoChoiceStays => 'انتخاب شما با این گفت‌وگو می‌ماند.';
  
    @override
@@ -1560,7 +2196,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String get devStartNewChat => 'شروع گفت‌وگوی تازه';
-@@ -8002,7 +8002,7 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -8155,7 +8155,7 @@ class AppLocalizationsFa extends AppLocalizations {
    String get appKeyBlocked => 'این کلید را مسدود کرده‌اید. برای افزودنش، از «مسدودشده‌ها» در تنظیمات رفع مسدودیت کنید.';
  
    @override
@@ -1569,7 +2205,7 @@ index 5df7c7703..4aa096528 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11579,7 +11579,7 @@ class AppLocalizationsFa extends AppLocalizations {
+@@ -11882,7 +11882,7 @@ class AppLocalizationsFa extends AppLocalizations {
    String get connCheckAgain => 'بررسی دوباره';
  
    @override
@@ -1579,10 +2215,10 @@ index 5df7c7703..4aa096528 100644
    @override
    String get storyRow => 'داستانت را بگو';
 diff --git a/mobile/lib/l10n/app_localizations_fr.dart b/mobile/lib/l10n/app_localizations_fr.dart
-index 09233af19..8b1f88c00 100644
+index c8265d127..86cdd438e 100644
 --- a/mobile/lib/l10n/app_localizations_fr.dart
 +++ b/mobile/lib/l10n/app_localizations_fr.dart
-@@ -5055,7 +5055,7 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -5109,7 +5109,7 @@ class AppLocalizationsFr extends AppLocalizations {
    String get settingsReportInKryfo => 'Écrire dans Kryfo';
  
    @override
@@ -1591,7 +2227,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get settingsReportByEmail => 'Envoyer un e-mail';
-@@ -7678,16 +7678,16 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -7831,16 +7831,16 @@ class AppLocalizationsFr extends AppLocalizations {
    String get stickerNewer => 'D’un Kryfo plus récent';
  
    @override
@@ -1612,7 +2248,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get devPinned => 'Intégré à Kryfo';
-@@ -7696,7 +7696,7 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -7849,7 +7849,7 @@ class AppLocalizationsFr extends AppLocalizations {
    String get devAnonymous => 'Anonyme';
  
    @override
@@ -1621,7 +2257,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get devKeyLabel => 'Sa clé';
-@@ -7708,18 +7708,18 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -7861,18 +7861,18 @@ class AppLocalizationsFr extends AppLocalizations {
    String get devDeleteLineAnon => 'Tous les messages et le nom créé pour cette discussion disparaissent, et la discussion ne reviendra pas.';
  
    @override
@@ -1644,7 +2280,7 @@ index 09233af19..8b1f88c00 100644
      );
      return '$_temp0';
    }
-@@ -7758,7 +7758,7 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -7911,7 +7911,7 @@ class AppLocalizationsFr extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -1653,7 +2289,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7807,7 +7807,7 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -7960,7 +7960,7 @@ class AppLocalizationsFr extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -1662,7 +2298,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7846,13 +7846,13 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -7999,13 +7999,13 @@ class AppLocalizationsFr extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -1678,7 +2314,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get seenDevChatCell => 'Si vous écrivez';
-@@ -7870,7 +7870,7 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -8023,7 +8023,7 @@ class AppLocalizationsFr extends AppLocalizations {
    String get devWhoSeesWhat => 'Comment ça marche';
  
    @override
@@ -1687,7 +2323,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get devWhoAnon => 'Si vous écrivez anonymement, Kryfo crée un nouveau nom et de nouvelles clés pour cette seule discussion. Ils restent sur ce téléphone et ne servent jamais ailleurs.';
-@@ -7888,16 +7888,16 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -8041,16 +8041,16 @@ class AppLocalizationsFr extends AppLocalizations {
    String get devWhoChoiceStays => 'Votre choix reste attaché à cette discussion.';
  
    @override
@@ -1708,7 +2344,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String get devStartNewChat => 'Commencer une nouvelle discussion';
-@@ -8007,7 +8007,7 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -8160,7 +8160,7 @@ class AppLocalizationsFr extends AppLocalizations {
    String get appKeyBlocked => 'Vous avez bloqué cette clé. Débloquez-la dans « Bloqués », dans les Paramètres, pour l’ajouter.';
  
    @override
@@ -1717,7 +2353,7 @@ index 09233af19..8b1f88c00 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11599,7 +11599,7 @@ class AppLocalizationsFr extends AppLocalizations {
+@@ -11902,7 +11902,7 @@ class AppLocalizationsFr extends AppLocalizations {
    String get connCheckAgain => 'Vérifier à nouveau';
  
    @override
@@ -1727,10 +2363,10 @@ index 09233af19..8b1f88c00 100644
    @override
    String get storyRow => 'Partagez votre histoire';
 diff --git a/mobile/lib/l10n/app_localizations_hi.dart b/mobile/lib/l10n/app_localizations_hi.dart
-index 472655909..302ee4dbc 100644
+index 95cd27711..335ab664b 100644
 --- a/mobile/lib/l10n/app_localizations_hi.dart
 +++ b/mobile/lib/l10n/app_localizations_hi.dart
-@@ -5051,7 +5051,7 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -5105,7 +5105,7 @@ class AppLocalizationsHi extends AppLocalizations {
    String get settingsReportInKryfo => 'Kryfo में लिखें';
  
    @override
@@ -1739,7 +2375,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get settingsReportByEmail => 'ईमेल भेजें';
-@@ -7673,16 +7673,16 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -7826,16 +7826,16 @@ class AppLocalizationsHi extends AppLocalizations {
    String get stickerNewer => 'Kryfo के नए वर्शन से';
  
    @override
@@ -1760,7 +2396,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get devPinned => 'Kryfo में पहले से तय';
-@@ -7691,7 +7691,7 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -7844,7 +7844,7 @@ class AppLocalizationsHi extends AppLocalizations {
    String get devAnonymous => 'गुमनाम';
  
    @override
@@ -1769,7 +2405,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get devKeyLabel => 'उनकी कुंजी';
-@@ -7703,18 +7703,18 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -7856,18 +7856,18 @@ class AppLocalizationsHi extends AppLocalizations {
    String get devDeleteLineAnon => 'हर मैसेज और इस चैट के लिए बना नाम हट जाएगा, और चैट वापस नहीं आएगी।';
  
    @override
@@ -1792,7 +2428,7 @@ index 472655909..302ee4dbc 100644
      );
      return '$_temp0';
    }
-@@ -7753,7 +7753,7 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -7906,7 +7906,7 @@ class AppLocalizationsHi extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -1801,7 +2437,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7802,7 +7802,7 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -7955,7 +7955,7 @@ class AppLocalizationsHi extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -1810,7 +2446,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7841,13 +7841,13 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -7994,13 +7994,13 @@ class AppLocalizationsHi extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -1826,7 +2462,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get seenDevChatCell => 'अगर आप लिखें';
-@@ -7865,7 +7865,7 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -8018,7 +8018,7 @@ class AppLocalizationsHi extends AppLocalizations {
    String get devWhoSeesWhat => 'यह कैसे काम करता है';
  
    @override
@@ -1835,7 +2471,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get devWhoAnon => 'गुमनाम होने पर Kryfo सिर्फ़ इस चैट के लिए एक नया नाम और कुंजियाँ बनाता है। वे इसी फ़ोन पर रहती हैं और कहीं और कभी इस्तेमाल नहीं होतीं।';
-@@ -7883,16 +7883,16 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -8036,16 +8036,16 @@ class AppLocalizationsHi extends AppLocalizations {
    String get devWhoChoiceStays => 'आपका चुनाव इस चैट के साथ रहता है।';
  
    @override
@@ -1856,7 +2492,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String get devStartNewChat => 'नई चैट शुरू करें';
-@@ -8002,7 +8002,7 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -8155,7 +8155,7 @@ class AppLocalizationsHi extends AppLocalizations {
    String get appKeyBlocked => 'आपने यह कुंजी ब्लॉक की है। इसे जोड़ने के लिए सेटिंग में ब्लॉक किए गए में जाकर अनब्लॉक करें।';
  
    @override
@@ -1865,7 +2501,7 @@ index 472655909..302ee4dbc 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11587,7 +11587,7 @@ class AppLocalizationsHi extends AppLocalizations {
+@@ -11890,7 +11890,7 @@ class AppLocalizationsHi extends AppLocalizations {
    String get connCheckAgain => 'फिर से जांचें';
  
    @override
@@ -1875,10 +2511,10 @@ index 472655909..302ee4dbc 100644
    @override
    String get storyRow => 'अपनी कहानी बताएं';
 diff --git a/mobile/lib/l10n/app_localizations_id.dart b/mobile/lib/l10n/app_localizations_id.dart
-index 366c9285f..8f0fe5380 100644
+index 682aac0c4..b30e6e2d4 100644
 --- a/mobile/lib/l10n/app_localizations_id.dart
 +++ b/mobile/lib/l10n/app_localizations_id.dart
-@@ -5023,7 +5023,7 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -5077,7 +5077,7 @@ class AppLocalizationsId extends AppLocalizations {
    String get settingsReportInKryfo => 'Tulis di Kryfo';
  
    @override
@@ -1887,7 +2523,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get settingsReportByEmail => 'Kirim email';
-@@ -7629,16 +7629,16 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7782,16 +7782,16 @@ class AppLocalizationsId extends AppLocalizations {
    String get stickerNewer => 'Dari Kryfo versi lebih baru';
  
    @override
@@ -1908,7 +2544,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get devPinned => 'Tertanam di Kryfo';
-@@ -7647,7 +7647,7 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7800,7 +7800,7 @@ class AppLocalizationsId extends AppLocalizations {
    String get devAnonymous => 'Anonim';
  
    @override
@@ -1917,7 +2553,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get devKeyLabel => 'Kuncinya';
-@@ -7659,17 +7659,17 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7812,17 +7812,17 @@ class AppLocalizationsId extends AppLocalizations {
    String get devDeleteLineAnon => 'Semua pesan dan nama yang dibuat untuk obrolan ini terhapus, dan obrolan ini tidak akan kembali.';
  
    @override
@@ -1938,7 +2574,7 @@ index 366c9285f..8f0fe5380 100644
      );
      return '$_temp0';
    }
-@@ -7708,7 +7708,7 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7861,7 +7861,7 @@ class AppLocalizationsId extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -1947,7 +2583,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7757,7 +7757,7 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7910,7 +7910,7 @@ class AppLocalizationsId extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -1956,7 +2592,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7796,13 +7796,13 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7949,13 +7949,13 @@ class AppLocalizationsId extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -1972,7 +2608,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get seenDevChatCell => 'Jika kamu menulis';
-@@ -7820,7 +7820,7 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7973,7 +7973,7 @@ class AppLocalizationsId extends AppLocalizations {
    String get devWhoSeesWhat => 'Cara kerjanya';
  
    @override
@@ -1981,7 +2617,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get devWhoAnon => 'Jika kamu menulis secara anonim, Kryfo membuat nama dan kunci baru khusus untuk obrolan ini. Semuanya tetap di ponsel ini dan tidak pernah dipakai di tempat lain.';
-@@ -7838,16 +7838,16 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -7991,16 +7991,16 @@ class AppLocalizationsId extends AppLocalizations {
    String get devWhoChoiceStays => 'Pilihanmu melekat pada obrolan ini.';
  
    @override
@@ -2002,7 +2638,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String get devStartNewChat => 'Mulai obrolan baru';
-@@ -7957,7 +7957,7 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -8110,7 +8110,7 @@ class AppLocalizationsId extends AppLocalizations {
    String get appKeyBlocked => 'Kamu memblokir kunci ini. Buka blokirnya di “Diblokir” pada Pengaturan untuk menambahkannya.';
  
    @override
@@ -2011,7 +2647,7 @@ index 366c9285f..8f0fe5380 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11529,7 +11529,7 @@ class AppLocalizationsId extends AppLocalizations {
+@@ -11829,7 +11829,7 @@ class AppLocalizationsId extends AppLocalizations {
    String get connCheckAgain => 'Periksa lagi';
  
    @override
@@ -2021,10 +2657,10 @@ index 366c9285f..8f0fe5380 100644
    @override
    String get storyRow => 'Bagikan ceritamu';
 diff --git a/mobile/lib/l10n/app_localizations_it.dart b/mobile/lib/l10n/app_localizations_it.dart
-index 2e91d0c55..b9d010321 100644
+index 0f8e0f1fd..a2bfcd3de 100644
 --- a/mobile/lib/l10n/app_localizations_it.dart
 +++ b/mobile/lib/l10n/app_localizations_it.dart
-@@ -5058,7 +5058,7 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -5112,7 +5112,7 @@ class AppLocalizationsIt extends AppLocalizations {
    String get settingsReportInKryfo => 'Scrivi in Kryfo';
  
    @override
@@ -2033,7 +2669,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get settingsReportByEmail => 'Invia un\'email';
-@@ -7680,16 +7680,16 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -7833,16 +7833,16 @@ class AppLocalizationsIt extends AppLocalizations {
    String get stickerNewer => 'Da un Kryfo più recente';
  
    @override
@@ -2054,7 +2690,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get devPinned => 'Integrato in Kryfo';
-@@ -7698,7 +7698,7 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -7851,7 +7851,7 @@ class AppLocalizationsIt extends AppLocalizations {
    String get devAnonymous => 'Anonimo';
  
    @override
@@ -2063,7 +2699,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get devKeyLabel => 'La sua chiave';
-@@ -7710,18 +7710,18 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -7863,18 +7863,18 @@ class AppLocalizationsIt extends AppLocalizations {
    String get devDeleteLineAnon => 'Tutti i messaggi e il nome creato per questa chat vengono eliminati, e la chat non tornerà.';
  
    @override
@@ -2086,7 +2722,7 @@ index 2e91d0c55..b9d010321 100644
      );
      return '$_temp0';
    }
-@@ -7760,7 +7760,7 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -7913,7 +7913,7 @@ class AppLocalizationsIt extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -2095,7 +2731,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7809,7 +7809,7 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -7962,7 +7962,7 @@ class AppLocalizationsIt extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -2104,7 +2740,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7848,13 +7848,13 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -8001,13 +8001,13 @@ class AppLocalizationsIt extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -2120,7 +2756,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get seenDevChatCell => 'Se scrivi';
-@@ -7872,7 +7872,7 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -8025,7 +8025,7 @@ class AppLocalizationsIt extends AppLocalizations {
    String get devWhoSeesWhat => 'Come funziona';
  
    @override
@@ -2129,7 +2765,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get devWhoAnon => 'Se scrivi in forma anonima, Kryfo crea un nuovo nome e nuove chiavi solo per questa chat. Restano su questo telefono e non vengono mai usati altrove.';
-@@ -7890,16 +7890,16 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -8043,16 +8043,16 @@ class AppLocalizationsIt extends AppLocalizations {
    String get devWhoChoiceStays => 'La tua scelta resta legata a questa chat.';
  
    @override
@@ -2150,7 +2786,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get devStartNewChat => 'Inizia una nuova chat';
-@@ -8009,7 +8009,7 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -8162,7 +8162,7 @@ class AppLocalizationsIt extends AppLocalizations {
    String get appKeyBlocked => 'Hai bloccato questa chiave. Sbloccala da «Bloccati» nelle Impostazioni per aggiungerla.';
  
    @override
@@ -2159,7 +2795,7 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11601,7 +11601,7 @@ class AppLocalizationsIt extends AppLocalizations {
+@@ -11904,7 +11904,7 @@ class AppLocalizationsIt extends AppLocalizations {
    String get connCheckAgain => 'Controlla di nuovo';
  
    @override
@@ -2168,11 +2804,449 @@ index 2e91d0c55..b9d010321 100644
  
    @override
    String get storyRow => 'Racconta la tua storia';
+diff --git a/mobile/lib/l10n/app_localizations_ja.dart b/mobile/lib/l10n/app_localizations_ja.dart
+index b0bc68e57..b3dc62a4a 100644
+--- a/mobile/lib/l10n/app_localizations_ja.dart
++++ b/mobile/lib/l10n/app_localizations_ja.dart
+@@ -5076,7 +5076,7 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get settingsReportInKryfo => 'Kryfoで書く';
+ 
+   @override
+-  String get settingsReportInKryfoSub => 'Mariosとのチャットです。匿名でも書けます。';
++  String get settingsReportInKryfoSub => 'CyberPingUとのチャットです。匿名でも書けます。';
+ 
+   @override
+   String get settingsReportByEmail => 'メールを送る';
+@@ -7781,16 +7781,16 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get stickerNewer => '新しいKryfoから';
+ 
+   @override
+-  String get devLinkMismatch => 'このリンクはMariosだと名乗っていますが、鍵が一致しません。追加していません。';
++  String get devLinkMismatch => 'このリンクはCyberPingUだと名乗っていますが、鍵が一致しません。追加していません。';
+ 
+   @override
+-  String get devName => 'Marios';
++  String get devName => 'CyberPingU';
+ 
+   @override
+-  String get devRowTitle => 'Marios · Kryfoの開発者';
++  String get devRowTitle => 'CyberPingU · Kryfoの開発者';
+ 
+   @override
+-  String get devWelcome => 'こんにちは、Kryfoを作っているMariosです。バグ、アイデア、質問、何でも話してください。全部読んでいます。';
++  String get devWelcome => 'こんにちは、Kryfoを作っているCyberPingUです。バグ、アイデア、質問、何でも話してください。全部読んでいます。';
+ 
+   @override
+   String get devPinned => 'Kryfoに組み込み済み';
+@@ -7799,7 +7799,7 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get devAnonymous => '匿名';
+ 
+   @override
+-  String get devAboutLine => 'Mariosの鍵はKryfoに組み込まれています。彼からのメッセージはすべてその鍵で確認されるので、他の誰も彼になりすまして書けません。';
++  String get devAboutLine => 'CyberPingUの鍵はKryfoに組み込まれています。彼からのメッセージはすべてその鍵で確認されるので、他の誰も彼になりすまして書けません。';
+ 
+   @override
+   String get devKeyLabel => '彼の鍵';
+@@ -7811,17 +7811,17 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get devDeleteLineAnon => 'すべてのメッセージと、このチャット用に作った名前が消え、このチャットは戻ってきません。';
+ 
+   @override
+-  String get devDeleteLineBack => 'すべてのメッセージが消え、このチャットは戻ってきません。あなたが送ったものはMariosのスマホからも取り消されます。';
++  String get devDeleteLineBack => 'すべてのメッセージが消え、このチャットは戻ってきません。あなたが送ったものはCyberPingUのスマホからも取り消されます。';
+ 
+   @override
+-  String get devDeleteLineAnonBack => 'すべてのメッセージと、このチャット用に作った名前が消え、このチャットは戻ってきません。あなたが送ったものはMariosのスマホからも取り消されます。';
++  String get devDeleteLineAnonBack => 'すべてのメッセージと、このチャット用に作った名前が消え、このチャットは戻ってきません。あなたが送ったものはCyberPingUのスマホからも取り消されます。';
+ 
+   @override
+   String devDeleteNotTakenBack(int count) {
+     String _temp0 = intl.Intl.pluralLogic(
+       count,
+       locale: localeName,
+-      other: '$count件のメッセージをMariosのスマホから取り消せませんでした',
++      other: '$count件のメッセージをCyberPingUのスマホから取り消せませんでした',
+     );
+     return '$_temp0';
+   }
+@@ -7860,7 +7860,7 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get supportEmpty => 'No one has written yet';
+ 
+   @override
+-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
++  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
+ 
+   @override
+   String get supportMarkDone => 'Done';
+@@ -7909,7 +7909,7 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get supportChannelName => 'Inbox';
+ 
+   @override
+-  String get supportChannelLine => 'Chats people start from the Marios row';
++  String get supportChannelLine => 'Chats people start from the CyberPingU row';
+ 
+   @override
+   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+@@ -7948,13 +7948,13 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
+ 
+   @override
+-  String get settingsWriteToMarios => 'Mariosに書く';
++  String get settingsWriteToMarios => 'CyberPingUに書く';
+ 
+   @override
+   String get settingsWriteToMariosHint => 'バグ、アイデア、質問';
+ 
+   @override
+-  String get seenDevChat => 'Mariosとのチャット';
++  String get seenDevChat => 'CyberPingUとのチャット';
+ 
+   @override
+   String get seenDevChatCell => '書いた場合';
+@@ -7972,7 +7972,7 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get devWhoSeesWhat => '仕組み';
+ 
+   @override
+-  String get devWhoWords => '3つの単語を使うと、他と同じ普通のチャットです。Mariosは返信でき、あなたのアイコンとサポーターバッジもそのままです。';
++  String get devWhoWords => '3つの単語を使うと、他と同じ普通のチャットです。CyberPingUは返信でき、あなたのアイコンとサポーターバッジもそのままです。';
+ 
+   @override
+   String get devWhoAnon => '匿名の場合、Kryfoはこのチャット専用の新しい名前と鍵を作ります。それらはこのスマホに残り、他の場所で使われることはありません。';
+@@ -7990,16 +7990,16 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get devWhoChoiceStays => '選んだ方法は、このチャットでずっと使われます。';
+ 
+   @override
+-  String get devUpdateToWrite => 'Mariosにメッセージを送るには、Kryfoを更新してください。';
++  String get devUpdateToWrite => 'CyberPingUにメッセージを送るには、Kryfoを更新してください。';
+ 
+   @override
+-  String get devKeyCheckFailed => 'Mariosの鍵を確認できませんでした。何も送信していません。';
++  String get devKeyCheckFailed => 'CyberPingUの鍵を確認できませんでした。何も送信していません。';
+ 
+   @override
+-  String get devLockLine => 'Mariosがこれを読みます。彼が返信したら、続けて書けます。';
++  String get devLockLine => 'CyberPingUがこれを読みます。彼が返信したら、続けて書けます。';
+ 
+   @override
+-  String get devNewKey => 'Mariosの鍵が新しくなりました';
++  String get devNewKey => 'CyberPingUの鍵が新しくなりました';
+ 
+   @override
+   String get devStartNewChat => '新しいチャットを始める';
+@@ -8109,7 +8109,7 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get appKeyBlocked => 'この鍵をブロックしています。追加するには、設定の「ブロック中」でブロックを解除してください。';
+ 
+   @override
+-  String get devLinkGone => 'Mariosとのチャットを削除しました。新しく始めるには、設定の「Mariosに書く」をタップしてください。';
++  String get devLinkGone => 'CyberPingUとのチャットを削除しました。新しく始めるには、設定の「CyberPingUに書く」をタップしてください。';
+ 
+   @override
+   String lockTooManyTriesFor(Object left) {
+@@ -11833,7 +11833,7 @@ class AppLocalizationsJa extends AppLocalizations {
+   String get connCheckAgain => 'もう一度確認';
+ 
+   @override
+-  String get connCheckSend => 'Mariosに送る';
++  String get connCheckSend => 'CyberPingUに送る';
+ 
+   @override
+   String get storyRow => 'あなたの体験を共有';
+diff --git a/mobile/lib/l10n/app_localizations_ko.dart b/mobile/lib/l10n/app_localizations_ko.dart
+index 9b9b17c22..787512398 100644
+--- a/mobile/lib/l10n/app_localizations_ko.dart
++++ b/mobile/lib/l10n/app_localizations_ko.dart
+@@ -5076,7 +5076,7 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get settingsReportInKryfo => 'Kryfo에서 쓰기';
+ 
+   @override
+-  String get settingsReportInKryfoSub => 'Marios와의 채팅이에요. 익명으로 쓸 수 있어요.';
++  String get settingsReportInKryfoSub => 'CyberPingU와의 채팅이에요. 익명으로 쓸 수 있어요.';
+ 
+   @override
+   String get settingsReportByEmail => '이메일 보내기';
+@@ -7781,16 +7781,16 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get stickerNewer => '새 버전 Kryfo에서 보냄';
+ 
+   @override
+-  String get devLinkMismatch => '이 링크는 Marios라고 하지만 키가 맞지 않아요. 추가하지 않았어요.';
++  String get devLinkMismatch => '이 링크는 CyberPingU라고 하지만 키가 맞지 않아요. 추가하지 않았어요.';
+ 
+   @override
+-  String get devName => 'Marios';
++  String get devName => 'CyberPingU';
+ 
+   @override
+-  String get devRowTitle => 'Marios · Kryfo 개발자';
++  String get devRowTitle => 'CyberPingU · Kryfo 개발자';
+ 
+   @override
+-  String get devWelcome => '안녕하세요, Kryfo를 만드는 Marios예요. 버그, 아이디어, 질문, 뭐든 말해 주세요. 전부 읽어요.';
++  String get devWelcome => '안녕하세요, Kryfo를 만드는 CyberPingU예요. 버그, 아이디어, 질문, 뭐든 말해 주세요. 전부 읽어요.';
+ 
+   @override
+   String get devPinned => 'Kryfo에 내장됨';
+@@ -7799,7 +7799,7 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get devAnonymous => '익명';
+ 
+   @override
+-  String get devAboutLine => 'Marios의 키는 Kryfo에 내장되어 있어요. 그의 모든 메시지를 이 키로 확인하기 때문에, 다른 누구도 그인 척 쓸 수 없어요.';
++  String get devAboutLine => 'CyberPingU의 키는 Kryfo에 내장되어 있어요. 그의 모든 메시지를 이 키로 확인하기 때문에, 다른 누구도 그인 척 쓸 수 없어요.';
+ 
+   @override
+   String get devKeyLabel => '그의 키';
+@@ -7811,17 +7811,17 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get devDeleteLineAnon => '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요.';
+ 
+   @override
+-  String get devDeleteLineBack => '모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
++  String get devDeleteLineBack => '모든 메시지가 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 CyberPingU의 휴대폰에서도 회수돼요.';
+ 
+   @override
+-  String get devDeleteLineAnonBack => '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 Marios의 휴대폰에서도 회수돼요.';
++  String get devDeleteLineAnonBack => '모든 메시지와 이 채팅을 위해 만든 이름이 사라지고, 이 채팅은 돌아오지 않아요. 내가 보낸 것은 CyberPingU의 휴대폰에서도 회수돼요.';
+ 
+   @override
+   String devDeleteNotTakenBack(int count) {
+     String _temp0 = intl.Intl.pluralLogic(
+       count,
+       locale: localeName,
+-      other: '메시지 $count개를 Marios의 휴대폰에서 회수하지 못했어요',
++      other: '메시지 $count개를 CyberPingU의 휴대폰에서 회수하지 못했어요',
+     );
+     return '$_temp0';
+   }
+@@ -7860,7 +7860,7 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get supportEmpty => 'No one has written yet';
+ 
+   @override
+-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
++  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
+ 
+   @override
+   String get supportMarkDone => 'Done';
+@@ -7909,7 +7909,7 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get supportChannelName => 'Inbox';
+ 
+   @override
+-  String get supportChannelLine => 'Chats people start from the Marios row';
++  String get supportChannelLine => 'Chats people start from the CyberPingU row';
+ 
+   @override
+   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+@@ -7948,13 +7948,13 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
+ 
+   @override
+-  String get settingsWriteToMarios => 'Marios에게 쓰기';
++  String get settingsWriteToMarios => 'CyberPingU에게 쓰기';
+ 
+   @override
+   String get settingsWriteToMariosHint => '버그, 아이디어, 질문';
+ 
+   @override
+-  String get seenDevChat => 'Marios와의 채팅';
++  String get seenDevChat => 'CyberPingU와의 채팅';
+ 
+   @override
+   String get seenDevChatCell => '내가 쓰면';
+@@ -7972,7 +7972,7 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get devWhoSeesWhat => '작동 방식';
+ 
+   @override
+-  String get devWhoWords => '내 세 단어를 쓰면 다른 채팅과 똑같아요. Marios가 답장할 수 있고, 내 프로필 그림과 서포터 배지도 그대로예요.';
++  String get devWhoWords => '내 세 단어를 쓰면 다른 채팅과 똑같아요. CyberPingU가 답장할 수 있고, 내 프로필 그림과 서포터 배지도 그대로예요.';
+ 
+   @override
+   String get devWhoAnon => '익명으로 쓰면 Kryfo가 이 채팅만을 위한 새 이름과 키를 만들어요. 이것들은 이 휴대폰에 남고, 다른 곳에서는 절대 쓰이지 않아요.';
+@@ -7990,16 +7990,16 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get devWhoChoiceStays => '고른 방식은 이 채팅에서 계속 유지돼요.';
+ 
+   @override
+-  String get devUpdateToWrite => 'Marios에게 메시지를 보내려면 Kryfo를 업데이트하세요.';
++  String get devUpdateToWrite => 'CyberPingU에게 메시지를 보내려면 Kryfo를 업데이트하세요.';
+ 
+   @override
+-  String get devKeyCheckFailed => 'Marios의 키를 확인할 수 없었어요. 아무것도 보내지 않았어요.';
++  String get devKeyCheckFailed => 'CyberPingU의 키를 확인할 수 없었어요. 아무것도 보내지 않았어요.';
+ 
+   @override
+-  String get devLockLine => 'Marios가 이걸 읽을 거예요. 답장이 오면 더 쓸 수 있어요.';
++  String get devLockLine => 'CyberPingU가 이걸 읽을 거예요. 답장이 오면 더 쓸 수 있어요.';
+ 
+   @override
+-  String get devNewKey => 'Marios의 키가 새로 바뀌었어요';
++  String get devNewKey => 'CyberPingU의 키가 새로 바뀌었어요';
+ 
+   @override
+   String get devStartNewChat => '새 채팅 시작';
+@@ -8109,7 +8109,7 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get appKeyBlocked => '이 키를 차단했어요. 추가하려면 설정의 ‘차단됨’에서 차단을 해제하세요.';
+ 
+   @override
+-  String get devLinkGone => 'Marios와의 채팅을 삭제했어요. 새로 시작하려면 설정에서 ‘Marios에게 쓰기’를 누르세요.';
++  String get devLinkGone => 'CyberPingU와의 채팅을 삭제했어요. 새로 시작하려면 설정에서 ‘CyberPingU에게 쓰기’를 누르세요.';
+ 
+   @override
+   String lockTooManyTriesFor(Object left) {
+@@ -11833,7 +11833,7 @@ class AppLocalizationsKo extends AppLocalizations {
+   String get connCheckAgain => '다시 확인';
+ 
+   @override
+-  String get connCheckSend => 'Marios에게 보내기';
++  String get connCheckSend => 'CyberPingU에게 보내기';
+ 
+   @override
+   String get storyRow => '내 이야기 나누기';
+diff --git a/mobile/lib/l10n/app_localizations_my.dart b/mobile/lib/l10n/app_localizations_my.dart
+index 56f71b235..67531b096 100644
+--- a/mobile/lib/l10n/app_localizations_my.dart
++++ b/mobile/lib/l10n/app_localizations_my.dart
+@@ -5076,7 +5076,7 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get settingsReportInKryfo => 'Kryfo တွင် ရေးရန်';
+ 
+   @override
+-  String get settingsReportInKryfoSub => 'Marios နှင့် ချတ်။ အမည်မဖော်ဘဲ ရေးနိုင်သည်။';
++  String get settingsReportInKryfoSub => 'CyberPingU နှင့် ချတ်။ အမည်မဖော်ဘဲ ရေးနိုင်သည်။';
+ 
+   @override
+   String get settingsReportByEmail => 'အီးမေးလ် ပို့ရန်';
+@@ -7781,16 +7781,16 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get stickerNewer => 'Kryfo ဗားရှင်းအသစ်မှ';
+ 
+   @override
+-  String get devLinkMismatch => 'ဤလင့်ခ်က Marios ဟု ဆိုသော်လည်း ၎င်း၏သော့ မကိုက်ညီပါ။ မထည့်ပါ။';
++  String get devLinkMismatch => 'ဤလင့်ခ်က CyberPingU ဟု ဆိုသော်လည်း ၎င်း၏သော့ မကိုက်ညီပါ။ မထည့်ပါ။';
+ 
+   @override
+-  String get devName => 'Marios';
++  String get devName => 'CyberPingU';
+ 
+   @override
+-  String get devRowTitle => 'Marios · Kryfo ကို တည်ဆောက်သူ';
++  String get devRowTitle => 'CyberPingU · Kryfo ကို တည်ဆောက်သူ';
+ 
+   @override
+-  String get devWelcome => 'မင်္ဂလာပါ၊ ကျွန်တော် Marios ပါ၊ Kryfo ကို တည်ဆောက်သူပါ။ ဘာမဆို ပြောပါ: bug များ၊ အကြံများ၊ မေးခွန်းများ။ အားလုံး ဖတ်ပါတယ်။';
++  String get devWelcome => 'မင်္ဂလာပါ၊ ကျွန်တော် CyberPingU ပါ၊ Kryfo ကို တည်ဆောက်သူပါ။ ဘာမဆို ပြောပါ: bug များ၊ အကြံများ၊ မေးခွန်းများ။ အားလုံး ဖတ်ပါတယ်။';
+ 
+   @override
+   String get devPinned => 'Kryfo တွင် ထည့်သွင်းထားသည်';
+@@ -7799,7 +7799,7 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get devAnonymous => 'အမည်မဖော်';
+ 
+   @override
+-  String get devAboutLine => 'Marios ၏ သော့ကို Kryfo တွင် ထည့်သွင်းထားသည်။ သူ၏ မက်ဆေ့ချ်တိုင်းကို ၎င်းနှင့် တိုက်စစ်သဖြင့် အခြားမည်သူမျှ သူ့အဖြစ် မရေးနိုင်ပါ။';
++  String get devAboutLine => 'CyberPingU ၏ သော့ကို Kryfo တွင် ထည့်သွင်းထားသည်။ သူ၏ မက်ဆေ့ချ်တိုင်းကို ၎င်းနှင့် တိုက်စစ်သဖြင့် အခြားမည်သူမျှ သူ့အဖြစ် မရေးနိုင်ပါ။';
+ 
+   @override
+   String get devKeyLabel => 'သူ၏သော့';
+@@ -7811,17 +7811,17 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get devDeleteLineAnon => 'မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။';
+ 
+   @override
+-  String get devDeleteLineBack => 'မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
++  String get devDeleteLineBack => 'မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို CyberPingU ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
+ 
+   @override
+-  String get devDeleteLineAnonBack => 'မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
++  String get devDeleteLineAnonBack => 'မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို CyberPingU ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။';
+ 
+   @override
+   String devDeleteNotTakenBack(int count) {
+     String _temp0 = intl.Intl.pluralLogic(
+       count,
+       locale: localeName,
+-      other: 'မက်ဆေ့ချ် $count ခုကို Marios ၏ဖုန်းမှ ပြန်ရုပ်သိမ်း၍မရပါ',
++      other: 'မက်ဆေ့ချ် $count ခုကို CyberPingU ၏ဖုန်းမှ ပြန်ရုပ်သိမ်း၍မရပါ',
+     );
+     return '$_temp0';
+   }
+@@ -7860,7 +7860,7 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get supportEmpty => 'No one has written yet';
+ 
+   @override
+-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
++  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
+ 
+   @override
+   String get supportMarkDone => 'Done';
+@@ -7909,7 +7909,7 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get supportChannelName => 'Inbox';
+ 
+   @override
+-  String get supportChannelLine => 'Chats people start from the Marios row';
++  String get supportChannelLine => 'Chats people start from the CyberPingU row';
+ 
+   @override
+   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+@@ -7948,13 +7948,13 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
+ 
+   @override
+-  String get settingsWriteToMarios => 'Marios ထံ ရေးရန်';
++  String get settingsWriteToMarios => 'CyberPingU ထံ ရေးရန်';
+ 
+   @override
+   String get settingsWriteToMariosHint => 'bug များ၊ အကြံများ၊ မေးခွန်းများ';
+ 
+   @override
+-  String get seenDevChat => 'Marios ချတ်';
++  String get seenDevChat => 'CyberPingU ချတ်';
+ 
+   @override
+   String get seenDevChatCell => 'သင် ရေးလျှင်';
+@@ -7972,7 +7972,7 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get devWhoSeesWhat => 'ဤအရာ အလုပ်လုပ်ပုံ';
+ 
+   @override
+-  String get devWhoWords => 'သင့်စကားလုံးသုံးလုံးဖြင့် ဆိုလျှင် အခြားချတ်များကဲ့သို့ပင်: Marios ပြန်စာရေးနိုင်ပြီး သင့်မျက်နှာနှင့် ထောက်ခံသူတံဆိပ် သင့်နှင့်အတူ ရှိနေသည်။';
++  String get devWhoWords => 'သင့်စကားလုံးသုံးလုံးဖြင့် ဆိုလျှင် အခြားချတ်များကဲ့သို့ပင်: CyberPingU ပြန်စာရေးနိုင်ပြီး သင့်မျက်နှာနှင့် ထောက်ခံသူတံဆိပ် သင့်နှင့်အတူ ရှိနေသည်။';
+ 
+   @override
+   String get devWhoAnon => 'အမည်မဖော်ဘဲ ဆိုလျှင် Kryfo က ဤချတ်အတွက်သာ အမည်နှင့် သော့အသစ်များ ဖန်တီးသည်။ ၎င်းတို့ ဤဖုန်းပေါ်တွင်သာ ရှိပြီး အခြားနေရာတွင် ဘယ်တော့မှ မသုံးပါ။';
+@@ -7990,16 +7990,16 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get devWhoChoiceStays => 'သင့်ရွေးချယ်မှုသည် ဤချတ်နှင့်အတူ ရှိနေမည်။';
+ 
+   @override
+-  String get devUpdateToWrite => 'Marios ထံ မက်ဆေ့ချ်ပို့ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
++  String get devUpdateToWrite => 'CyberPingU ထံ မက်ဆေ့ချ်ပို့ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။';
+ 
+   @override
+-  String get devKeyCheckFailed => 'Marios ၏သော့ကို မစစ်နိုင်ပါ။ ဘာမျှ မပို့ပါ။';
++  String get devKeyCheckFailed => 'CyberPingU ၏သော့ကို မစစ်နိုင်ပါ။ ဘာမျှ မပို့ပါ။';
+ 
+   @override
+-  String get devLockLine => 'Marios ဤစာများကို ဖတ်မည်။ သူပြန်ကြားပြီးနောက် ထပ်ရေးနိုင်မည်။';
++  String get devLockLine => 'CyberPingU ဤစာများကို ဖတ်မည်။ သူပြန်ကြားပြီးနောက် ထပ်ရေးနိုင်မည်။';
+ 
+   @override
+-  String get devNewKey => 'Marios တွင် သော့အသစ် ရှိသည်';
++  String get devNewKey => 'CyberPingU တွင် သော့အသစ် ရှိသည်';
+ 
+   @override
+   String get devStartNewChat => 'ချတ်အသစ် စတင်ရန်';
+@@ -8109,7 +8109,7 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get appKeyBlocked => 'သင် ဤသော့ကို ပိတ်ပင်ထားသည်။ ထည့်ရန် ဆက်တင်များရှိ ပိတ်ပင်ထားသည် အောက်တွင် ပိတ်ပင်မှု ဖြုတ်ပါ။';
+ 
+   @override
+-  String get devLinkGone => 'သင် Marios နှင့် ချတ်ကို ဖျက်ခဲ့သည်။ အသစ်စရန် ဆက်တင်များရှိ Marios ထံ ရေးရန် ကိုနှိပ်ပါ။';
++  String get devLinkGone => 'သင် CyberPingU နှင့် ချတ်ကို ဖျက်ခဲ့သည်။ အသစ်စရန် ဆက်တင်များရှိ CyberPingU ထံ ရေးရန် ကိုနှိပ်ပါ။';
+ 
+   @override
+   String lockTooManyTriesFor(Object left) {
+@@ -11842,7 +11842,7 @@ class AppLocalizationsMy extends AppLocalizations {
+   String get connCheckAgain => 'ထပ်စစ်ရန်';
+ 
+   @override
+-  String get connCheckSend => 'Marios ထံ ပို့ရန်';
++  String get connCheckSend => 'CyberPingU ထံ ပို့ရန်';
+ 
+   @override
+   String get storyRow => 'သင့်ဇာတ်လမ်းကို မျှဝေရန်';
 diff --git a/mobile/lib/l10n/app_localizations_pl.dart b/mobile/lib/l10n/app_localizations_pl.dart
-index f26015dbd..6a27513f0 100644
+index 556ad75b8..c27d911cd 100644
 --- a/mobile/lib/l10n/app_localizations_pl.dart
 +++ b/mobile/lib/l10n/app_localizations_pl.dart
-@@ -5139,7 +5139,7 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -5201,7 +5201,7 @@ class AppLocalizationsPl extends AppLocalizations {
    String get settingsReportInKryfo => 'Napisz w Kryfo';
  
    @override
@@ -2181,7 +3255,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get settingsReportByEmail => 'Wyślij e-mail';
-@@ -7801,16 +7801,16 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -7962,16 +7962,16 @@ class AppLocalizationsPl extends AppLocalizations {
    String get stickerNewer => 'Z nowszego Kryfo';
  
    @override
@@ -2202,7 +3276,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get devPinned => 'Przypięty w Kryfo';
-@@ -7819,7 +7819,7 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -7980,7 +7980,7 @@ class AppLocalizationsPl extends AppLocalizations {
    String get devAnonymous => 'Anonimowo';
  
    @override
@@ -2211,7 +3285,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get devKeyLabel => 'Jego klucz';
-@@ -7831,20 +7831,20 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -7992,20 +7992,20 @@ class AppLocalizationsPl extends AppLocalizations {
    String get devDeleteLineAnon => 'Każda wiadomość i nazwa zrobiona dla tego czatu znikną, a czat nie wróci.';
  
    @override
@@ -2238,7 +3312,7 @@ index f26015dbd..6a27513f0 100644
      );
      return '$_temp0';
    }
-@@ -7883,7 +7883,7 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -8044,7 +8044,7 @@ class AppLocalizationsPl extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -2247,7 +3321,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7932,7 +7932,7 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -8093,7 +8093,7 @@ class AppLocalizationsPl extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -2256,7 +3330,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7971,13 +7971,13 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -8132,13 +8132,13 @@ class AppLocalizationsPl extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -2272,7 +3346,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get seenDevChatCell => 'Jeśli napiszesz';
-@@ -7995,7 +7995,7 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -8156,7 +8156,7 @@ class AppLocalizationsPl extends AppLocalizations {
    String get devWhoSeesWhat => 'Jak to działa';
  
    @override
@@ -2281,7 +3355,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get devWhoAnon => 'Anonimowo Kryfo tworzy nową nazwę i klucze tylko dla tego czatu. Zostają na tym telefonie i nigdy nie są używane nigdzie indziej.';
-@@ -8013,16 +8013,16 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -8174,16 +8174,16 @@ class AppLocalizationsPl extends AppLocalizations {
    String get devWhoChoiceStays => 'Twój wybór zostaje przy tym czacie.';
  
    @override
@@ -2302,7 +3376,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String get devStartNewChat => 'Zacznij nowy czat';
-@@ -8132,7 +8132,7 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -8293,7 +8293,7 @@ class AppLocalizationsPl extends AppLocalizations {
    String get appKeyBlocked => 'Ten klucz jest zablokowany. Odblokuj go w Ustawieniach, w sekcji Zablokowane, żeby go dodać.';
  
    @override
@@ -2311,7 +3385,7 @@ index f26015dbd..6a27513f0 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11765,7 +11765,7 @@ class AppLocalizationsPl extends AppLocalizations {
+@@ -12082,7 +12082,7 @@ class AppLocalizationsPl extends AppLocalizations {
    String get connCheckAgain => 'Sprawdź ponownie';
  
    @override
@@ -2321,10 +3395,10 @@ index f26015dbd..6a27513f0 100644
    @override
    String get storyRow => 'Opowiedz swoją historię';
 diff --git a/mobile/lib/l10n/app_localizations_pt.dart b/mobile/lib/l10n/app_localizations_pt.dart
-index 792ec02c9..ea45a72fc 100644
+index 4a34d9b58..97962ad55 100644
 --- a/mobile/lib/l10n/app_localizations_pt.dart
 +++ b/mobile/lib/l10n/app_localizations_pt.dart
-@@ -5056,7 +5056,7 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -5110,7 +5110,7 @@ class AppLocalizationsPt extends AppLocalizations {
    String get settingsReportInKryfo => 'Escrever no Kryfo';
  
    @override
@@ -2333,7 +3407,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get settingsReportByEmail => 'Enviar um e-mail';
-@@ -7678,16 +7678,16 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -7831,16 +7831,16 @@ class AppLocalizationsPt extends AppLocalizations {
    String get stickerNewer => 'De um Kryfo mais novo';
  
    @override
@@ -2354,7 +3428,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get devPinned => 'Embutido no Kryfo';
-@@ -7696,7 +7696,7 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -7849,7 +7849,7 @@ class AppLocalizationsPt extends AppLocalizations {
    String get devAnonymous => 'Anônimo';
  
    @override
@@ -2363,7 +3437,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get devKeyLabel => 'A chave dele';
-@@ -7708,18 +7708,18 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -7861,18 +7861,18 @@ class AppLocalizationsPt extends AppLocalizations {
    String get devDeleteLineAnon => 'Todas as mensagens e o nome criado para esta conversa somem, e a conversa não volta mais.';
  
    @override
@@ -2386,7 +3460,7 @@ index 792ec02c9..ea45a72fc 100644
      );
      return '$_temp0';
    }
-@@ -7758,7 +7758,7 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -7911,7 +7911,7 @@ class AppLocalizationsPt extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -2395,7 +3469,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7807,7 +7807,7 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -7960,7 +7960,7 @@ class AppLocalizationsPt extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -2404,7 +3478,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7846,13 +7846,13 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -7999,13 +7999,13 @@ class AppLocalizationsPt extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -2420,7 +3494,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get seenDevChatCell => 'Se você escrever';
-@@ -7870,7 +7870,7 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -8023,7 +8023,7 @@ class AppLocalizationsPt extends AppLocalizations {
    String get devWhoSeesWhat => 'Como funciona';
  
    @override
@@ -2429,7 +3503,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get devWhoAnon => 'Se você escrever anonimamente, o Kryfo cria um nome e chaves novos só para esta conversa. Eles ficam neste celular e nunca são usados em outro lugar.';
-@@ -7888,16 +7888,16 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -8041,16 +8041,16 @@ class AppLocalizationsPt extends AppLocalizations {
    String get devWhoChoiceStays => 'Sua escolha fica valendo para esta conversa.';
  
    @override
@@ -2450,7 +3524,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String get devStartNewChat => 'Começar uma nova conversa';
-@@ -8007,7 +8007,7 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -8160,7 +8160,7 @@ class AppLocalizationsPt extends AppLocalizations {
    String get appKeyBlocked => 'Você bloqueou esta chave. Desbloqueie em “Bloqueados”, nas Configurações, para adicionar.';
  
    @override
@@ -2459,7 +3533,7 @@ index 792ec02c9..ea45a72fc 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11599,7 +11599,7 @@ class AppLocalizationsPt extends AppLocalizations {
+@@ -11902,7 +11902,7 @@ class AppLocalizationsPt extends AppLocalizations {
    String get connCheckAgain => 'Verificar de novo';
  
    @override
@@ -2469,10 +3543,10 @@ index 792ec02c9..ea45a72fc 100644
    @override
    String get storyRow => 'Conte sua história';
 diff --git a/mobile/lib/l10n/app_localizations_ru.dart b/mobile/lib/l10n/app_localizations_ru.dart
-index d05a9c458..b84deabc8 100644
+index 9bf9eaf14..0766e70e5 100644
 --- a/mobile/lib/l10n/app_localizations_ru.dart
 +++ b/mobile/lib/l10n/app_localizations_ru.dart
-@@ -5124,7 +5124,7 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -5178,7 +5178,7 @@ class AppLocalizationsRu extends AppLocalizations {
    String get settingsReportInKryfo => 'Написать в Kryfo';
  
    @override
@@ -2481,7 +3555,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get settingsReportByEmail => 'Отправить письмо';
-@@ -7786,16 +7786,16 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -7939,16 +7939,16 @@ class AppLocalizationsRu extends AppLocalizations {
    String get stickerNewer => 'Из более новой версии Kryfo';
  
    @override
@@ -2502,7 +3576,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get devPinned => 'Встроен в Kryfo';
-@@ -7804,7 +7804,7 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -7957,7 +7957,7 @@ class AppLocalizationsRu extends AppLocalizations {
    String get devAnonymous => 'Анонимно';
  
    @override
@@ -2511,7 +3585,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get devKeyLabel => 'Его ключ';
-@@ -7816,20 +7816,20 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -7969,20 +7969,20 @@ class AppLocalizationsRu extends AppLocalizations {
    String get devDeleteLineAnon => 'Все сообщения и имя, созданное для этого чата, удаляются, и чат больше не вернётся.';
  
    @override
@@ -2538,7 +3612,7 @@ index d05a9c458..b84deabc8 100644
      );
      return '$_temp0';
    }
-@@ -7868,7 +7868,7 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -8021,7 +8021,7 @@ class AppLocalizationsRu extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -2547,7 +3621,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7917,7 +7917,7 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -8070,7 +8070,7 @@ class AppLocalizationsRu extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -2556,7 +3630,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7956,13 +7956,13 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -8109,13 +8109,13 @@ class AppLocalizationsRu extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -2572,7 +3646,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get seenDevChatCell => 'Если напишешь';
-@@ -7980,7 +7980,7 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -8133,7 +8133,7 @@ class AppLocalizationsRu extends AppLocalizations {
    String get devWhoSeesWhat => 'Как это работает';
  
    @override
@@ -2581,7 +3655,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get devWhoAnon => 'Если писать анонимно, Kryfo создаёт новое имя и ключи только для этого чата. Они остаются на этом телефоне и больше нигде не используются.';
-@@ -7998,16 +7998,16 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -8151,16 +8151,16 @@ class AppLocalizationsRu extends AppLocalizations {
    String get devWhoChoiceStays => 'Твой выбор сохранится для этого чата.';
  
    @override
@@ -2602,7 +3676,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String get devStartNewChat => 'Начать новый чат';
-@@ -8117,7 +8117,7 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -8270,7 +8270,7 @@ class AppLocalizationsRu extends AppLocalizations {
    String get appKeyBlocked => 'Этот ключ заблокирован. Разблокируй его в настройках, в разделе «Заблокированные», чтобы добавить.';
  
    @override
@@ -2611,7 +3685,7 @@ index d05a9c458..b84deabc8 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11731,7 +11731,7 @@ class AppLocalizationsRu extends AppLocalizations {
+@@ -12043,7 +12043,7 @@ class AppLocalizationsRu extends AppLocalizations {
    String get connCheckAgain => 'Проверить снова';
  
    @override
@@ -2621,10 +3695,10 @@ index d05a9c458..b84deabc8 100644
    @override
    String get storyRow => 'Поделитесь своей историей';
 diff --git a/mobile/lib/l10n/app_localizations_tr.dart b/mobile/lib/l10n/app_localizations_tr.dart
-index df14d25cb..7a6d7870b 100644
+index e87940731..e771687e2 100644
 --- a/mobile/lib/l10n/app_localizations_tr.dart
 +++ b/mobile/lib/l10n/app_localizations_tr.dart
-@@ -5057,7 +5057,7 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -5111,7 +5111,7 @@ class AppLocalizationsTr extends AppLocalizations {
    String get settingsReportInKryfo => 'Kryfo\'da yaz';
  
    @override
@@ -2633,7 +3707,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get settingsReportByEmail => 'E-posta gönder';
-@@ -7680,16 +7680,16 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -7833,16 +7833,16 @@ class AppLocalizationsTr extends AppLocalizations {
    String get stickerNewer => 'Daha yeni bir Kryfo’dan';
  
    @override
@@ -2654,7 +3728,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get devPinned => 'Kryfo’ya gömülü';
-@@ -7698,7 +7698,7 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -7851,7 +7851,7 @@ class AppLocalizationsTr extends AppLocalizations {
    String get devAnonymous => 'Anonim';
  
    @override
@@ -2663,7 +3737,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get devKeyLabel => 'Onun anahtarı';
-@@ -7710,18 +7710,18 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -7863,18 +7863,18 @@ class AppLocalizationsTr extends AppLocalizations {
    String get devDeleteLineAnon => 'Her mesaj ve bu sohbet için oluşturulan ad gider, sohbet de geri gelmez.';
  
    @override
@@ -2686,7 +3760,7 @@ index df14d25cb..7a6d7870b 100644
      );
      return '$_temp0';
    }
-@@ -7760,7 +7760,7 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -7913,7 +7913,7 @@ class AppLocalizationsTr extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -2695,7 +3769,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7809,7 +7809,7 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -7962,7 +7962,7 @@ class AppLocalizationsTr extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -2704,7 +3778,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7848,13 +7848,13 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -8001,13 +8001,13 @@ class AppLocalizationsTr extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -2720,7 +3794,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get seenDevChatCell => 'Yazarsan';
-@@ -7872,7 +7872,7 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -8025,7 +8025,7 @@ class AppLocalizationsTr extends AppLocalizations {
    String get devWhoSeesWhat => 'Nasıl çalışır';
  
    @override
@@ -2729,7 +3803,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get devWhoAnon => 'Anonim yazarsan Kryfo yalnızca bu sohbet için yeni bir ad ve anahtarlar oluşturur. Bunlar bu telefonda kalır ve başka hiçbir yerde kullanılmaz.';
-@@ -7890,16 +7890,16 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -8043,16 +8043,16 @@ class AppLocalizationsTr extends AppLocalizations {
    String get devWhoChoiceStays => 'Seçimin bu sohbette kalır.';
  
    @override
@@ -2750,7 +3824,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String get devStartNewChat => 'Yeni bir sohbet başlat';
-@@ -8009,7 +8009,7 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -8162,7 +8162,7 @@ class AppLocalizationsTr extends AppLocalizations {
    String get appKeyBlocked => 'Bu anahtarı engelledin. Eklemek için Ayarlar’daki “Engellenenler”den engelini kaldır.';
  
    @override
@@ -2759,7 +3833,7 @@ index df14d25cb..7a6d7870b 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11585,7 +11585,7 @@ class AppLocalizationsTr extends AppLocalizations {
+@@ -11885,7 +11885,7 @@ class AppLocalizationsTr extends AppLocalizations {
    String get connCheckAgain => 'Tekrar kontrol et';
  
    @override
@@ -2769,10 +3843,10 @@ index df14d25cb..7a6d7870b 100644
    @override
    String get storyRow => 'Hikâyeni paylaş';
 diff --git a/mobile/lib/l10n/app_localizations_uk.dart b/mobile/lib/l10n/app_localizations_uk.dart
-index 881be46af..ae79e5752 100644
+index cca4f04f0..69ec4026b 100644
 --- a/mobile/lib/l10n/app_localizations_uk.dart
 +++ b/mobile/lib/l10n/app_localizations_uk.dart
-@@ -5121,7 +5121,7 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -5175,7 +5175,7 @@ class AppLocalizationsUk extends AppLocalizations {
    String get settingsReportInKryfo => 'Написати в Kryfo';
  
    @override
@@ -2781,7 +3855,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get settingsReportByEmail => 'Надіслати лист';
-@@ -7783,16 +7783,16 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -7936,16 +7936,16 @@ class AppLocalizationsUk extends AppLocalizations {
    String get stickerNewer => 'З новішої версії Kryfo';
  
    @override
@@ -2802,7 +3876,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get devPinned => 'Вбудовано в Kryfo';
-@@ -7801,7 +7801,7 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -7954,7 +7954,7 @@ class AppLocalizationsUk extends AppLocalizations {
    String get devAnonymous => 'Анонімно';
  
    @override
@@ -2811,7 +3885,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get devKeyLabel => 'Його ключ';
-@@ -7813,20 +7813,20 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -7966,20 +7966,20 @@ class AppLocalizationsUk extends AppLocalizations {
    String get devDeleteLineAnon => 'Усі повідомлення та ім’я, створене для цього чату, зникнуть, і чат більше не повернеться.';
  
    @override
@@ -2838,7 +3912,7 @@ index 881be46af..ae79e5752 100644
      );
      return '$_temp0';
    }
-@@ -7865,7 +7865,7 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -8018,7 +8018,7 @@ class AppLocalizationsUk extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -2847,7 +3921,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7914,7 +7914,7 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -8067,7 +8067,7 @@ class AppLocalizationsUk extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -2856,7 +3930,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7953,13 +7953,13 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -8106,13 +8106,13 @@ class AppLocalizationsUk extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -2872,7 +3946,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get seenDevChatCell => 'Якщо напишеш';
-@@ -7977,7 +7977,7 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -8130,7 +8130,7 @@ class AppLocalizationsUk extends AppLocalizations {
    String get devWhoSeesWhat => 'Як це працює';
  
    @override
@@ -2881,7 +3955,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get devWhoAnon => 'Якщо писати анонімно, Kryfo створює нове ім’я та ключі лише для цього чату. Вони залишаються на цьому телефоні й ніде більше не використовуються.';
-@@ -7995,16 +7995,16 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -8148,16 +8148,16 @@ class AppLocalizationsUk extends AppLocalizations {
    String get devWhoChoiceStays => 'Твій вибір збережеться для цього чату.';
  
    @override
@@ -2902,7 +3976,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get devStartNewChat => 'Почати новий чат';
-@@ -8114,7 +8114,7 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -8267,7 +8267,7 @@ class AppLocalizationsUk extends AppLocalizations {
    String get appKeyBlocked => 'Цей ключ заблоковано. Розблокуй його в налаштуваннях, у розділі «Заблоковані», щоб додати.';
  
    @override
@@ -2911,7 +3985,7 @@ index 881be46af..ae79e5752 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11728,7 +11728,7 @@ class AppLocalizationsUk extends AppLocalizations {
+@@ -12040,7 +12040,7 @@ class AppLocalizationsUk extends AppLocalizations {
    String get connCheckAgain => 'Перевірити ще раз';
  
    @override
@@ -2920,11 +3994,159 @@ index 881be46af..ae79e5752 100644
  
    @override
    String get storyRow => 'Поділіться своєю історією';
+diff --git a/mobile/lib/l10n/app_localizations_ur.dart b/mobile/lib/l10n/app_localizations_ur.dart
+index 80d4947c2..5a64acede 100644
+--- a/mobile/lib/l10n/app_localizations_ur.dart
++++ b/mobile/lib/l10n/app_localizations_ur.dart
+@@ -5108,7 +5108,7 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get settingsReportInKryfo => 'Kryfo میں لکھیں';
+ 
+   @override
+-  String get settingsReportInKryfoSub => 'Marios کے ساتھ چیٹ۔ آپ گمنام طور پر لکھ سکتے ہیں۔';
++  String get settingsReportInKryfoSub => 'CyberPingU کے ساتھ چیٹ۔ آپ گمنام طور پر لکھ سکتے ہیں۔';
+ 
+   @override
+   String get settingsReportByEmail => 'ای میل بھیجیں';
+@@ -7829,16 +7829,16 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get stickerNewer => 'Kryfo کے نئے ورژن سے';
+ 
+   @override
+-  String get devLinkMismatch => 'یہ لنک کہتا ہے کہ یہ Marios ہیں، لیکن اس کی کلید نہیں ملتی۔ اسے شامل نہیں کیا گیا۔';
++  String get devLinkMismatch => 'یہ لنک کہتا ہے کہ یہ CyberPingU ہیں، لیکن اس کی کلید نہیں ملتی۔ اسے شامل نہیں کیا گیا۔';
+ 
+   @override
+-  String get devName => 'Marios';
++  String get devName => 'CyberPingU';
+ 
+   @override
+-  String get devRowTitle => 'Marios · Kryfo بنانے والے';
++  String get devRowTitle => 'CyberPingU · Kryfo بنانے والے';
+ 
+   @override
+-  String get devWelcome => 'سلام، میں Marios ہوں، Kryfo بناتا ہوں۔ مجھے کچھ بھی بتائیں: بگز، آئیڈیاز، سوالات۔ میں سب پڑھتا ہوں۔';
++  String get devWelcome => 'سلام، میں CyberPingU ہوں، Kryfo بناتا ہوں۔ مجھے کچھ بھی بتائیں: بگز، آئیڈیاز، سوالات۔ میں سب پڑھتا ہوں۔';
+ 
+   @override
+   String get devPinned => 'Kryfo میں نصب';
+@@ -7847,7 +7847,7 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get devAnonymous => 'گمنام';
+ 
+   @override
+-  String get devAboutLine => 'Marios کی کلید Kryfo میں نصب ہے۔ ان کا ہر پیغام اس سے جانچا جاتا ہے، اس لیے کوئی اور ان کے نام سے نہیں لکھ سکتا۔';
++  String get devAboutLine => 'CyberPingU کی کلید Kryfo میں نصب ہے۔ ان کا ہر پیغام اس سے جانچا جاتا ہے، اس لیے کوئی اور ان کے نام سے نہیں لکھ سکتا۔';
+ 
+   @override
+   String get devKeyLabel => 'ان کی کلید';
+@@ -7859,18 +7859,18 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get devDeleteLineAnon => 'ہر پیغام اور اس چیٹ کے لیے بنا نام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔';
+ 
+   @override
+-  String get devDeleteLineBack => 'ہر پیغام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ Marios کے فون سے بھی واپس لے لیا جائے گا۔';
++  String get devDeleteLineBack => 'ہر پیغام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ CyberPingU کے فون سے بھی واپس لے لیا جائے گا۔';
+ 
+   @override
+-  String get devDeleteLineAnonBack => 'ہر پیغام اور اس چیٹ کے لیے بنا نام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ Marios کے فون سے بھی واپس لے لیا جائے گا۔';
++  String get devDeleteLineAnonBack => 'ہر پیغام اور اس چیٹ کے لیے بنا نام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ CyberPingU کے فون سے بھی واپس لے لیا جائے گا۔';
+ 
+   @override
+   String devDeleteNotTakenBack(int count) {
+     String _temp0 = intl.Intl.pluralLogic(
+       count,
+       locale: localeName,
+-      other: '$count پیغامات Marios کے فون سے واپس نہیں لیے جا سکے',
+-      one: '$count پیغام Marios کے فون سے واپس نہیں لیا جا سکا',
++      other: '$count پیغامات CyberPingU کے فون سے واپس نہیں لیے جا سکے',
++      one: '$count پیغام CyberPingU کے فون سے واپس نہیں لیا جا سکا',
+     );
+     return '$_temp0';
+   }
+@@ -7909,7 +7909,7 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get supportEmpty => 'No one has written yet';
+ 
+   @override
+-  String get supportEmptyLine => 'Chats people start from the Marios row land here, not in requests.';
++  String get supportEmptyLine => 'Chats people start from the CyberPingU row land here, not in requests.';
+ 
+   @override
+   String get supportMarkDone => 'Done';
+@@ -7958,7 +7958,7 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get supportChannelName => 'Inbox';
+ 
+   @override
+-  String get supportChannelLine => 'Chats people start from the Marios row';
++  String get supportChannelLine => 'Chats people start from the CyberPingU row';
+ 
+   @override
+   String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
+@@ -7997,13 +7997,13 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
+ 
+   @override
+-  String get settingsWriteToMarios => 'Marios کو لکھیں';
++  String get settingsWriteToMarios => 'CyberPingU کو لکھیں';
+ 
+   @override
+   String get settingsWriteToMariosHint => 'بگز، آئیڈیاز، سوالات';
+ 
+   @override
+-  String get seenDevChat => 'Marios کے ساتھ چیٹ';
++  String get seenDevChat => 'CyberPingU کے ساتھ چیٹ';
+ 
+   @override
+   String get seenDevChatCell => 'اگر آپ لکھیں';
+@@ -8021,7 +8021,7 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get devWhoSeesWhat => 'یہ کیسے کام کرتا ہے';
+ 
+   @override
+-  String get devWhoWords => 'آپ کے تین الفاظ کے ساتھ یہ کسی بھی اور چیٹ جیسی ہے: Marios جواب دے سکتے ہیں، اور آپ کا چہرہ اور حامی بیج آپ کے ساتھ رہتے ہیں۔';
++  String get devWhoWords => 'آپ کے تین الفاظ کے ساتھ یہ کسی بھی اور چیٹ جیسی ہے: CyberPingU جواب دے سکتے ہیں، اور آپ کا چہرہ اور حامی بیج آپ کے ساتھ رہتے ہیں۔';
+ 
+   @override
+   String get devWhoAnon => 'گمنام طور پر، Kryfo صرف اسی چیٹ کے لیے نیا نام اور کلیدیں بناتا ہے۔ وہ اسی فون پر رہتے ہیں اور کہیں اور کبھی استعمال نہیں ہوتے۔';
+@@ -8039,16 +8039,16 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get devWhoChoiceStays => 'آپ کا انتخاب اسی چیٹ کے ساتھ رہتا ہے۔';
+ 
+   @override
+-  String get devUpdateToWrite => 'Marios کو پیغام بھیجنے کے لیے Kryfo اپ ڈیٹ کریں۔';
++  String get devUpdateToWrite => 'CyberPingU کو پیغام بھیجنے کے لیے Kryfo اپ ڈیٹ کریں۔';
+ 
+   @override
+-  String get devKeyCheckFailed => 'Marios کی کلید جانچی نہیں جا سکی۔ کچھ نہیں بھیجا گیا۔';
++  String get devKeyCheckFailed => 'CyberPingU کی کلید جانچی نہیں جا سکی۔ کچھ نہیں بھیجا گیا۔';
+ 
+   @override
+-  String get devLockLine => 'Marios یہ پڑھیں گے۔ ان کے جواب کے بعد آپ مزید لکھ سکیں گے۔';
++  String get devLockLine => 'CyberPingU یہ پڑھیں گے۔ ان کے جواب کے بعد آپ مزید لکھ سکیں گے۔';
+ 
+   @override
+-  String get devNewKey => 'Marios کی ایک نئی کلید ہے';
++  String get devNewKey => 'CyberPingU کی ایک نئی کلید ہے';
+ 
+   @override
+   String get devStartNewChat => 'نئی چیٹ شروع کریں';
+@@ -8158,7 +8158,7 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get appKeyBlocked => 'آپ نے یہ کلید بلاک کی ہے۔ شامل کرنے کے لیے سیٹنگز میں بلاک شدہ کے تحت اسے ان بلاک کریں۔';
+ 
+   @override
+-  String get devLinkGone => 'آپ نے Marios کے ساتھ چیٹ ڈیلیٹ کر دی۔ نئی شروع کرنے کے لیے سیٹنگز میں Marios کو لکھیں پر ٹیپ کریں۔';
++  String get devLinkGone => 'آپ نے CyberPingU کے ساتھ چیٹ ڈیلیٹ کر دی۔ نئی شروع کرنے کے لیے سیٹنگز میں CyberPingU کو لکھیں پر ٹیپ کریں۔';
+ 
+   @override
+   String lockTooManyTriesFor(Object left) {
+@@ -11900,7 +11900,7 @@ class AppLocalizationsUr extends AppLocalizations {
+   String get connCheckAgain => 'دوبارہ جانچیں';
+ 
+   @override
+-  String get connCheckSend => 'Marios کو بھیجیں';
++  String get connCheckSend => 'CyberPingU کو بھیجیں';
+ 
+   @override
+   String get storyRow => 'اپنی کہانی شیئر کریں';
 diff --git a/mobile/lib/l10n/app_localizations_vi.dart b/mobile/lib/l10n/app_localizations_vi.dart
-index 672cd4980..f9e2c1243 100644
+index 107d68452..aeb7f6114 100644
 --- a/mobile/lib/l10n/app_localizations_vi.dart
 +++ b/mobile/lib/l10n/app_localizations_vi.dart
-@@ -5023,7 +5023,7 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -5077,7 +5077,7 @@ class AppLocalizationsVi extends AppLocalizations {
    String get settingsReportInKryfo => 'Viết trong Kryfo';
  
    @override
@@ -2933,7 +4155,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get settingsReportByEmail => 'Gửi email';
-@@ -7629,16 +7629,16 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7782,16 +7782,16 @@ class AppLocalizationsVi extends AppLocalizations {
    String get stickerNewer => 'Từ một bản Kryfo mới hơn';
  
    @override
@@ -2954,7 +4176,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get devPinned => 'Gắn sẵn trong Kryfo';
-@@ -7647,7 +7647,7 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7800,7 +7800,7 @@ class AppLocalizationsVi extends AppLocalizations {
    String get devAnonymous => 'Ẩn danh';
  
    @override
@@ -2963,7 +4185,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get devKeyLabel => 'Khóa của anh ấy';
-@@ -7659,17 +7659,17 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7812,17 +7812,17 @@ class AppLocalizationsVi extends AppLocalizations {
    String get devDeleteLineAnon => 'Mọi tin nhắn và cái tên được tạo cho cuộc trò chuyện này sẽ bị xóa, và cuộc trò chuyện sẽ không quay lại.';
  
    @override
@@ -2984,7 +4206,7 @@ index 672cd4980..f9e2c1243 100644
      );
      return '$_temp0';
    }
-@@ -7708,7 +7708,7 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7861,7 +7861,7 @@ class AppLocalizationsVi extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -2993,7 +4215,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7757,7 +7757,7 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7910,7 +7910,7 @@ class AppLocalizationsVi extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -3002,7 +4224,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7796,13 +7796,13 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7949,13 +7949,13 @@ class AppLocalizationsVi extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -3018,7 +4240,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get seenDevChatCell => 'Khi bạn viết';
-@@ -7820,7 +7820,7 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7973,7 +7973,7 @@ class AppLocalizationsVi extends AppLocalizations {
    String get devWhoSeesWhat => 'Cách hoạt động';
  
    @override
@@ -3027,7 +4249,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get devWhoAnon => 'Khi viết ẩn danh, Kryfo tạo một cái tên và các khóa mới chỉ cho cuộc trò chuyện này. Chúng ở lại trên điện thoại này và không bao giờ được dùng ở nơi khác.';
-@@ -7838,16 +7838,16 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -7991,16 +7991,16 @@ class AppLocalizationsVi extends AppLocalizations {
    String get devWhoChoiceStays => 'Lựa chọn của bạn gắn liền với cuộc trò chuyện này.';
  
    @override
@@ -3048,7 +4270,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String get devStartNewChat => 'Bắt đầu cuộc trò chuyện mới';
-@@ -7957,7 +7957,7 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -8110,7 +8110,7 @@ class AppLocalizationsVi extends AppLocalizations {
    String get appKeyBlocked => 'Bạn đã chặn khóa này. Hãy bỏ chặn trong mục “Đã chặn” ở Cài đặt để thêm.';
  
    @override
@@ -3057,7 +4279,7 @@ index 672cd4980..f9e2c1243 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11529,7 +11529,7 @@ class AppLocalizationsVi extends AppLocalizations {
+@@ -11829,7 +11829,7 @@ class AppLocalizationsVi extends AppLocalizations {
    String get connCheckAgain => 'Kiểm tra lại';
  
    @override
@@ -3067,10 +4289,10 @@ index 672cd4980..f9e2c1243 100644
    @override
    String get storyRow => 'Chia sẻ câu chuyện của bạn';
 diff --git a/mobile/lib/l10n/app_localizations_zh.dart b/mobile/lib/l10n/app_localizations_zh.dart
-index fd4d3b845..fd294c67e 100644
+index 2847b3bc1..6b3b40206 100644
 --- a/mobile/lib/l10n/app_localizations_zh.dart
 +++ b/mobile/lib/l10n/app_localizations_zh.dart
-@@ -5023,7 +5023,7 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -5077,7 +5077,7 @@ class AppLocalizationsZh extends AppLocalizations {
    String get settingsReportInKryfo => '在 Kryfo 里写';
  
    @override
@@ -3079,7 +4301,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get settingsReportByEmail => '发送邮件';
-@@ -7629,16 +7629,16 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7782,16 +7782,16 @@ class AppLocalizationsZh extends AppLocalizations {
    String get stickerNewer => '来自更新版本的 Kryfo';
  
    @override
@@ -3100,7 +4322,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devPinned => '内置于 Kryfo';
-@@ -7647,7 +7647,7 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7800,7 +7800,7 @@ class AppLocalizationsZh extends AppLocalizations {
    String get devAnonymous => '匿名';
  
    @override
@@ -3109,7 +4331,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devKeyLabel => '他的密钥';
-@@ -7659,17 +7659,17 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7812,17 +7812,17 @@ class AppLocalizationsZh extends AppLocalizations {
    String get devDeleteLineAnon => '每一条消息和为这个聊天生成的名字都会删除，这个聊天也不会再回来。';
  
    @override
@@ -3130,7 +4352,7 @@ index fd4d3b845..fd294c67e 100644
      );
      return '$_temp0';
    }
-@@ -7708,7 +7708,7 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7861,7 +7861,7 @@ class AppLocalizationsZh extends AppLocalizations {
    String get supportEmpty => 'No one has written yet';
  
    @override
@@ -3139,7 +4361,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get supportMarkDone => 'Done';
-@@ -7757,7 +7757,7 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7910,7 +7910,7 @@ class AppLocalizationsZh extends AppLocalizations {
    String get supportChannelName => 'Inbox';
  
    @override
@@ -3148,7 +4370,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get supportResetPinned => 'This identity is pinned in Kryfo. A new link would cut off every chat with it.';
-@@ -7796,13 +7796,13 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7949,13 +7949,13 @@ class AppLocalizationsZh extends AppLocalizations {
    String get supportDevCardOff => 'This card does not match the pinned one. Nothing was copied.';
  
    @override
@@ -3164,7 +4386,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get seenDevChatCell => '你发消息时';
-@@ -7820,7 +7820,7 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7973,7 +7973,7 @@ class AppLocalizationsZh extends AppLocalizations {
    String get devWhoSeesWhat => '工作原理';
  
    @override
@@ -3173,7 +4395,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devWhoAnon => '匿名发送时，Kryfo 会专门为这个聊天生成新的名字和密钥。它们只留在这部手机上，绝不会在别处使用。';
-@@ -7838,16 +7838,16 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -7991,16 +7991,16 @@ class AppLocalizationsZh extends AppLocalizations {
    String get devWhoChoiceStays => '你的选择会一直跟着这个聊天。';
  
    @override
@@ -3194,7 +4416,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devStartNewChat => '开始新的聊天';
-@@ -7957,7 +7957,7 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -8110,7 +8110,7 @@ class AppLocalizationsZh extends AppLocalizations {
    String get appKeyBlocked => '你已屏蔽这个密钥。请在设置的“已屏蔽”中取消屏蔽后再添加。';
  
    @override
@@ -3203,7 +4425,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -11529,7 +11529,7 @@ class AppLocalizationsZh extends AppLocalizations {
+@@ -11829,7 +11829,7 @@ class AppLocalizationsZh extends AppLocalizations {
    String get connCheckAgain => '再检查一次';
  
    @override
@@ -3212,7 +4434,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get storyRow => '分享你的故事';
-@@ -16645,7 +16645,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -18407,7 +18407,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get settingsReportInKryfo => '在 Kryfo 裡寫';
  
    @override
@@ -3221,7 +4443,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get settingsReportByEmail => '傳送電子郵件';
-@@ -19251,16 +19251,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -21112,16 +21112,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get stickerNewer => '來自較新版的 Kryfo';
  
    @override
@@ -3242,7 +4464,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devPinned => '內建於 Kryfo';
-@@ -19269,7 +19269,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -21130,7 +21130,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get devAnonymous => '匿名';
  
    @override
@@ -3251,7 +4473,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devKeyLabel => '他的金鑰';
-@@ -19281,17 +19281,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -21142,17 +21142,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get devDeleteLineAnon => '每則訊息和為這個聊天產生的名字都會刪除，這個聊天也不會再回來。';
  
    @override
@@ -3272,7 +4494,7 @@ index fd4d3b845..fd294c67e 100644
      );
      return '$_temp0';
    }
-@@ -19300,13 +19300,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -21161,13 +21161,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get devDeleteFailed => '無法刪除這個聊天。請再試一次。';
  
    @override
@@ -3288,7 +4510,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get seenDevChatCell => '你傳訊息時';
-@@ -19324,7 +19324,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -21185,7 +21185,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get devWhoSeesWhat => '運作方式';
  
    @override
@@ -3297,7 +4519,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devWhoAnon => '匿名傳送時，Kryfo 會專門為這個聊天產生新的名字和金鑰。它們只留在這支手機上，絕不會在別處使用。';
-@@ -19342,16 +19342,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -21203,16 +21203,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get devWhoChoiceStays => '你的選擇會一直跟著這個聊天。';
  
    @override
@@ -3318,7 +4540,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get devStartNewChat => '開始新的聊天';
-@@ -19461,7 +19461,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -21322,7 +21322,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get appKeyBlocked => '你已封鎖這個金鑰。請在設定的「已封鎖」中解除封鎖後再新增。';
  
    @override
@@ -3327,7 +4549,7 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String lockTooManyTriesFor(Object left) {
-@@ -23033,7 +23033,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+@@ -25041,7 +25041,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
    String get connCheckAgain => '再檢查一次';
  
    @override
@@ -3336,11 +4558,96 @@ index fd4d3b845..fd294c67e 100644
  
    @override
    String get storyRow => '分享你的故事';
+diff --git a/mobile/lib/l10n/app_my.arb b/mobile/lib/l10n/app_my.arb
+index 36137fb08..153bd6d3d 100644
+--- a/mobile/lib/l10n/app_my.arb
++++ b/mobile/lib/l10n/app_my.arb
+@@ -1454,7 +1454,7 @@
+   "settingsVersion": "ဗားရှင်း",
+   "settingsReportAnIssue": "ပြဿနာ တင်ပြရန်",
+   "settingsReportInKryfo": "Kryfo တွင် ရေးရန်",
+-  "settingsReportInKryfoSub": "Marios နှင့် ချတ်။ အမည်မဖော်ဘဲ ရေးနိုင်သည်။",
++  "settingsReportInKryfoSub": "CyberPingU နှင့် ချတ်။ အမည်မဖော်ဘဲ ရေးနိုင်သည်။",
+   "settingsReportByEmail": "အီးမေးလ် ပို့ရန်",
+   "settingsReportByEmailSub": "gnosiworks@proton.me၊ သင့်မေးလ်အက်ပ်မှ",
+   "settingsBugOrSecurityFlaw": "bug သို့မဟုတ် လုံခြုံရေး ချို့ယွင်းချက်",
+@@ -2238,38 +2238,38 @@
+   "stickerLabel": "စတစ်ကာ",
+   "timedMessageLabel": "အချိန်ကန့်သတ်မက်ဆေ့ချ်",
+   "stickerNewer": "Kryfo ဗားရှင်းအသစ်မှ",
+-  "devLinkMismatch": "ဤလင့်ခ်က Marios ဟု ဆိုသော်လည်း ၎င်း၏သော့ မကိုက်ညီပါ။ မထည့်ပါ။",
+-  "devName": "Marios",
+-  "devRowTitle": "Marios · Kryfo ကို တည်ဆောက်သူ",
+-  "devWelcome": "မင်္ဂလာပါ၊ ကျွန်တော် Marios ပါ၊ Kryfo ကို တည်ဆောက်သူပါ။ ဘာမဆို ပြောပါ: bug များ၊ အကြံများ၊ မေးခွန်းများ။ အားလုံး ဖတ်ပါတယ်။",
++  "devLinkMismatch": "ဤလင့်ခ်က CyberPingU ဟု ဆိုသော်လည်း ၎င်း၏သော့ မကိုက်ညီပါ။ မထည့်ပါ။",
++  "devName": "CyberPingU",
++  "devRowTitle": "CyberPingU · Kryfo ကို တည်ဆောက်သူ",
++  "devWelcome": "မင်္ဂလာပါ၊ ကျွန်တော် CyberPingU ပါ၊ Kryfo ကို တည်ဆောက်သူပါ။ ဘာမဆို ပြောပါ: bug များ၊ အကြံများ၊ မေးခွန်းများ။ အားလုံး ဖတ်ပါတယ်။",
+   "devPinned": "Kryfo တွင် ထည့်သွင်းထားသည်",
+   "devAnonymous": "အမည်မဖော်",
+-  "devAboutLine": "Marios ၏ သော့ကို Kryfo တွင် ထည့်သွင်းထားသည်။ သူ၏ မက်ဆေ့ချ်တိုင်းကို ၎င်းနှင့် တိုက်စစ်သဖြင့် အခြားမည်သူမျှ သူ့အဖြစ် မရေးနိုင်ပါ။",
++  "devAboutLine": "CyberPingU ၏ သော့ကို Kryfo တွင် ထည့်သွင်းထားသည်။ သူ၏ မက်ဆေ့ချ်တိုင်းကို ၎င်းနှင့် တိုက်စစ်သဖြင့် အခြားမည်သူမျှ သူ့အဖြစ် မရေးနိုင်ပါ။",
+   "devKeyLabel": "သူ၏သော့",
+   "devDeleteLine": "မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။",
+   "devDeleteLineAnon": "မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။",
+-  "devDeleteLineBack": "မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။",
+-  "devDeleteLineAnonBack": "မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို Marios ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။",
+-  "devDeleteNotTakenBack": "{count, plural, other{မက်ဆေ့ချ် {count} ခုကို Marios ၏ဖုန်းမှ ပြန်ရုပ်သိမ်း၍မရပါ}}",
++  "devDeleteLineBack": "မက်ဆေ့ချ်တိုင်း ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို CyberPingU ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။",
++  "devDeleteLineAnonBack": "မက်ဆေ့ချ်တိုင်းနှင့် ဤချတ်အတွက် ဖန်တီးထားသော အမည် ပျောက်မည်ဖြစ်ပြီး ချတ် ပြန်မလာတော့ပါ။ သင်ပို့ခဲ့သည်များကို CyberPingU ၏ဖုန်းမှလည်း ပြန်ရုပ်သိမ်းမည်။",
++  "devDeleteNotTakenBack": "{count, plural, other{မက်ဆေ့ချ် {count} ခုကို CyberPingU ၏ဖုန်းမှ ပြန်ရုပ်သိမ်း၍မရပါ}}",
+   "devDeleteFailed": "ချတ်ကို ဖျက်၍မရပါ။ ထပ်ကြိုးစားပါ။",
+-  "settingsWriteToMarios": "Marios ထံ ရေးရန်",
++  "settingsWriteToMarios": "CyberPingU ထံ ရေးရန်",
+   "settingsWriteToMariosHint": "bug များ၊ အကြံများ၊ မေးခွန်းများ",
+-  "seenDevChat": "Marios ချတ်",
++  "seenDevChat": "CyberPingU ချတ်",
+   "seenDevChatCell": "သင် ရေးလျှင်",
+   "seenDevChatLine": "သင်မရေးမချင်း ဘာမျှမမြင်ရ။ ထို့နောက် သင်ပို့သည်များနှင့် အမည်မဖော်ဘဲ မရေးလျှင် သင့်စကားလုံးသုံးလုံး။",
+   "devWriteAnonymously": "အမည်မဖော်ဘဲ ရေးရန်",
+   "devUseMyWords": "ကျွန်ုပ်၏ စကားလုံးသုံးလုံးကို သုံးရန်",
+   "devWhoSeesWhat": "ဤအရာ အလုပ်လုပ်ပုံ",
+-  "devWhoWords": "သင့်စကားလုံးသုံးလုံးဖြင့် ဆိုလျှင် အခြားချတ်များကဲ့သို့ပင်: Marios ပြန်စာရေးနိုင်ပြီး သင့်မျက်နှာနှင့် ထောက်ခံသူတံဆိပ် သင့်နှင့်အတူ ရှိနေသည်။",
++  "devWhoWords": "သင့်စကားလုံးသုံးလုံးဖြင့် ဆိုလျှင် အခြားချတ်များကဲ့သို့ပင်: CyberPingU ပြန်စာရေးနိုင်ပြီး သင့်မျက်နှာနှင့် ထောက်ခံသူတံဆိပ် သင့်နှင့်အတူ ရှိနေသည်။",
+   "devWhoAnon": "အမည်မဖော်ဘဲ ဆိုလျှင် Kryfo က ဤချတ်အတွက်သာ အမည်နှင့် သော့အသစ်များ ဖန်တီးသည်။ ၎င်းတို့ ဤဖုန်းပေါ်တွင်သာ ရှိပြီး အခြားနေရာတွင် ဘယ်တော့မှ မသုံးပါ။",
+   "devWhoAnonDesk": "အမည်မဖော်ဘဲ ဆိုလျှင် Kryfo က ဤချတ်အတွက်သာ အမည်နှင့် သော့အသစ်များ ဖန်တီးသည်။ ၎င်းတို့ ဤကွန်ပျူတာပေါ်တွင်သာ ရှိပြီး အခြားနေရာတွင် ဘယ်တော့မှ မသုံးပါ။",
+   "devWhoNothingYet": "သင့်ပထမမက်ဆေ့ချ် မပို့မချင်း သင့်ဖုန်းမှ ဘာမျှ မထွက်ပါ။",
+   "devWhoNothingYetDesk": "သင့်ပထမမက်ဆေ့ချ် မပို့မချင်း သင့်ကွန်ပျူတာမှ ဘာမျှ မထွက်ပါ။",
+   "devWhoChoiceStays": "သင့်ရွေးချယ်မှုသည် ဤချတ်နှင့်အတူ ရှိနေမည်။",
+-  "devUpdateToWrite": "Marios ထံ မက်ဆေ့ချ်ပို့ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။",
+-  "devKeyCheckFailed": "Marios ၏သော့ကို မစစ်နိုင်ပါ။ ဘာမျှ မပို့ပါ။",
+-  "devLockLine": "Marios ဤစာများကို ဖတ်မည်။ သူပြန်ကြားပြီးနောက် ထပ်ရေးနိုင်မည်။",
+-  "devNewKey": "Marios တွင် သော့အသစ် ရှိသည်",
++  "devUpdateToWrite": "CyberPingU ထံ မက်ဆေ့ချ်ပို့ရန် Kryfo ကို အပ်ဒိတ်လုပ်ပါ။",
++  "devKeyCheckFailed": "CyberPingU ၏သော့ကို မစစ်နိုင်ပါ။ ဘာမျှ မပို့ပါ။",
++  "devLockLine": "CyberPingU ဤစာများကို ဖတ်မည်။ သူပြန်ကြားပြီးနောက် ထပ်ရေးနိုင်မည်။",
++  "devNewKey": "CyberPingU တွင် သော့အသစ် ရှိသည်",
+   "devStartNewChat": "ချတ်အသစ် စတင်ရန်",
+   "devKeyRetired": "ဤသော့ကို အနားပေးလိုက်ပြီ။ ဤနေရာတွင် ဘာမျှ ထပ်မပို့ မရနိုင်ပါ။",
+   "devNamelessLine": "ဤချတ်အတွက် ဖန်တီးထားသော အမည်သည် ဖန်တီးခဲ့သော ဖုန်းပေါ်တွင်သာ ရှိသဖြင့် ဤနေရာတွင် ဖတ်ရုံသာ ရသည်။",
+@@ -2303,7 +2303,7 @@
+   "groupAdminGoneLineDesk": "၎င်း၏ စီမံသူကို ဤကွန်ပျူတာမှ ဖယ်ထားသည်။ အဖွဲ့ပြောင်းလဲမှုများ သင့်ထံ မရောက်တော့ပါ။",
+   "blockedKey": "ပိတ်ပင်ထားသော သော့",
+   "appKeyBlocked": "သင် ဤသော့ကို ပိတ်ပင်ထားသည်။ ထည့်ရန် ဆက်တင်များရှိ ပိတ်ပင်ထားသည် အောက်တွင် ပိတ်ပင်မှု ဖြုတ်ပါ။",
+-  "devLinkGone": "သင် Marios နှင့် ချတ်ကို ဖျက်ခဲ့သည်။ အသစ်စရန် ဆက်တင်များရှိ Marios ထံ ရေးရန် ကိုနှိပ်ပါ။",
++  "devLinkGone": "သင် CyberPingU နှင့် ချတ်ကို ဖျက်ခဲ့သည်။ အသစ်စရန် ဆက်တင်များရှိ CyberPingU ထံ ရေးရန် ကိုနှိပ်ပါ။",
+   "lockTooManyTriesFor": "ကြိုးစားမှု များလွန်းသည် · {left}",
+   "gifBadge": "GIF",
+   "gifPlay": "GIF ဖွင့်ရန်",
+@@ -3369,7 +3369,7 @@
+   "connCheckLine": "မျှဝေမည့်အရာ အားလုံးမှာ ဤသည်ပင်: ဤနေရာတွင် Tor ထွက်ပုံ၊ ကြာချိန်နှင့် မဖြတ်ကျော်နိုင်ခဲ့သည်များ။ IP လိပ်စာမပါ၊ တည်နေရာမပါ၊ တံတားစာကြောင်းမပါ၊ သင့်စက်ကို ဖော်ပြသည့်အရာ မပါ။ သင် ကူးယူ သို့မဟုတ် ပို့ခြင်း မပြုမချင်း ဘာမျှ မထွက်ပါ။",
+   "connCheckEnglish": "စစ်ဆေးချက်သည် အင်္ဂလိပ်ဘာသာဖြင့် ဖြစ်၍ နေရာတိုင်းတွင် အတူတူ ဖတ်ရသည်။",
+   "connCheckAgain": "ထပ်စစ်ရန်",
+-  "connCheckSend": "Marios ထံ ပို့ရန်",
++  "connCheckSend": "CyberPingU ထံ ပို့ရန်",
+   "storyRow": "သင့်ဇာတ်လမ်းကို မျှဝေရန်",
+   "storyHint": "သင် Kryfo ကို ဘာကြောင့် သုံးသည်ကို သင့်စကားဖြင့်။ ဇာတ်လမ်းများကို သင့်ခွင့်ပြုချက်ဖြင့်သာ မျှဝေသည်။",
+   "storyHintAnon": "သင် Kryfo ကို ဘာကြောင့် သုံးသည်ကို သင့်စကားဖြင့်။ အမည်မဖော်ဘဲ ရေးနိုင်ပြီး ဇာတ်လမ်းများကို သင့်ခွင့်ပြုချက်ဖြင့်သာ မျှဝေသည်။",
 diff --git a/mobile/lib/l10n/app_pl.arb b/mobile/lib/l10n/app_pl.arb
-index ce69b6842..c8ead234d 100644
+index a9e597a85..c54f23b86 100644
 --- a/mobile/lib/l10n/app_pl.arb
 +++ b/mobile/lib/l10n/app_pl.arb
-@@ -1439,7 +1439,7 @@
+@@ -1454,7 +1454,7 @@
    "settingsVersion": "Wersja",
    "settingsReportAnIssue": "Zgłoś problem",
    "settingsReportInKryfo": "Napisz w Kryfo",
@@ -3349,7 +4656,7 @@ index ce69b6842..c8ead234d 100644
    "settingsReportByEmail": "Wyślij e-mail",
    "settingsReportByEmailSub": "gnosiworks@proton.me, z twojej aplikacji pocztowej",
    "settingsBugOrSecurityFlaw": "Błąd albo luka bezpieczeństwa",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Naklejka",
    "timedMessageLabel": "Wiadomość czasowa",
    "stickerNewer": "Z nowszego Kryfo",
@@ -3402,8 +4709,8 @@ index ce69b6842..c8ead234d 100644
 +  "devNewKey": "CyberPingU ma nowy klucz",
    "devStartNewChat": "Zacznij nowy czat",
    "devKeyRetired": "Ten klucz wycofano. Tu nie da się już nic wysłać ani odebrać.",
-   "devNamelessLine": "Nazwa zrobiona dla tego czatu zostaje na telefonie, na którym powstała, więc tutaj można go tylko czytać.",
-@@ -2255,7 +2255,7 @@
+   "devNamelessLine": "Nazwa zrobiona dla tego czatu zostaje na telefonie, na którym powstała, więc tylko tutaj można go czytać.",
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Administrator tej grupy został usunięty z tego komputera. Zmiany w grupie już do ciebie nie docierają.",
    "blockedKey": "Zablokowany klucz",
    "appKeyBlocked": "Ten klucz jest zablokowany. Odblokuj go w Ustawieniach, w sekcji Zablokowane, żeby go dodać.",
@@ -3412,7 +4719,7 @@ index ce69b6842..c8ead234d 100644
    "lockTooManyTriesFor": "Za dużo prób · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Odtwórz GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "To wszystko, co zostałoby udostępnione: jak Tor wychodzi stąd, ile to trwało i co nie przeszło. Bez adresu IP, bez lokalizacji, bez linii mostków, bez identyfikatorów urządzenia. Nic nie wychodzi, dopóki tego nie skopiujesz lub nie wyślesz.",
    "connCheckEnglish": "Raport jest po angielsku, żeby wszędzie czytał się tak samo.",
    "connCheckAgain": "Sprawdź ponownie",
@@ -3422,10 +4729,10 @@ index ce69b6842..c8ead234d 100644
    "storyHint": "Dlaczego używasz Kryfo, własnymi słowami. Historie są udostępniane tylko za twoją zgodą.",
    "storyHintAnon": "Dlaczego używasz Kryfo, własnymi słowami. Możesz pisać anonimowo, a historie są udostępniane tylko za twoją zgodą.",
 diff --git a/mobile/lib/l10n/app_pt.arb b/mobile/lib/l10n/app_pt.arb
-index 9c939e141..330f58cfb 100644
+index 7ee67f3ca..0f6fe32cd 100644
 --- a/mobile/lib/l10n/app_pt.arb
 +++ b/mobile/lib/l10n/app_pt.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Versão",
    "settingsReportAnIssue": "Relatar um problema",
    "settingsReportInKryfo": "Escrever no Kryfo",
@@ -3434,7 +4741,7 @@ index 9c939e141..330f58cfb 100644
    "settingsReportByEmail": "Enviar um e-mail",
    "settingsReportByEmailSub": "gnosiworks@proton.me, pelo seu app de e-mail",
    "settingsBugOrSecurityFlaw": "Bug ou falha de segurança",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Figurinha",
    "timedMessageLabel": "Mensagem temporária",
    "stickerNewer": "De um Kryfo mais novo",
@@ -3488,7 +4795,7 @@ index 9c939e141..330f58cfb 100644
    "devStartNewChat": "Começar uma nova conversa",
    "devKeyRetired": "Esta chave foi desativada. Nada mais pode ser enviado ou recebido aqui.",
    "devNamelessLine": "O nome criado para esta conversa fica no celular onde foi criado, então aqui ela só pode ser lida.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "O admin foi removido deste computador. As mudanças do grupo não chegam mais até você.",
    "blockedKey": "Chave bloqueada",
    "appKeyBlocked": "Você bloqueou esta chave. Desbloqueie em “Bloqueados”, nas Configurações, para adicionar.",
@@ -3497,7 +4804,7 @@ index 9c939e141..330f58cfb 100644
    "lockTooManyTriesFor": "Tentativas demais · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Reproduzir GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Isto é tudo o que seria compartilhado: como o Tor sai daqui, quanto tempo levou e o que não passou. Sem endereço IP, sem localização, sem linhas de ponte, sem identificadores do aparelho. Nada sai até você copiar ou enviar.",
    "connCheckEnglish": "A verificação está em inglês, para ser lida da mesma forma em qualquer lugar.",
    "connCheckAgain": "Verificar de novo",
@@ -3507,10 +4814,10 @@ index 9c939e141..330f58cfb 100644
    "storyHint": "Por que você usa o Kryfo, com suas palavras. As histórias só são compartilhadas com o seu consentimento.",
    "storyHintAnon": "Por que você usa o Kryfo, com suas palavras. Você pode escrever anonimamente, e as histórias só são compartilhadas com o seu consentimento.",
 diff --git a/mobile/lib/l10n/app_ru.arb b/mobile/lib/l10n/app_ru.arb
-index 5f4bbe2a8..8783af2ee 100644
+index d84a818c7..752fedbda 100644
 --- a/mobile/lib/l10n/app_ru.arb
 +++ b/mobile/lib/l10n/app_ru.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Версия",
    "settingsReportAnIssue": "Сообщить о проблеме",
    "settingsReportInKryfo": "Написать в Kryfo",
@@ -3519,7 +4826,7 @@ index 5f4bbe2a8..8783af2ee 100644
    "settingsReportByEmail": "Отправить письмо",
    "settingsReportByEmailSub": "gnosiworks@proton.me, из почтового приложения",
    "settingsBugOrSecurityFlaw": "Ошибка или уязвимость",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Стикер",
    "timedMessageLabel": "Исчезающее сообщение",
    "stickerNewer": "Из более новой версии Kryfo",
@@ -3573,7 +4880,7 @@ index 5f4bbe2a8..8783af2ee 100644
    "devStartNewChat": "Начать новый чат",
    "devKeyRetired": "Этот ключ больше не используется. Здесь уже ничего нельзя отправить или получить.",
    "devNamelessLine": "Имя, созданное для этого чата, остаётся на телефоне, где его создали, поэтому здесь чат можно только читать.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Его админ удалён с этого компьютера. Изменения группы к тебе больше не приходят.",
    "blockedKey": "Заблокированный ключ",
    "appKeyBlocked": "Этот ключ заблокирован. Разблокируй его в настройках, в разделе «Заблокированные», чтобы добавить.",
@@ -3582,7 +4889,7 @@ index 5f4bbe2a8..8783af2ee 100644
    "lockTooManyTriesFor": "Слишком много попыток · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Воспроизвести GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Это всё, чем можно поделиться: как Tor выходит отсюда, сколько это заняло и что не прошло. Без IP-адреса, без местоположения, без строк мостов, без идентификаторов устройства. Ничего не уйдёт, пока вы сами не скопируете или не отправите.",
    "connCheckEnglish": "Отчёт на английском, чтобы везде читался одинаково.",
    "connCheckAgain": "Проверить снова",
@@ -3592,10 +4899,10 @@ index 5f4bbe2a8..8783af2ee 100644
    "storyHint": "Почему вы пользуетесь Kryfo, своими словами. Истории публикуются только с вашего согласия.",
    "storyHintAnon": "Почему вы пользуетесь Kryfo, своими словами. Можно писать анонимно, а истории публикуются только с вашего согласия.",
 diff --git a/mobile/lib/l10n/app_tr.arb b/mobile/lib/l10n/app_tr.arb
-index ac1f9e1d8..4bf8ca27b 100644
+index c362844c3..686154fde 100644
 --- a/mobile/lib/l10n/app_tr.arb
 +++ b/mobile/lib/l10n/app_tr.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Sürüm",
    "settingsReportAnIssue": "Sorun bildir",
    "settingsReportInKryfo": "Kryfo'da yaz",
@@ -3604,7 +4911,7 @@ index ac1f9e1d8..4bf8ca27b 100644
    "settingsReportByEmail": "E-posta gönder",
    "settingsReportByEmailSub": "gnosiworks@proton.me, e-posta uygulamandan",
    "settingsBugOrSecurityFlaw": "Hata ya da güvenlik açığı",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Çıkartma",
    "timedMessageLabel": "Süreli mesaj",
    "stickerNewer": "Daha yeni bir Kryfo’dan",
@@ -3658,7 +4965,7 @@ index ac1f9e1d8..4bf8ca27b 100644
    "devStartNewChat": "Yeni bir sohbet başlat",
    "devKeyRetired": "Bu anahtar kullanımdan kaldırıldı. Burada artık hiçbir şey gönderilemez veya alınamaz.",
    "devNamelessLine": "Bu sohbet için oluşturulan ad, oluşturulduğu telefonda kalır; bu yüzden sohbet burada yalnızca okunabilir.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Yöneticisi bu bilgisayardan kaldırıldı. Gruptaki değişiklikler artık sana ulaşmıyor.",
    "blockedKey": "Engellenen anahtar",
    "appKeyBlocked": "Bu anahtarı engelledin. Eklemek için Ayarlar’daki “Engellenenler”den engelini kaldır.",
@@ -3667,7 +4974,7 @@ index ac1f9e1d8..4bf8ca27b 100644
    "lockTooManyTriesFor": "Çok fazla deneme · {left}",
    "gifBadge": "GIF",
    "gifPlay": "GIF’i oynat",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Paylaşılacak olan yalnızca bu: Tor buradan nasıl çıkıyor, ne kadar sürdü ve neyin geçemediği. IP adresi yok, konum yok, köprü satırı yok, cihaz kimliği yok. Sen kopyalayana ya da gönderene kadar hiçbir şey çıkmaz.",
    "connCheckEnglish": "Kontrol İngilizce, böylece her yerde aynı okunur.",
    "connCheckAgain": "Tekrar kontrol et",
@@ -3677,10 +4984,10 @@ index ac1f9e1d8..4bf8ca27b 100644
    "storyHint": "Kryfo’yu neden kullandığını kendi sözlerinle anlat. Hikâyeler yalnızca senin onayınla paylaşılır.",
    "storyHintAnon": "Kryfo’yu neden kullandığını kendi sözlerinle anlat. Anonim yazabilirsin, hikâyeler yalnızca senin onayınla paylaşılır.",
 diff --git a/mobile/lib/l10n/app_uk.arb b/mobile/lib/l10n/app_uk.arb
-index d44589332..940dd54a2 100644
+index 0c4933293..dc41e7590 100644
 --- a/mobile/lib/l10n/app_uk.arb
 +++ b/mobile/lib/l10n/app_uk.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Версія",
    "settingsReportAnIssue": "Повідомити про проблему",
    "settingsReportInKryfo": "Написати в Kryfo",
@@ -3689,7 +4996,7 @@ index d44589332..940dd54a2 100644
    "settingsReportByEmail": "Надіслати лист",
    "settingsReportByEmailSub": "gnosiworks@proton.me, з поштового застосунку",
    "settingsBugOrSecurityFlaw": "Помилка чи вразливість",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Стікер",
    "timedMessageLabel": "Зникаюче повідомлення",
    "stickerNewer": "З новішої версії Kryfo",
@@ -3743,7 +5050,7 @@ index d44589332..940dd54a2 100644
    "devStartNewChat": "Почати новий чат",
    "devKeyRetired": "Цей ключ більше не використовується. Тут уже нічого не можна надіслати чи отримати.",
    "devNamelessLine": "Ім’я, створене для цього чату, залишається на телефоні, де його створили, тож тут чат можна лише читати.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Її адміна видалено з цього комп’ютера. Зміни в групі до тебе більше не надходять.",
    "blockedKey": "Заблокований ключ",
    "appKeyBlocked": "Цей ключ заблоковано. Розблокуй його в налаштуваннях, у розділі «Заблоковані», щоб додати.",
@@ -3752,7 +5059,7 @@ index d44589332..940dd54a2 100644
    "lockTooManyTriesFor": "Забагато спроб · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Відтворити GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Це все, чим можна поділитися: як Tor виходить звідси, скільки це зайняло і що не пройшло. Без IP-адреси, без місцезнаходження, без рядків мостів, без ідентифікаторів пристрою. Нічого не піде, доки ви самі не скопіюєте чи не надішлете.",
    "connCheckEnglish": "Звіт англійською, щоб усюди читався однаково.",
    "connCheckAgain": "Перевірити ще раз",
@@ -3761,11 +5068,96 @@ index d44589332..940dd54a2 100644
    "storyRow": "Поділіться своєю історією",
    "storyHint": "Чому ви користуєтеся Kryfo, своїми словами. Історії поширюються лише з вашої згоди.",
    "storyHintAnon": "Чому ви користуєтеся Kryfo, своїми словами. Можна писати анонімно, а історії поширюються лише з вашої згоди.",
+diff --git a/mobile/lib/l10n/app_ur.arb b/mobile/lib/l10n/app_ur.arb
+index a0d39bf3c..9d2139f5a 100644
+--- a/mobile/lib/l10n/app_ur.arb
++++ b/mobile/lib/l10n/app_ur.arb
+@@ -1454,7 +1454,7 @@
+   "settingsVersion": "ورژن",
+   "settingsReportAnIssue": "مسئلہ بتائیں",
+   "settingsReportInKryfo": "Kryfo میں لکھیں",
+-  "settingsReportInKryfoSub": "Marios کے ساتھ چیٹ۔ آپ گمنام طور پر لکھ سکتے ہیں۔",
++  "settingsReportInKryfoSub": "CyberPingU کے ساتھ چیٹ۔ آپ گمنام طور پر لکھ سکتے ہیں۔",
+   "settingsReportByEmail": "ای میل بھیجیں",
+   "settingsReportByEmailSub": "gnosiworks@proton.me، آپ کی میل ایپ سے",
+   "settingsBugOrSecurityFlaw": "بگ یا سیکیورٹی کی خامی",
+@@ -2238,38 +2238,38 @@
+   "stickerLabel": "اسٹیکر",
+   "timedMessageLabel": "مٹنے والا پیغام",
+   "stickerNewer": "Kryfo کے نئے ورژن سے",
+-  "devLinkMismatch": "یہ لنک کہتا ہے کہ یہ Marios ہیں، لیکن اس کی کلید نہیں ملتی۔ اسے شامل نہیں کیا گیا۔",
+-  "devName": "Marios",
+-  "devRowTitle": "Marios · Kryfo بنانے والے",
+-  "devWelcome": "سلام، میں Marios ہوں، Kryfo بناتا ہوں۔ مجھے کچھ بھی بتائیں: بگز، آئیڈیاز، سوالات۔ میں سب پڑھتا ہوں۔",
++  "devLinkMismatch": "یہ لنک کہتا ہے کہ یہ CyberPingU ہیں، لیکن اس کی کلید نہیں ملتی۔ اسے شامل نہیں کیا گیا۔",
++  "devName": "CyberPingU",
++  "devRowTitle": "CyberPingU · Kryfo بنانے والے",
++  "devWelcome": "سلام، میں CyberPingU ہوں، Kryfo بناتا ہوں۔ مجھے کچھ بھی بتائیں: بگز، آئیڈیاز، سوالات۔ میں سب پڑھتا ہوں۔",
+   "devPinned": "Kryfo میں نصب",
+   "devAnonymous": "گمنام",
+-  "devAboutLine": "Marios کی کلید Kryfo میں نصب ہے۔ ان کا ہر پیغام اس سے جانچا جاتا ہے، اس لیے کوئی اور ان کے نام سے نہیں لکھ سکتا۔",
++  "devAboutLine": "CyberPingU کی کلید Kryfo میں نصب ہے۔ ان کا ہر پیغام اس سے جانچا جاتا ہے، اس لیے کوئی اور ان کے نام سے نہیں لکھ سکتا۔",
+   "devKeyLabel": "ان کی کلید",
+   "devDeleteLine": "ہر پیغام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔",
+   "devDeleteLineAnon": "ہر پیغام اور اس چیٹ کے لیے بنا نام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔",
+-  "devDeleteLineBack": "ہر پیغام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ Marios کے فون سے بھی واپس لے لیا جائے گا۔",
+-  "devDeleteLineAnonBack": "ہر پیغام اور اس چیٹ کے لیے بنا نام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ Marios کے فون سے بھی واپس لے لیا جائے گا۔",
+-  "devDeleteNotTakenBack": "{count, plural, one{{count} پیغام Marios کے فون سے واپس نہیں لیا جا سکا} other{{count} پیغامات Marios کے فون سے واپس نہیں لیے جا سکے}}",
++  "devDeleteLineBack": "ہر پیغام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ CyberPingU کے فون سے بھی واپس لے لیا جائے گا۔",
++  "devDeleteLineAnonBack": "ہر پیغام اور اس چیٹ کے لیے بنا نام ختم ہو جائے گا، اور چیٹ واپس نہیں آئے گی۔ آپ نے جو بھیجا وہ CyberPingU کے فون سے بھی واپس لے لیا جائے گا۔",
++  "devDeleteNotTakenBack": "{count, plural, one{{count} پیغام CyberPingU کے فون سے واپس نہیں لیا جا سکا} other{{count} پیغامات CyberPingU کے فون سے واپس نہیں لیے جا سکے}}",
+   "devDeleteFailed": "چیٹ ڈیلیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+-  "settingsWriteToMarios": "Marios کو لکھیں",
++  "settingsWriteToMarios": "CyberPingU کو لکھیں",
+   "settingsWriteToMariosHint": "بگز، آئیڈیاز، سوالات",
+-  "seenDevChat": "Marios کے ساتھ چیٹ",
++  "seenDevChat": "CyberPingU کے ساتھ چیٹ",
+   "seenDevChatCell": "اگر آپ لکھیں",
+   "seenDevChatLine": "جب تک آپ نہ لکھیں کچھ نہیں۔ پھر جو آپ بھیجیں، اور آپ کے تین الفاظ، اگر آپ گمنام طور پر نہ لکھیں۔",
+   "devWriteAnonymously": "گمنام طور پر لکھیں",
+   "devUseMyWords": "میرے تین الفاظ استعمال کریں",
+   "devWhoSeesWhat": "یہ کیسے کام کرتا ہے",
+-  "devWhoWords": "آپ کے تین الفاظ کے ساتھ یہ کسی بھی اور چیٹ جیسی ہے: Marios جواب دے سکتے ہیں، اور آپ کا چہرہ اور حامی بیج آپ کے ساتھ رہتے ہیں۔",
++  "devWhoWords": "آپ کے تین الفاظ کے ساتھ یہ کسی بھی اور چیٹ جیسی ہے: CyberPingU جواب دے سکتے ہیں، اور آپ کا چہرہ اور حامی بیج آپ کے ساتھ رہتے ہیں۔",
+   "devWhoAnon": "گمنام طور پر، Kryfo صرف اسی چیٹ کے لیے نیا نام اور کلیدیں بناتا ہے۔ وہ اسی فون پر رہتے ہیں اور کہیں اور کبھی استعمال نہیں ہوتے۔",
+   "devWhoAnonDesk": "گمنام طور پر، Kryfo صرف اسی چیٹ کے لیے نیا نام اور کلیدیں بناتا ہے۔ وہ اسی کمپیوٹر پر رہتے ہیں اور کہیں اور کبھی استعمال نہیں ہوتے۔",
+   "devWhoNothingYet": "جب تک آپ اپنا پہلا پیغام نہ بھیجیں آپ کے فون سے کچھ باہر نہیں جاتا۔",
+   "devWhoNothingYetDesk": "جب تک آپ اپنا پہلا پیغام نہ بھیجیں آپ کے کمپیوٹر سے کچھ باہر نہیں جاتا۔",
+   "devWhoChoiceStays": "آپ کا انتخاب اسی چیٹ کے ساتھ رہتا ہے۔",
+-  "devUpdateToWrite": "Marios کو پیغام بھیجنے کے لیے Kryfo اپ ڈیٹ کریں۔",
+-  "devKeyCheckFailed": "Marios کی کلید جانچی نہیں جا سکی۔ کچھ نہیں بھیجا گیا۔",
+-  "devLockLine": "Marios یہ پڑھیں گے۔ ان کے جواب کے بعد آپ مزید لکھ سکیں گے۔",
+-  "devNewKey": "Marios کی ایک نئی کلید ہے",
++  "devUpdateToWrite": "CyberPingU کو پیغام بھیجنے کے لیے Kryfo اپ ڈیٹ کریں۔",
++  "devKeyCheckFailed": "CyberPingU کی کلید جانچی نہیں جا سکی۔ کچھ نہیں بھیجا گیا۔",
++  "devLockLine": "CyberPingU یہ پڑھیں گے۔ ان کے جواب کے بعد آپ مزید لکھ سکیں گے۔",
++  "devNewKey": "CyberPingU کی ایک نئی کلید ہے",
+   "devStartNewChat": "نئی چیٹ شروع کریں",
+   "devKeyRetired": "یہ کلید ریٹائر ہو گئی۔ یہاں مزید کچھ بھیجا یا وصول نہیں کیا جا سکتا۔",
+   "devNamelessLine": "اس چیٹ کے لیے بنا نام اسی فون پر رہتا ہے جہاں یہ بنا تھا، اس لیے یہاں یہ صرف پڑھی جا سکتی ہے۔",
+@@ -2303,7 +2303,7 @@
+   "groupAdminGoneLineDesk": "اس کے ایڈمن کو اس کمپیوٹر سے ہٹا دیا گیا۔ گروپ کی تبدیلیاں اب آپ تک نہیں پہنچتیں۔",
+   "blockedKey": "بلاک شدہ کلید",
+   "appKeyBlocked": "آپ نے یہ کلید بلاک کی ہے۔ شامل کرنے کے لیے سیٹنگز میں بلاک شدہ کے تحت اسے ان بلاک کریں۔",
+-  "devLinkGone": "آپ نے Marios کے ساتھ چیٹ ڈیلیٹ کر دی۔ نئی شروع کرنے کے لیے سیٹنگز میں Marios کو لکھیں پر ٹیپ کریں۔",
++  "devLinkGone": "آپ نے CyberPingU کے ساتھ چیٹ ڈیلیٹ کر دی۔ نئی شروع کرنے کے لیے سیٹنگز میں CyberPingU کو لکھیں پر ٹیپ کریں۔",
+   "lockTooManyTriesFor": "بہت زیادہ کوششیں · {left}",
+   "gifBadge": "GIF",
+   "gifPlay": "GIF چلائیں",
+@@ -3369,7 +3369,7 @@
+   "connCheckLine": "شیئر ہونے والی ہر چیز یہی ہے: یہاں Tor کیسے باہر نکلتا ہے، کتنا وقت لگا اور کیا نہیں پہنچا۔ نہ IP پتہ، نہ مقام، نہ بریج لائنیں، نہ کچھ ایسا جو آپ کی ڈیوائس کو پہچانے۔ جب تک آپ کاپی یا بھیجیں نہیں، کچھ باہر نہیں جاتا۔",
+   "connCheckEnglish": "جانچ انگریزی میں ہے، تاکہ ہر جگہ ایک جیسی پڑھی جائے۔",
+   "connCheckAgain": "دوبارہ جانچیں",
+-  "connCheckSend": "Marios کو بھیجیں",
++  "connCheckSend": "CyberPingU کو بھیجیں",
+   "storyRow": "اپنی کہانی شیئر کریں",
+   "storyHint": "آپ Kryfo کیوں استعمال کرتے ہیں، اپنے الفاظ میں۔ کہانیاں صرف آپ کی رضامندی سے شیئر ہوتی ہیں۔",
+   "storyHintAnon": "آپ Kryfo کیوں استعمال کرتے ہیں، اپنے الفاظ میں۔ آپ گمنام طور پر لکھ سکتے ہیں، اور کہانیاں صرف آپ کی رضامندی سے شیئر ہوتی ہیں۔",
 diff --git a/mobile/lib/l10n/app_vi.arb b/mobile/lib/l10n/app_vi.arb
-index 10cf12f4b..54a52686c 100644
+index 7cfb98637..9f3afb07d 100644
 --- a/mobile/lib/l10n/app_vi.arb
 +++ b/mobile/lib/l10n/app_vi.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "Phiên bản",
    "settingsReportAnIssue": "Báo lỗi",
    "settingsReportInKryfo": "Viết trong Kryfo",
@@ -3774,7 +5166,7 @@ index 10cf12f4b..54a52686c 100644
    "settingsReportByEmail": "Gửi email",
    "settingsReportByEmailSub": "gnosiworks@proton.me, từ ứng dụng thư của bạn",
    "settingsBugOrSecurityFlaw": "Lỗi hoặc lỗ hổng bảo mật",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "Nhãn dán",
    "timedMessageLabel": "Tin nhắn tự hủy",
    "stickerNewer": "Từ một bản Kryfo mới hơn",
@@ -3828,7 +5220,7 @@ index 10cf12f4b..54a52686c 100644
    "devStartNewChat": "Bắt đầu cuộc trò chuyện mới",
    "devKeyRetired": "Khóa này đã ngừng dùng. Không thể gửi hay nhận thêm gì ở đây.",
    "devNamelessLine": "Cái tên được tạo cho cuộc trò chuyện này ở lại trên điện thoại đã tạo ra nó, nên ở đây chỉ có thể đọc cuộc trò chuyện này.",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "Quản trị viên của nhóm đã bị xóa khỏi máy tính này. Các thay đổi của nhóm không còn đến với bạn.",
    "blockedKey": "Khóa đã chặn",
    "appKeyBlocked": "Bạn đã chặn khóa này. Hãy bỏ chặn trong mục “Đã chặn” ở Cài đặt để thêm.",
@@ -3837,7 +5229,7 @@ index 10cf12f4b..54a52686c 100644
    "lockTooManyTriesFor": "Quá nhiều lần thử · {left}",
    "gifBadge": "GIF",
    "gifPlay": "Phát GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "Đây là tất cả những gì sẽ được chia sẻ: Tor ra ngoài từ đây bằng cách nào, mất bao lâu và cách nào không qua được. Không có địa chỉ IP, không có vị trí, không có dòng cầu nối, không có mã nhận dạng thiết bị. Không có gì rời đi cho đến khi bạn sao chép hoặc gửi.",
    "connCheckEnglish": "Bản kiểm tra bằng tiếng Anh để đọc giống nhau ở mọi nơi.",
    "connCheckAgain": "Kiểm tra lại",
@@ -3847,10 +5239,10 @@ index 10cf12f4b..54a52686c 100644
    "storyHint": "Vì sao bạn dùng Kryfo, bằng lời của chính bạn. Câu chuyện chỉ được chia sẻ khi bạn đồng ý.",
    "storyHintAnon": "Vì sao bạn dùng Kryfo, bằng lời của chính bạn. Bạn có thể viết ẩn danh, và câu chuyện chỉ được chia sẻ khi bạn đồng ý.",
 diff --git a/mobile/lib/l10n/app_zh.arb b/mobile/lib/l10n/app_zh.arb
-index 7302dd54c..3177335ef 100644
+index 8b271c9ec..3a107f9ba 100644
 --- a/mobile/lib/l10n/app_zh.arb
 +++ b/mobile/lib/l10n/app_zh.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "版本",
    "settingsReportAnIssue": "报告问题",
    "settingsReportInKryfo": "在 Kryfo 里写",
@@ -3859,7 +5251,7 @@ index 7302dd54c..3177335ef 100644
    "settingsReportByEmail": "发送邮件",
    "settingsReportByEmailSub": "gnosiworks@proton.me，用你的邮件应用",
    "settingsBugOrSecurityFlaw": "Bug 或安全漏洞",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "贴纸",
    "timedMessageLabel": "限时消息",
    "stickerNewer": "来自更新版本的 Kryfo",
@@ -3913,7 +5305,7 @@ index 7302dd54c..3177335ef 100644
    "devStartNewChat": "开始新的聊天",
    "devKeyRetired": "这个密钥已停用。这里不能再发送或接收任何内容。",
    "devNamelessLine": "为这个聊天生成的名字只留在生成它的手机上，所以这里只能阅读。",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "这个群的管理员已从这台电脑上移除。群组的变更不会再送达给你。",
    "blockedKey": "已屏蔽的密钥",
    "appKeyBlocked": "你已屏蔽这个密钥。请在设置的“已屏蔽”中取消屏蔽后再添加。",
@@ -3922,7 +5314,7 @@ index 7302dd54c..3177335ef 100644
    "lockTooManyTriesFor": "尝试次数过多 · {left}",
    "gifBadge": "GIF",
    "gifPlay": "播放 GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "这就是会分享的全部内容：Tor 在这里如何连出去、用了多久、哪些方式没有成功。不含 IP 地址、位置、网桥行或设备标识。在你复制或发送之前，什么都不会离开。",
    "connCheckEnglish": "检查结果是英文的，这样在哪里读都一样。",
    "connCheckAgain": "再检查一次",
@@ -3932,10 +5324,10 @@ index 7302dd54c..3177335ef 100644
    "storyHint": "用你自己的话说说为什么使用 Kryfo。故事只会在你同意后分享。",
    "storyHintAnon": "用你自己的话说说为什么使用 Kryfo。你可以匿名写，故事只会在你同意后分享。",
 diff --git a/mobile/lib/l10n/app_zh_Hant.arb b/mobile/lib/l10n/app_zh_Hant.arb
-index fbe2ca4f7..e61840dbf 100644
+index 6e5caf527..564d1ac49 100644
 --- a/mobile/lib/l10n/app_zh_Hant.arb
 +++ b/mobile/lib/l10n/app_zh_Hant.arb
-@@ -1547,7 +1547,7 @@
+@@ -1567,7 +1567,7 @@
    "settingsVersion": "版本",
    "settingsReportAnIssue": "回報問題",
    "settingsReportInKryfo": "在 Kryfo 裡寫",
@@ -3944,7 +5336,7 @@ index fbe2ca4f7..e61840dbf 100644
    "settingsReportByEmail": "傳送電子郵件",
    "settingsReportByEmailSub": "gnosiworks@proton.me，用你的郵件 App",
    "settingsBugOrSecurityFlaw": "錯誤或安全漏洞",
-@@ -2190,38 +2190,38 @@
+@@ -2238,38 +2238,38 @@
    "stickerLabel": "貼圖",
    "timedMessageLabel": "限時訊息",
    "stickerNewer": "來自較新版的 Kryfo",
@@ -3998,7 +5390,7 @@ index fbe2ca4f7..e61840dbf 100644
    "devStartNewChat": "開始新的聊天",
    "devKeyRetired": "這個金鑰已停用。這裡不能再傳送或接收任何內容。",
    "devNamelessLine": "為這個聊天產生的名字只留在產生它的手機上，所以這裡只能閱讀。",
-@@ -2255,7 +2255,7 @@
+@@ -2303,7 +2303,7 @@
    "groupAdminGoneLineDesk": "這個群組的管理員已從這台電腦上移除。群組的變更不會再送達給你。",
    "blockedKey": "已封鎖的金鑰",
    "appKeyBlocked": "你已封鎖這個金鑰。請在設定的「已封鎖」中解除封鎖後再新增。",
@@ -4007,7 +5399,7 @@ index fbe2ca4f7..e61840dbf 100644
    "lockTooManyTriesFor": "嘗試次數過多 · {left}",
    "gifBadge": "GIF",
    "gifPlay": "播放 GIF",
-@@ -3288,7 +3288,7 @@
+@@ -3369,7 +3369,7 @@
    "connCheckLine": "這就是會分享的全部內容：Tor 在這裡如何連出去、花了多久、哪些方式沒有成功。不含 IP 位址、位置、橋接行或裝置識別碼。在你複製或傳送之前，什麼都不會離開。",
    "connCheckEnglish": "檢查結果是英文的，這樣在哪裡讀都一樣。",
    "connCheckAgain": "再檢查一次",
@@ -4017,10 +5409,10 @@ index fbe2ca4f7..e61840dbf 100644
    "storyHint": "用你自己的話說說為什麼使用 Kryfo。故事只會在你同意後分享。",
    "storyHintAnon": "用你自己的話說說為什麼使用 Kryfo。你可以匿名寫，故事只會在你同意後分享。",
 diff --git a/mobile/test/dev_chat_l10n_test.dart b/mobile/test/dev_chat_l10n_test.dart
-index d48e23c94..bf065921c 100644
+index 0a9c27654..1b434d68d 100644
 --- a/mobile/test/dev_chat_l10n_test.dart
 +++ b/mobile/test/dev_chat_l10n_test.dart
-@@ -127,7 +127,7 @@ Future<void> _walk(WidgetTester t, Locale locale, double scale) async {
+@@ -132,7 +132,7 @@ Future<void> _walk(WidgetTester t, Locale locale, double scale) async {
      anon: const DevAnon(id: 'made-for-this', edPriv: 'e', xPriv: 'x'),
    );
    await appState.refreshContacts();
@@ -4030,10 +5422,10 @@ index d48e23c94..bf065921c 100644
    // the row: whole, the ring at the start of reading
    await devOpen(
 diff --git a/mobile/test/dev_chat_screen_test.dart b/mobile/test/dev_chat_screen_test.dart
-index 933bd8f3e..5fe194ab0 100644
+index 87a928b45..2d1e71243 100644
 --- a/mobile/test/dev_chat_screen_test.dart
 +++ b/mobile/test/dev_chat_screen_test.dart
-@@ -811,7 +811,7 @@ void main() {
+@@ -840,7 +840,7 @@ void main() {
        expect(
          find.descendant(
            of: find.byType(DevNote),
@@ -4042,7 +5434,7 @@ index 933bd8f3e..5fe194ab0 100644
          ),
          findsNothing,
        );
-@@ -850,7 +850,7 @@ void main() {
+@@ -881,7 +881,7 @@ void main() {
        await _open(t, locale: const Locale('de'));
        // not stored and not fetched: the build's own words, in German
        expect(l10n.devWelcome, isNot(contains('Tell me anything')));
@@ -4051,7 +5443,7 @@ index 933bd8f3e..5fe194ab0 100644
        expect(find.text(l10n.devWelcome), findsOneWidget);
        expect(_mem.rows('messages'), isEmpty);
        // his side of the chat
-@@ -1906,7 +1906,7 @@ void main() {
+@@ -1938,7 +1938,7 @@ void main() {
            greaterThan(t.getCenter(find.byTooltip(l10n.devWhoSeesWhat)).dx),
          );
          for (final s in [l10n.devWelcome, l10n.devRowTitle]) {
@@ -4061,10 +5453,10 @@ index 933bd8f3e..5fe194ab0 100644
          await _chooseAnon(t);
          expect(find.text(l10n.devAnonymous), findsOneWidget);
 diff --git a/mobile/test/l10n_roundtrip_test.dart b/mobile/test/l10n_roundtrip_test.dart
-index e85e760e9..7449af221 100644
+index de0cd5446..4141ea64f 100644
 --- a/mobile/test/l10n_roundtrip_test.dart
 +++ b/mobile/test/l10n_roundtrip_test.dart
-@@ -3460,7 +3460,7 @@ void main() {
+@@ -3475,7 +3475,7 @@ void main() {
      expect(l.supportEmpty, "No one has written yet");
      expect(
        l.supportEmptyLine,
@@ -4073,7 +5465,7 @@ index e85e760e9..7449af221 100644
      );
      expect(l.supportMarkDone, "Done");
      expect(l.supportReopen, "Reopen");
-@@ -3479,7 +3479,7 @@ void main() {
+@@ -3494,7 +3494,7 @@ void main() {
      expect(l.supportNotifNewMessages(2), "2 new messages");
      expect(l.supportNotifNewMessages(5), "5 new messages");
      expect(l.supportChannelName, "Inbox");
