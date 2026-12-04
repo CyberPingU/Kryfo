@@ -174,6 +174,32 @@ void main() {
     final pipe = GstPipe(g);
     expect(pipe.build(mp4.path), isFalse);
     expect(pipe.build('${dir.path}/missing'), isFalse);
+
+    List<int> oggOpus({int channels = 1, int mapping = 0, String tag = 'OpusHead'}) => [
+      ...'OggS'.codeUnits,
+      ...List.filled(22, 0),
+      1, // page_segments
+      19, // segment size
+      ...tag.codeUnits,
+      1, // version
+      channels,
+      0, 0, // pre-skip
+      0x80, 0xbb, 0, 0, // 48000 Hz
+      0, 0, // gain
+      mapping,
+    ];
+
+    expect(validOpusHead(oggOpus(channels: 1)), isTrue);
+    expect(validOpusHead(oggOpus(channels: 2)), isTrue);
+    expect(validOpusHead(oggOpus(channels: 0)), isFalse);
+    expect(validOpusHead(oggOpus(channels: 6)), isFalse);
+    expect(validOpusHead(oggOpus(channels: 2, mapping: 1)), isFalse);
+    expect(validOpusHead(oggOpus(tag: '\x01vorbis ')), isFalse);
+
+    final badOgg = File('${dir.path}/bad.ogg')
+      ..writeAsBytesSync(oggOpus(channels: 6, mapping: 1));
+    expect(pipe.build(badOgg.path), isFalse);
+
     pipe.dispose();
   });
 }

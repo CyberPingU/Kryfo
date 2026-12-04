@@ -186,6 +186,32 @@ VoiceKind? voiceKindOf(List<int> head) {
   return null;
 }
 
+/// true when [bytes] starts with an Ogg page whose payload is a mono or stereo
+/// OpusHead (mapping family 0), preventing system libopus from hitting a fatal
+/// stream_channels assertion in opus_decoder.c
+bool validOpusHead(List<int> bytes) {
+  if (bytes.length < 28) return false;
+  if (bytes[0] != 0x4f ||
+      bytes[1] != 0x67 ||
+      bytes[2] != 0x67 ||
+      bytes[3] != 0x53) {
+    return false;
+  }
+  final segments = bytes[26];
+  final off = 27 + segments;
+  if (bytes.length < off + 19) return false;
+  const magic = [0x4f, 0x70, 0x75, 0x73, 0x48, 0x65, 0x61, 0x64]; // "OpusHead"
+  for (var i = 0; i < magic.length; i++) {
+    if (bytes[off + i] != magic[i]) return false;
+  }
+  final version = bytes[off + 8];
+  final channels = bytes[off + 9];
+  final mappingFamily = bytes[off + 18];
+  return (version & 0xf0) == 0 &&
+      (channels == 1 || channels == 2) &&
+      mappingFamily == 0;
+}
+
 /// the one pipeline each kind gets. the file's path is set on filesrc
 /// afterwards as a property, never written into this text
 String voicePipeline(VoiceKind k) => switch (k) {
@@ -249,7 +275,7 @@ class GstPipe implements AudioPipe {
     try {
       final f = File(path).openSync();
       try {
-        head.addAll(f.readSync(12));
+        head.addAll(f.readSync(320));
       } finally {
         f.closeSync();
       }
@@ -258,6 +284,7 @@ class GstPipe implements AudioPipe {
     }
     final kind = voiceKindOf(head);
     if (kind == null) return false;
+    if (kind == VoiceKind.ogg && !validOpusHead(head)) return false;
     final desc = voicePipeline(kind).toNativeUtf8();
     final err = calloc<Pointer<Void>>();
     try {
