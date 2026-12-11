@@ -3,12 +3,14 @@
 // fingerprint prompt fires on entry; "use fingerprint" fires it again.
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart' hide LockState;
 import 'package:flutter/services.dart';
 import '../app_icon.dart' show AppFace, appFaceNow;
 import '../dlog.dart';
 import '../lock_state.dart';
+import '../nfc_fido.dart';
 import '../pass_rules.dart';
 import '../wipe.dart';
 import '../widgets/confirm_sheet.dart';
@@ -90,7 +92,44 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
       // and a pin key that read as gone
       if (_lock.keyNote == KeyNote.lost) unawaited(_lock.recheckLost());
       _fingerWhenInFront();
+      _startNfcWhenInFront();
     });
+  }
+
+  StreamSubscription<NfcFidoEvent>? _nfcSub;
+  AppLifecycleListener? _nfcLife;
+
+  void _startNfcWhenInFront() {
+    if (!mounted || !Platform.isAndroid || !_lock.hasNfcVaultSlots) return;
+    _nfcSub ??= PlatformNfcFido.instance.events.listen((ev) async {
+      if (!mounted || !_lock.locked) return;
+      final opened = await _lock.unlockWithNfc(ev);
+      if (opened) {
+        HapticFeedback.mediumImpact();
+      } else if (ev.ok) {
+        // valid key tapped in pinAndTap mode before the pin: subtle feedback
+        HapticFeedback.selectionClick();
+      }
+    });
+    _nfcLife ??= AppLifecycleListener(
+      onResume: _armNfc,
+      onPause: () => unawaited(PlatformNfcFido.instance.stop()),
+    );
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      unawaited(_armNfc());
+    }
+  }
+
+  Future<void> _armNfc() async {
+    if (!mounted || !_lock.locked || !_lock.hasNfcVaultSlots) return;
+    final slots = _lock.vaultNfc.fidoSlots;
+    if (slots.isEmpty) return;
+    final hmacSlot = slots.where((s) => s.hmacSecret).firstOrNull;
+    await PlatformNfcFido.instance.startUnlock(
+      credentialIdsHex: [for (final s in slots) s.credentialId],
+      challengeHex: VaultSlotCrypto.randomHex(32),
+      saltHex: hmacSlot?.saltHex,
+    );
   }
 
   // the prompt only while the app is in front: the pad goes up as the app
@@ -130,6 +169,9 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
   @override
   void dispose() {
     _lock.removeListener(_onLock);
+    _nfcSub?.cancel();
+    _nfcLife?.dispose();
+    if (Platform.isAndroid) unawaited(PlatformNfcFido.instance.stop());
     _shake.dispose();
     _toFront?.dispose();
     _breath.dispose();
@@ -193,6 +235,14 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
       // line under the dots says why
       if (result == PinResult.unavailable && mounted) {
         _watchHold();
+        HapticFeedback.lightImpact();
+        setState(() {
+          _pin = '';
+          _busy = false;
+        });
+      }
+      // 2fa mode: vault pin accepted, silently waiting for the nfc key tap
+      if (result == PinResult.awaitingNfc && mounted) {
         HapticFeedback.lightImpact();
         setState(() {
           _pin = '';

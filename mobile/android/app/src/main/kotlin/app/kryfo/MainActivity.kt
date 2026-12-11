@@ -90,6 +90,7 @@ open class MainActivity : FlutterFragmentActivity() {
     }
     private var videos: VideoPlayers? = null
     private var pdfs: PdfPages? = null
+    private var nfcFido: NfcFido? = null
     companion object {
         private const val NOTIF_PERM_REQUEST = 1001
         private const val PERM_PREFS = "halo_perm"
@@ -189,6 +190,7 @@ open class MainActivity : FlutterFragmentActivity() {
         super.onPause()
         openedAt = 0L
         SharePick.wait.paused()
+        nfcFido?.stop()
     }
 
     override fun onStart() {
@@ -478,6 +480,8 @@ open class MainActivity : FlutterFragmentActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         videos?.releaseAll()
         pdfs?.releaseAll()
+        nfcFido?.stop()
+        nfcFido = null
         pdfs = null
         videos = null
         super.cleanUpFlutterEngine(flutterEngine)
@@ -515,6 +519,11 @@ open class MainActivity : FlutterFragmentActivity() {
         pdfs = PdfPages().also { d ->
             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/pdf")
                 .setMethodCallHandler { call, result -> d.handle(call, result) }
+        }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/nfc_fido").also { ch ->
+            val nfc = NfcFido(this, ch)
+            nfcFido = nfc
+            ch.setMethodCallHandler { call, result -> nfc.handle(call, result) }
         }
         PinKey.attach(applicationContext)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "halo/platform")

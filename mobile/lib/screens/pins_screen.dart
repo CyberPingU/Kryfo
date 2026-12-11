@@ -4,12 +4,14 @@
 // install would. hidden chats read "Set up" everywhere but inside them, so
 // the page never says whether there are any.
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart' hide LockState;
 import 'package:flutter/services.dart';
 
 import '../dlog.dart';
 import '../lock_state.dart';
+import '../nfc_fido.dart';
 import '../theme.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/halo_buttons.dart';
@@ -362,6 +364,20 @@ class _PinsScreenState extends State<PinsScreen> {
                         state: l10n.pinsSet,
                         stateColor: HaloColors.violet,
                         onTap: on ? _hiddenRow : null,
+                      ),
+                    if (_host.decoyAndVault && vault && Platform.isAndroid)
+                      _ExtraRow(
+                        icon: Icons.nfc,
+                        tint: HaloColors.violet,
+                        name: 'Hardware key (NFC)',
+                        line: 'FIDO2 key for opening the vault',
+                        state: _lock.hasNfcVaultSlots
+                            ? '${_lock.vaultNfc.fidoSlots.length} key'
+                            : l10n.commonOff,
+                        stateColor: _lock.hasNfcVaultSlots
+                            ? HaloColors.violet
+                            : HaloColors.text,
+                        onTap: on ? _nfcRow : null,
                       ),
                     if (_host.decoyAndVault)
                       _HowRow(
@@ -996,6 +1012,342 @@ class _Toggle extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             HaloSwitch(value: on, onChanged: tap == null ? null : (_) => tap()),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+extension on _PinsScreenState {
+  Future<void> _nfcRow() async {
+    final vaultKey = _lock.openVaultKey;
+    if (vaultKey == null || vaultKey.isEmpty) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _VaultNfcSheet(lock: _lock, vaultKey: vaultKey),
+    );
+  }
+}
+
+class _VaultNfcSheet extends StatefulWidget {
+  const _VaultNfcSheet({required this.lock, required this.vaultKey});
+  final LockState lock;
+  final String vaultKey;
+
+  @override
+  State<_VaultNfcSheet> createState() => _VaultNfcSheetState();
+}
+
+class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+  bool _supported = true;
+  bool _enabled = true;
+  bool _enrolling = false;
+  String? _status;
+  String? _newRecovery;
+  StreamSubscription<NfcFidoEvent>? _sub;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_checkNfc());
+  }
+
+  Future<void> _checkNfc() async {
+    final info = await PlatformNfcFido.instance.isAvailable();
+    if (!mounted) return;
+    setState(() {
+      _supported = info.supported;
+      _enabled = info.enabled;
+    });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    unawaited(PlatformNfcFido.instance.stop());
+    super.dispose();
+  }
+
+  Future<String?> _askPin(String title) async {
+    final c = TextEditingController();
+    final res = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: HaloColors.surface2,
+        title: Text(title, style: HaloType.sans(size: 16, color: HaloColors.text)),
+        content: TextField(
+          controller: c,
+          obscureText: true,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          style: HaloType.sans(size: 16, color: HaloColors.text),
+          decoration: const InputDecoration(hintText: 'Vault PIN'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, c.text),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+    c.dispose();
+    return res;
+  }
+
+  Future<void> _enrollKey() async {
+    final cfg = widget.lock.vaultNfc;
+    String? pin;
+    if (cfg.mode == NfcUnlockMode.pinAndTap) {
+      pin = await _askPin('Enter Vault PIN for 2FA');
+      if (pin == null || pin.isEmpty) return;
+    }
+    final saltHex = cfg.fidoSlots.firstOrNull?.saltHex ??
+        VaultSlotCrypto.randomHex(32);
+    final userIdHex = VaultSlotCrypto.randomHex(16);
+
+    await _sub?.cancel();
+    _sub = PlatformNfcFido.instance.events.listen((ev) async {
+      if (!mounted) return;
+      await PlatformNfcFido.instance.stop();
+      await _sub?.cancel();
+      _sub = null;
+      if (!ev.ok || ev.credentialId == null || ev.publicKey == null) {
+        setState(() {
+          _enrolling = false;
+          _status = 'Error: ${ev.error ?? "tap failed"}';
+        });
+        return;
+      }
+      final secretHex = ev.secret ?? '';
+      if (secretHex.isEmpty) {
+        setState(() {
+          _enrolling = false;
+          _status = 'Key did not return hmac-secret';
+        });
+        return;
+      }
+      final nextIndex = cfg.fidoSlots.length + 1;
+      final slot = VaultSlotCrypto.wrapFidoSlot(
+        id: VaultSlotCrypto.randomHex(8),
+        label: 'NFC Key #$nextIndex',
+        credentialId: ev.credentialId!,
+        publicKey: ev.publicKey!,
+        hmacSecret: ev.hmacSecret,
+        saltHex: saltHex,
+        secretHex: secretHex,
+        vaultKeyHex: widget.vaultKey,
+        pin: pin,
+      );
+      await widget.lock.saveVaultNfcConfig(
+        cfg.copyWith(slots: [...cfg.slots, slot]),
+      );
+      if (!mounted) return;
+      setState(() {
+        _enrolling = false;
+        _status = 'Enrolled ${slot.label}';
+      });
+    });
+
+    final started = await PlatformNfcFido.instance.startEnroll(
+      userIdHex: userIdHex,
+      saltHex: saltHex,
+    );
+    if (!mounted) return;
+    setState(() {
+      _enrolling = started;
+      _status = started ? 'Tap your NFC FIDO2 key now...' : 'NFC unavailable';
+    });
+  }
+
+  Future<void> _addRecovery() async {
+    final cfg = widget.lock.vaultNfc;
+    final recHex = VaultSlotCrypto.randomHex(32);
+    final slot = VaultSlotCrypto.wrapRecoverySlot(
+      id: VaultSlotCrypto.randomHex(8),
+      label: 'Recovery #${cfg.recoverySlots.length + 1}',
+      recoveryKeyHex: recHex,
+      vaultKeyHex: widget.vaultKey,
+    );
+    await widget.lock.saveVaultNfcConfig(
+      cfg.copyWith(slots: [...cfg.slots, slot]),
+    );
+    if (!mounted) return;
+    setState(() {
+      _newRecovery = recHex;
+      _status = 'Save this recovery key offline';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cfg = widget.lock.vaultNfc;
+    return Container(
+      decoration: BoxDecoration(
+        color: HaloColors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Center(child: SheetHandle()),
+            const SizedBox(height: 14),
+            Text(
+              'Vault NFC FIDO2',
+              style: HaloType.sans(size: 18, color: HaloColors.text),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              !_supported
+                  ? 'NFC hardware not detected.'
+                  : !_enabled
+                  ? 'Enable NFC in Android settings first.'
+                  : 'Slots live only inside the vault. The lock screen shows nothing.',
+              style: HaloType.sans(size: 13, color: HaloColors.text2),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: ChoiceChip(
+                    label: const Text('PIN + NFC (2FA)'),
+                    selected: cfg.mode == NfcUnlockMode.pinAndTap,
+                    onSelected: (_) async {
+                      await widget.lock.saveVaultNfcConfig(
+                        cfg.copyWith(
+                          mode: NfcUnlockMode.pinAndTap,
+                          pinFallbackDisabled: false,
+                        ),
+                      );
+                      if (mounted) setState(() {});
+                    },
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ChoiceChip(
+                    label: const Text('NFC tap only'),
+                    selected: cfg.mode == NfcUnlockMode.tapOnly,
+                    onSelected: (_) async {
+                      await widget.lock.saveVaultNfcConfig(
+                        cfg.copyWith(mode: NfcUnlockMode.tapOnly),
+                      );
+                      if (mounted) setState(() {});
+                    },
+                  ),
+                ),
+              ],
+            ),
+            if (cfg.mode == NfcUnlockMode.tapOnly) ...[
+              const SizedBox(height: 10),
+              _Toggle(
+                label: 'Disable PIN-only fallback',
+                line: 'Requires NFC key or recovery key to open the vault.',
+                on: cfg.pinFallbackDisabled,
+                onTap: () async {
+                  await widget.lock.saveVaultNfcConfig(
+                    cfg.copyWith(pinFallbackDisabled: !cfg.pinFallbackDisabled),
+                  );
+                  if (mounted) setState(() {});
+                },
+              ),
+            ],
+            const SizedBox(height: 12),
+            if (_status != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text(
+                  _status!,
+                  style: HaloType.sans(size: 13, color: HaloColors.violet),
+                ),
+              ),
+            if (_newRecovery != null) ...[
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: HaloColors.surface2,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SelectableText(
+                      _newRecovery!,
+                      style: HaloType.mono(size: 12, color: HaloColors.text),
+                    ),
+                    const SizedBox(height: 6),
+                    TextButton(
+                      onPressed: () {
+                        Clipboard.setData(ClipboardData(text: _newRecovery!));
+                      },
+                      child: const Text('Copy recovery key'),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+            for (final s in cfg.slots)
+              ListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  s.isRecovery ? Icons.key_outlined : Icons.nfc,
+                  color: HaloColors.violet,
+                ),
+                title: Text(
+                  s.label,
+                  style: HaloType.sans(size: 14, color: HaloColors.text),
+                ),
+                subtitle: Text(
+                  s.isRecovery
+                      ? 'Recovery slot'
+                      : (s.hmacSecret ? 'FIDO2 hmac-secret' : 'FIDO2'),
+                  style: HaloType.sans(size: 12, color: HaloColors.text2),
+                ),
+                trailing: IconButton(
+                  icon: Icon(Icons.delete_outline, color: HaloColors.rose),
+                  onPressed: () async {
+                    final next = cfg.slots.where((x) => x.id != s.id).toList();
+                    await widget.lock.saveVaultNfcConfig(
+                      cfg.copyWith(slots: next),
+                    );
+                    if (mounted) setState(() {});
+                  },
+                ),
+              ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton(
+                    onPressed: _enrolling || !_supported || !_enabled
+                        ? null
+                        : _enrollKey,
+                    child: Text(
+                      _enrolling ? 'Waiting for tap...' : 'Add NFC Key',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _addRecovery,
+                    child: const Text('Add Recovery'),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),

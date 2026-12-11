@@ -26,6 +26,7 @@ import 'l10n/l10n.dart';
 import 'l10n/numbers.dart';
 import 'lock_guard.dart' show LockDropped, lockGuard;
 import 'native_libs.dart';
+import 'nfc_fido.dart';
 import 'notifications.dart';
 import 'pin_key.dart';
 
@@ -33,7 +34,17 @@ import 'pin_key.dart';
 // as decoy, with its key handed to the session
 // unavailable: the phone's pin key did not answer and the pin matched
 // nothing it could check without it. never a miss
-enum PinResult { normal, panic, decoy, vault, invalid, throttled, unavailable }
+// awaitingNfc: vault pin accepted in 2fa mode, waiting for the nfc tap
+enum PinResult {
+  normal,
+  panic,
+  decoy,
+  vault,
+  invalid,
+  throttled,
+  unavailable,
+  awaitingNfc,
+}
 
 // which entry of the table plays which part. fixed, so a pin set in one
 // place can never land on another's entry
@@ -852,6 +863,7 @@ class LockState extends ChangeNotifier {
   static const _kPanicSalt = 'halo.lock.panic_salt';
   static const _kMisses = 'halo.lock.misses';
   static const _kUntil = 'halo.lock.until';
+  static const _kVaultNfc = 'halo.lock.vault_nfc';
   // the security update card: 1 when the table was there before 0.6 moved
   // pins under the pin key, 0 for a table made since. never shown on 0
   static const _kCard = 'halo.lock.card';
@@ -946,7 +958,90 @@ class LockState extends ChangeNotifier {
   bool get inVault => _inVault;
   set inVault(bool v) {
     _inVault = v;
+    if (!v) _openVaultKey = null;
     notifyListeners();
+  }
+
+  VaultNfcConfig _vaultNfc = const VaultNfcConfig();
+  VaultNfcConfig get vaultNfc => _vaultNfc;
+  bool get hasNfcVaultSlots => _vaultNfc.enabled;
+  bool get hasRecoveryVaultSlots => _vaultNfc.recoverySlots.isNotEmpty;
+
+  String? _openVaultKey;
+  String? get openVaultKey => _inVault ? _openVaultKey : null;
+
+  String? _pendingVaultPin;
+  String? _pendingNfcSecret;
+  DateTime? _pendingExpiresAt;
+
+  void _clearPendingNfc() {
+    _pendingVaultPin = null;
+    _pendingNfcSecret = null;
+    _pendingExpiresAt = null;
+  }
+
+  bool get _pendingValid =>
+      _pendingExpiresAt != null && DateTime.now().isBefore(_pendingExpiresAt!);
+
+  Future<void> saveVaultNfcConfig(VaultNfcConfig cfg) async {
+    _vaultNfc = cfg;
+    if (cfg.slots.isEmpty) {
+      await _store.delete(_kVaultNfc);
+    } else {
+      await _store.write(_kVaultNfc, cfg.encode());
+    }
+    notifyListeners();
+  }
+
+  // called silently from LockScreen when an enrolled nfc fido2 key is tapped.
+  Future<bool> unlockWithNfc(NfcFidoEvent ev) async {
+    if (!ev.ok || !_vaultNfc.enabled || !_locked) return false;
+    final secret = ev.secret;
+    if (secret == null || secret.isEmpty) return false;
+    final matching = _vaultNfc.fidoSlots.where(
+      (s) => ev.credentialId == null || s.credentialId == ev.credentialId,
+    );
+    if (_vaultNfc.mode == NfcUnlockMode.tapOnly) {
+      for (final slot in matching) {
+        final key = VaultSlotCrypto.unwrapFidoSlot(slot, secretHex: secret);
+        if (key != null && await _openVaultDirectly(key)) return true;
+      }
+      return false;
+    }
+    // pinAndTap mode: check if the vault pin was already entered within ttl
+    if (_pendingValid && _pendingVaultPin != null) {
+      for (final slot in matching) {
+        final key = VaultSlotCrypto.unwrapFidoSlot(
+          slot,
+          secretHex: secret,
+          pin: _pendingVaultPin,
+        );
+        if (key != null && await _openVaultDirectly(key)) return true;
+      }
+    }
+    _pendingNfcSecret = secret;
+    _pendingExpiresAt = DateTime.now().add(const Duration(seconds: 30));
+    return false;
+  }
+
+  Future<bool> unlockWithRecoveryKey(String recoveryKey) async {
+    if (!_vaultNfc.enabled || !_locked) return false;
+    for (final slot in _vaultNfc.recoverySlots) {
+      final key = VaultSlotCrypto.unwrapRecoverySlot(slot, recoveryKey);
+      if (key != null && await _openVaultDirectly(key)) return true;
+    }
+    return false;
+  }
+
+  Future<bool> _openVaultDirectly(String vaultKey) async {
+    _clearPendingNfc();
+    _counters = const LockCounters();
+    await _store.write(_kState, _counters.encode());
+    final res = await _open(PinResult.vault, vaultKey);
+    if (res != PinResult.vault) return false;
+    _locked = false;
+    notifyListeners();
+    return true;
   }
 
   bool _paused = false;
@@ -1119,6 +1214,7 @@ class LockState extends ChangeNotifier {
       _cardFlag = await _store.read(_kCard);
       _cardDone = await _store.read(_kCardDone) == 'true';
       _setApp = await _store.read(_kSetApp) == 'true';
+      _vaultNfc = VaultNfcConfig.decode(await _store.read(_kVaultNfc));
       await _readFlags();
       _unreadable = false;
     } catch (e) {
@@ -1780,6 +1876,12 @@ class LockState extends ChangeNotifier {
     final boot = await _clock.bootCount();
     var base = _counters.rebased(uptime, boot);
     final held = base.holdLeft(uptime, boot) > 0;
+    if (!held &&
+        _vaultNfc.recoverySlots.isNotEmpty &&
+        pin.trim().length >= 32 &&
+        await unlockWithRecoveryKey(pin)) {
+      return PinResult.vault;
+    }
     _standIn ??= await _engine.newTable(14);
     // what the phone's state asks for, the same whatever is typed
     await _keyReady();
@@ -1798,7 +1900,7 @@ class LockState extends ChangeNotifier {
     final decoy = kind == PinKind.decoy || decoysVault;
 
     var result = PinResult.invalid;
-    final LockCounters next;
+    LockCounters next;
     if (wipe) {
       // someone forced to open the phone can always wipe it, held or not
       result = PinResult.panic;
@@ -1824,6 +1926,37 @@ class LockState extends ChangeNotifier {
       next = base.unanswered(uptime, boot);
     } else {
       next = base.miss(uptime, boot);
+    }
+    // nfc vault policy gate: in tapOnly with fallback disabled, pin alone does
+    // not open the vault; in pinAndTap, hold until nfc tap arrives (or unwrap
+    // immediately if the key was tapped within the last 30s).
+    if (result == PinResult.vault && _vaultNfc.enabled) {
+      if (_vaultNfc.mode == NfcUnlockMode.tapOnly) {
+        if (_vaultNfc.pinFallbackDisabled) {
+          result = PinResult.invalid;
+          next = base.miss(uptime, boot);
+        }
+      } else {
+        String? nfcKey;
+        if (_pendingValid && _pendingNfcSecret != null) {
+          for (final slot in _vaultNfc.fidoSlots) {
+            nfcKey = VaultSlotCrypto.unwrapFidoSlot(
+              slot,
+              secretHex: _pendingNfcSecret!,
+              pin: pin,
+            );
+            if (nfcKey != null) break;
+          }
+        }
+        if (nfcKey == null) {
+          _pendingVaultPin = pin;
+          _pendingNfcSecret = null;
+          _pendingExpiresAt = DateTime.now().add(const Duration(seconds: 30));
+          result = PinResult.awaitingNfc;
+        } else {
+          _clearPendingNfc();
+        }
+      }
     }
     await _store.write(_kState, next.encode());
     _counters = next;
@@ -1898,6 +2031,7 @@ class LockState extends ChangeNotifier {
       try {
         if (vaultKey.isEmpty) throw StateError('no key');
         await onOutcome?.call(result, vaultKey: vaultKey);
+        if (result == PinResult.vault) _openVaultKey = vaultKey;
         return result;
       } catch (e) {
         // the type only: an open error may quote the key
@@ -2734,6 +2868,8 @@ class LockState extends ChangeNotifier {
 
   void lock() {
     if (!_enabled || holding || _paused) return;
+    _openVaultKey = null;
+    _clearPendingNfc();
     if (!_locked) {
       _locked = true;
       // each lock tries the finger afresh
