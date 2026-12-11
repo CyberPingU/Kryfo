@@ -962,6 +962,54 @@ void main() {
     expect(await w.db.query('dev_out'), isEmpty);
   });
 
+  test('phone relays newly accepted own copy to other linked devices only', () async {
+    if (skip()) return;
+    final w = await phone();
+    final six = await testStore();
+    final lib = shim!;
+    final anaId = lib.identityFromPrivate(
+      (await w.db.query(
+            'identities',
+            columns: ['priv'],
+            where: 'id = ?',
+            whereArgs: [kMainIdent],
+            limit: 1,
+          ))
+          .first['priv'] as Uint8List,
+    );
+    await w.ds.ownMine(
+      w.db,
+      kMainIdent,
+      _list(anaId, w.ana.registrationId, 4001, [
+        (
+          dev: 4,
+          key: w.deskStore.identity.public,
+          reg: w.deskStore.registrationId,
+        ),
+        (dev: 6, key: six.identity.public, reg: six.registrationId),
+      ]),
+    );
+    const inner = 'halo/1:{"u":"u-relay","m":"hi"}';
+    await w.recv.receive(
+      w.deskTag(opener: true),
+      await w.seal(_oc('p:bob-quiet-river', inner)),
+    );
+    await w.settle(1);
+    final uid = 'oc:${ownHash(inner)}';
+    final forSix = await w.db.query(
+      'dev_out',
+      where: 'device = 6 AND uid = ?',
+      whereArgs: [uid],
+    );
+    final forFour = await w.db.query(
+      'dev_out',
+      where: 'device = 4 AND uid = ?',
+      whereArgs: [uid],
+    );
+    expect(forSix, hasLength(1));
+    expect(forFour, isEmpty);
+  });
+
   group('the own copy a send makes', () {
     test('a 1:1 message, or my word on one, as sent', () {
       const f = 'halo/1:{"u":"u-1","m":"hi","w":3}';

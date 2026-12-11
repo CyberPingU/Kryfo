@@ -1419,4 +1419,113 @@ void main() {
       );
     }, skip: skip);
   });
+
+  group('H-Kryfo phone relay of own copies', () {
+    test('phone relays accepted oc from one linked PC to others only', () async {
+      linkedDevicesForTest = true;
+      final state = _RelayState();
+      final send = _RelaySend();
+      final apply = _RelayApply();
+      final own = OwnSync(
+        state: state,
+        db: () async => s,
+        send: send,
+        me: (ident) async => (
+          ident: ident,
+          identity: Uint8List(33),
+          device: 1,
+        ),
+        apply: apply,
+      );
+      const inner = 'halo/1:{"u":"u-relay","m":"hi"}';
+      final uid = 'oc:${ownHash(inner)}';
+      final msg = {
+        'u': uid,
+        'oc': {'i': 0, 'c': 'p:bob', 'f': inner},
+      };
+      final fromFour = (id: 4, key: 'k4', reg: 4);
+
+      apply.accept = true;
+      await own.take(
+        (ident: 0, identity: Uint8List(33), device: 1),
+        fromFour,
+        msg,
+      );
+      final relayed = send.sent
+          .where((e) => e.frame.contains('"oc":'))
+          .toList();
+      expect(relayed.map((e) => e.device), [6]);
+
+      send.sent.clear();
+      apply.accept = false;
+      await own.take(
+        (ident: 0, identity: Uint8List(33), device: 1),
+        fromFour,
+        msg,
+      );
+      expect(send.sent.where((e) => e.frame.contains('"oc":')), isEmpty);
+    }, skip: skip);
+  });
+}
+
+class _RelayState implements DeviceState {
+  @override
+  Future<Map<String, dynamic>> call(
+    dynamic db,
+    String op,
+    Map<String, Object?> args,
+  ) async {
+    if (op == 'current') {
+      return {
+        'devices': [
+          {'id': 1, 'key': 'k1', 'reg': 1},
+          {'id': 4, 'key': 'k4', 'reg': 4},
+          {'id': 6, 'key': 'k6', 'reg': 6},
+        ],
+      };
+    }
+    return {};
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class _RelaySend implements DeviceSend {
+  final sent = <({int device, String frame})>[];
+
+  @override
+  Future<void> toOne({
+    required int ident,
+    required String identity,
+    required int device,
+    required String addr,
+    required String pin,
+    required int reg,
+    required String frame,
+    bool own = false,
+    bool receipt = false,
+    bool keep = false,
+    Duration after = Duration.zero,
+  }) async {
+    sent.add((device: device, frame: frame));
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class _RelayApply implements OwnApply {
+  bool accept = true;
+
+  @override
+  Future<bool> copy(
+    int ident,
+    OwnChat chat,
+    String frame, {
+    List<String> notReached = const [],
+  }) async => accept;
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }

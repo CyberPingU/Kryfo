@@ -369,13 +369,30 @@ class OwnSync {
     String frame, {
     List<String> notReached = const [],
     OwnPeer? only,
+  }) => _copyTo(
+    ident,
+    chat,
+    frame,
+    notReached: notReached,
+    only: only,
+  );
+
+  Future<bool> _copyTo(
+    int ident,
+    OwnChat chat,
+    String frame, {
+    List<String> notReached = const [],
+    OwnPeer? only,
+    OwnPeer? except,
   }) async {
     if (!linkedDevicesOn || frame.length > kOwnFrameMost) return false;
     final m = await me(ident);
     if (m == null) return false;
     final to = [
       for (final p in await others(ident))
-        if (only == null || (p.id == only.id && p.key == only.key)) p,
+        if ((only == null || (p.id == only.id && p.key == only.key)) &&
+            (except == null || !(p.id == except.id && p.key == except.key)))
+          p,
     ];
     if (to.isEmpty) return false;
     final oc = {
@@ -556,7 +573,7 @@ class OwnSync {
       }
       if (!f.startsWith(kEnvelopePrefix) || 'oc:${_hash(f)}' != u) return false;
       final n = oc['n'];
-      return apply.copy(
+      final took = await apply.copy(
         m.ident,
         chat,
         f,
@@ -566,6 +583,14 @@ class OwnSync {
               if (x is String && x.length <= 128) x,
         ],
       );
+      // H-Kryfo: phone relays newly accepted own copies from one linked device
+      // to the other linked devices so PCs used at different times stay synced.
+      if (took && m.device == 1 && from.id != 1) {
+        try {
+          await _copyTo(m.ident, chat, f, except: from);
+        } catch (_) {}
+      }
+      return took;
     }
     final of = j['of'];
     if (of is Map && u.startsWith('of:')) {
