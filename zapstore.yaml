@@ -1,6 +1,6 @@
 repository: https://github.com/CyberPingU/Kryfo
 release_source: https://github.com/CyberPingU/Kryfo
-release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+-dreadful$'
+release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+-dreadful(\.[0-9]+)?$'
 match: '.*-arm64-v8a-foss\.apk$'
 
 name: H-Kryfo

@@ -37,7 +37,7 @@ jobs:
           git remote add upstream https://github.com/GnosiWorks/Kryfo.git || true
           git fetch upstream --tags
 
-      - name: Determine upstream version
+      - name: Determine upstream version and downstream revision
         id: target
         run: |
           if [ -n "${{ github.event.inputs.target_tag }}" ]; then
@@ -45,10 +45,33 @@ jobs:
           else
             TAG=$(git tag -l --sort=-v:refname "v*" | grep -E '^v[0-9]+(\.[0-9]+)+$' | head -n1)
           fi
+          RELEASES_JSON=$(curl -s -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/repos/${{ github.repository }}/releases?per_page=100")
+          eval "$(RELEASES_JSON="$RELEASES_JSON" TAG="$TAG" python3 - <<'PY'
+          import json, os, re
+          tag = os.environ["TAG"]
+          raw = json.loads(os.environ.get("RELEASES_JSON") or "[]")
+          pat = re.compile(r"^" + re.escape(tag) + r"-dreadful(?:\.(\d+))?$")
+          max_rev = -1
+          for rel in (raw if isinstance(raw, list) else []):
+              m = pat.match(rel.get("tag_name") or "")
+              if m:
+                  rev = int(m.group(1)) if m.group(1) else 0
+                  if rev > max_rev:
+                      max_rev = rev
+          next_rev = max_rev + 1 if max_rev >= 0 else 1
+          print(f"HAS_RELEASE={'true' if max_rev >= 0 else 'false'}")
+          print(f"REV={next_rev}")
+          PY
+          )"
+          RELEASE_TAG="${TAG}-dreadful.${REV}"
+          ASSET_VER="${TAG}.${REV}"
           echo "tag=$TAG" >> $GITHUB_OUTPUT
-          RELEASE_TAG="${TAG}-dreadful"
+          echo "rev=$REV" >> $GITHUB_OUTPUT
+          echo "has_release=$HAS_RELEASE" >> $GITHUB_OUTPUT
           echo "release_tag=$RELEASE_TAG" >> $GITHUB_OUTPUT
-          echo "Target tag: $TAG -> Release: $RELEASE_TAG"
+          echo "asset_ver=$ASSET_VER" >> $GITHUB_OUTPUT
+          echo "Target tag: $TAG -> Revision: $REV -> Release: $RELEASE_TAG"
 
       - name: Check if release already exists
         id: check_release
@@ -57,15 +80,11 @@ jobs:
             echo "should_build=true" >> $GITHUB_OUTPUT
             exit 0
           fi
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            "https://api.github.com/repos/${{ github.repository }}/releases/tags/${{ steps.target.outputs.release_tag }}")
-          echo "GitHub Releases API returned status $HTTP_STATUS for tag ${{ steps.target.outputs.release_tag }}"
-          if [ "$HTTP_STATUS" = "200" ]; then
-            echo "Release ${{ steps.target.outputs.release_tag }} already exists on ${{ github.repository }}. Skipping build."
+          if [ "${{ steps.target.outputs.has_release }}" = "true" ]; then
+            echo "Release for ${{ steps.target.outputs.tag }} already exists. Skipping scheduled/non-forced build."
             echo "should_build=false" >> $GITHUB_OUTPUT
           else
-            echo "Release ${{ steps.target.outputs.release_tag }} does not exist on ${{ github.repository }}. Proceeding with build."
+            echo "No release yet for ${{ steps.target.outputs.tag }}. Proceeding with build."
             echo "should_build=true" >> $GITHUB_OUTPUT
           fi
 
@@ -98,6 +117,23 @@ jobs:
             echo "Applying $p..."
             git apply "$p"
           done
+
+          echo "Bumping downstream versionName and versionCode (upstream*1000 + rev)..."
+          REV="${{ steps.target.outputs.rev }}"
+          REV="$REV" python3 - <<'PY'
+          import os, pathlib, re
+          rev = int(os.environ["REV"])
+          p = pathlib.Path("mobile/pubspec.yaml")
+          text = p.read_text(encoding="utf-8")
+          m = re.search(r"^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\s*$", text, re.M)
+          if not m:
+              raise SystemExit("Could not parse version in mobile/pubspec.yaml")
+          base_ver, base_code = m.group(1), int(m.group(2))
+          new_code = base_code * 1000 + rev
+          new_line = f"version: {base_ver}-dreadful.{rev}+{new_code}"
+          p.write_text(re.sub(r"^version:.*$", new_line, text, count=1, flags=re.M), encoding="utf-8")
+          print(f"Updated pubspec.yaml -> {new_line}")
+          PY
 
           echo "Configuring package work.dreadful.kryfo..."
           sed -i 's|applicationId = "app.kryfo"|applicationId = "work.dreadful.kryfo"|' \
@@ -171,7 +207,7 @@ jobs:
         if: steps.check_release.outputs.should_build == 'true'
         run: |
           APK_DIR="mobile/build/app/outputs/flutter-apk"
-          TAG="${{ steps.target.outputs.tag }}"
+          TAG="${{ steps.target.outputs.asset_ver }}"
 
           # Copy and rename FOSS split APKs
           for abi in arm64-v8a armeabi-v7a x86_64; do
@@ -214,9 +250,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.target.outputs.release_tag }}
-          name: "Kryfo Dreadful ${{ steps.target.outputs.tag }}"
+          name: "Kryfo Dreadful ${{ steps.target.outputs.asset_ver }}"
           body: |
-            ### Kryfo Dreadful (${{ steps.target.outputs.tag }})
+            ### Kryfo Dreadful (${{ steps.target.outputs.asset_ver }})
 
             Hardened private fork of Kryfo based on upstream `${{ steps.target.outputs.tag }}`.
 
