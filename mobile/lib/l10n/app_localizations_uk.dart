@@ -11797,29 +11797,112 @@ class AppLocalizationsUk extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Обраний GIF $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "Ізольований архів";
 
   @override
-  String get onboardingProtectionLead => "Додатковий окремий простір для спеціальних розмов на цьому пристрої.";
+  String get onboardingProtectionOneTimeTitle => 'Доступно лише під час початкового налаштування';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "Доступно лише під час початкового налаштування";
+  String get onboardingProtectionOneTimeLine => 'Налаштування ізольованого архіву можливе лише на цьому початковому етапі. Якщо натиснути «Ігнорувати», архів не буде налаштовано і він буде недоступний на цьому пристрої.';
 
   @override
-  String get onboardingProtectionOneTimeLine => "Налаштування ізольованого архіву можливе лише на цьому початковому етапі. Якщо натиснути «Ігнорувати», архів не буде налаштовано і він буде недоступний на цьому пристрої.";
+  String get onboardingProtectionDualPinTitle => 'Вторинний PIN-код доступу';
 
   @override
-  String get onboardingProtectionDualPinTitle => "Вторинний PIN-код доступу";
+  String get onboardingProtectionDualPinLine => 'Основний PIN-код відкриває звичайне середовище. Ви можете встановити додатковий другий PIN-код для керування ізольованим архівом.';
 
   @override
-  String get onboardingProtectionDualPinLine => "Основний PIN-код відкриває звичайне середовище. Ви можете встановити додатковий другий PIN-код для керування ізольованим архівом.";
+  String get onboardingAppLockMandatoryLine => 'Блокування застосунку обов\'язкове для захисту ваших чатів на цьому пристрої.';
 
   @override
-  String get onboardingAppLockMandatoryLine => "\u0411\u043b\u043e\u043a\u0443\u0432\u0430\u043d\u043d\u044f \u0437\u0430\u0441\u0442\u043e\u0441\u0443\u043d\u043a\u0443 \u043e\u0431\u043e\u0432'\u044f\u0437\u043a\u043e\u0432\u0435 \u0434\u043b\u044f \u0437\u0430\u0445\u0438\u0441\u0442\u0443 \u0432\u0430\u0448\u0438\u0445 \u0447\u0430\u0442\u0456\u0432 \u043d\u0430 \u0446\u044c\u043e\u043c\u0443 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457.";
+  String get onboardingProtectionSetupVault => 'Налаштувати ізольований архів';
 
   @override
-  String get onboardingProtectionSetupVault => "Налаштувати ізольований архів";
+  String get onboardingProtectionHeadline => 'Ізольований архів';
+
   @override
-  String get onboardingProtectionIgnore => "Ігнорувати";
+  String get onboardingProtectionLead => 'Додатковий окремий простір для спеціальних розмов на цьому пристрої.';
+
+  @override
+  String get onboardingProtectionIgnore => 'Ігнорувати';
+
+  @override
+  String get pinsNfcTitle => 'Hardware key (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'FIDO2 key for opening the vault';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keys',
+      one: '1 key',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Vault NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'NFC hardware not detected.';
+
+  @override
+  String get pinsNfcDisabled => 'Enable NFC in Android settings first.';
+
+  @override
+  String get pinsNfcLead => 'Slots live only inside the vault. The lock screen shows nothing.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'NFC tap only';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Disable PIN-only fallback';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Requires NFC key or recovery key to open the vault.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Enter Vault PIN for 2FA';
+
+  @override
+  String get pinsNfcVaultPinHint => 'Vault PIN';
+
+  @override
+  String get pinsNfcTapNow => 'Tap your NFC FIDO2 key now...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC unavailable';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return 'Enrolled $label';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'Key did not return hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Save this recovery key offline';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Recovery slot';
+
+  @override
+  String get pinsNfcAddKey => 'Add NFC Key';
+
+  @override
+  String get pinsNfcWaitingTap => 'Waiting for tap...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Add Recovery';
 }

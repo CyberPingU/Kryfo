@@ -11668,29 +11668,112 @@ class AppLocalizationsDe extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Lieblings-GIF $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "Isoliertes Archiv";
 
   @override
-  String get onboardingProtectionLead => "Optionaler getrennter Bereich für dedizierte Unterhaltungen auf diesem Gerät.";
+  String get onboardingProtectionOneTimeTitle => 'Nur bei Ersteinrichtung verfügbar';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "Nur bei Ersteinrichtung verfügbar";
+  String get onboardingProtectionOneTimeLine => 'Das Einrichten eines isolierten Archivs ist nur in dieser Anfangsphase möglich. Wenn Sie auf „Ignorieren“ tippen, wird das Archiv nicht konfiguriert und ist auf diesem Gerät nicht zugänglich.';
 
   @override
-  String get onboardingProtectionOneTimeLine => "Das Einrichten eines isolierten Archivs ist nur in dieser Anfangsphase möglich. Wenn Sie auf „Ignorieren“ tippen, wird das Archiv nicht konfiguriert und ist auf diesem Gerät nicht zugänglich.";
+  String get onboardingProtectionDualPinTitle => 'Sekundäre Zugangs-PIN';
 
   @override
-  String get onboardingProtectionDualPinTitle => "Sekundäre Zugangs-PIN";
+  String get onboardingProtectionDualPinLine => 'Ihre Haupt-PIN öffnet die reguläre Umgebung. Sie können eine optionale zweite PIN festlegen, um ein isoliertes Archiv zu verwalten.';
 
   @override
-  String get onboardingProtectionDualPinLine => "Ihre Haupt-PIN öffnet die reguläre Umgebung. Sie können eine optionale zweite PIN festlegen, um ein isoliertes Archiv zu verwalten.";
+  String get onboardingAppLockMandatoryLine => 'Die App-Sperre ist erforderlich, um deine Chats auf diesem Gerät zu schützen.';
 
   @override
-  String get onboardingAppLockMandatoryLine => "Die App-Sperre ist erforderlich, um deine Chats auf diesem Ger\u00e4t zu sch\u00fctzen.";
+  String get onboardingProtectionSetupVault => 'Isoliertes Archiv einrichten';
 
   @override
-  String get onboardingProtectionSetupVault => "Isoliertes Archiv einrichten";
+  String get onboardingProtectionHeadline => 'Isoliertes Archiv';
+
   @override
-  String get onboardingProtectionIgnore => "Ignorieren";
+  String get onboardingProtectionLead => 'Optionaler getrennter Bereich für dedizierte Unterhaltungen auf diesem Gerät.';
+
+  @override
+  String get onboardingProtectionIgnore => 'Ignorieren';
+
+  @override
+  String get pinsNfcTitle => 'Hardware-Schlüssel (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'FIDO2-Schlüssel zum Öffnen des Tresors';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Schlüssel',
+      one: '1 Schlüssel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Tresor NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'Keine NFC-Hardware erkannt.';
+
+  @override
+  String get pinsNfcDisabled => 'Aktiviere zuerst NFC in den Android-Einstellungen.';
+
+  @override
+  String get pinsNfcLead => 'Slots existieren nur im Tresor. Der Sperrbildschirm zeigt nichts.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'Nur NFC-Tap';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Nur-PIN-Fallback deaktivieren';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Erfordert NFC- oder Wiederherstellungsschlüssel zum Öffnen.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Tresor-PIN für 2FA eingeben';
+
+  @override
+  String get pinsNfcVaultPinHint => 'Tresor-PIN';
+
+  @override
+  String get pinsNfcTapNow => 'NFC-FIDO2-Schlüssel jetzt anlegen...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC nicht verfügbar';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return '$label registriert';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Fehler: $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'Schlüssel lieferte kein hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Speichere diesen Wiederherstellungsschlüssel offline';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Wiederherstellungs-Slot';
+
+  @override
+  String get pinsNfcAddKey => 'NFC-Schlüssel hinzufügen';
+
+  @override
+  String get pinsNfcWaitingTap => 'Warte auf Tap...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Wiederherstellung hinzufügen';
 }

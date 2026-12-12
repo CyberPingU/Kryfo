@@ -369,10 +369,10 @@ class _PinsScreenState extends State<PinsScreen> {
                       _ExtraRow(
                         icon: Icons.nfc,
                         tint: HaloColors.violet,
-                        name: 'Hardware key (NFC)',
-                        line: 'FIDO2 key for opening the vault',
+                        name: l10n.pinsNfcTitle,
+                        line: l10n.pinsNfcSubtitle,
                         state: _lock.hasNfcVaultSlots
-                            ? '${_lock.vaultNfc.fidoSlots.length} key'
+                            ? l10n.pinsNfcKeyCount(_lock.vaultNfc.fidoSlots.length)
                             : l10n.commonOff,
                         stateColor: _lock.hasNfcVaultSlots
                             ? HaloColors.violet
@@ -1084,12 +1084,12 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
           autofocus: true,
           keyboardType: TextInputType.number,
           style: HaloType.sans(size: 16, color: HaloColors.text),
-          decoration: const InputDecoration(hintText: 'Vault PIN'),
+          decoration: InputDecoration(hintText: l10n.pinsNfcVaultPinHint),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, c.text),
@@ -1106,7 +1106,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     final cfg = widget.lock.vaultNfc;
     String? pin;
     if (cfg.mode == NfcUnlockMode.pinAndTap) {
-      pin = await _askPin('Enter Vault PIN for 2FA');
+      pin = await _askPin(l10n.pinsNfcAskPinTitle);
       if (pin == null || pin.isEmpty) return;
     }
     final saltHex = cfg.fidoSlots.firstOrNull?.saltHex ??
@@ -1122,7 +1122,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
       if (!ev.ok || ev.credentialId == null || ev.publicKey == null) {
         setState(() {
           _enrolling = false;
-          _status = 'Error: ${ev.error ?? "tap failed"}';
+          _status = l10n.pinsNfcError(ev.error ?? 'tap failed');
         });
         return;
       }
@@ -1130,14 +1130,14 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
       if (secretHex.isEmpty) {
         setState(() {
           _enrolling = false;
-          _status = 'Key did not return hmac-secret';
+          _status = l10n.pinsNfcNoHmacSecret;
         });
         return;
       }
       final nextIndex = cfg.fidoSlots.length + 1;
       final slot = VaultSlotCrypto.wrapFidoSlot(
         id: VaultSlotCrypto.randomHex(8),
-        label: 'NFC Key #$nextIndex',
+        label: 'NFC #$nextIndex',
         credentialId: ev.credentialId!,
         publicKey: ev.publicKey!,
         hmacSecret: ev.hmacSecret,
@@ -1152,7 +1152,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
       if (!mounted) return;
       setState(() {
         _enrolling = false;
-        _status = 'Enrolled ${slot.label}';
+        _status = l10n.pinsNfcEnrolled(slot.label);
       });
     });
 
@@ -1163,7 +1163,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     if (!mounted) return;
     setState(() {
       _enrolling = started;
-      _status = started ? 'Tap your NFC FIDO2 key now...' : 'NFC unavailable';
+      _status = started ? l10n.pinsNfcTapNow : l10n.pinsNfcUnavailable;
     });
   }
 
@@ -1182,7 +1182,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     if (!mounted) return;
     setState(() {
       _newRecovery = recHex;
-      _status = 'Save this recovery key offline';
+      _status = l10n.pinsNfcSaveRecovery;
     });
   }
 
@@ -1203,16 +1203,16 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
             const Center(child: SheetHandle()),
             const SizedBox(height: 14),
             Text(
-              'Vault NFC FIDO2',
+              l10n.pinsNfcSheetTitle,
               style: HaloType.sans(size: 18, color: HaloColors.text),
             ),
             const SizedBox(height: 6),
             Text(
               !_supported
-                  ? 'NFC hardware not detected.'
+                  ? l10n.pinsNfcUnsupported
                   : !_enabled
-                  ? 'Enable NFC in Android settings first.'
-                  : 'Slots live only inside the vault. The lock screen shows nothing.',
+                  ? l10n.pinsNfcDisabled
+                  : l10n.pinsNfcLead,
               style: HaloType.sans(size: 13, color: HaloColors.text2),
             ),
             const SizedBox(height: 16),
@@ -1220,7 +1220,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
               children: [
                 Expanded(
                   child: ChoiceChip(
-                    label: const Text('PIN + NFC (2FA)'),
+                    label: Text(l10n.pinsNfcModePinAndTap),
                     selected: cfg.mode == NfcUnlockMode.pinAndTap,
                     onSelected: (_) async {
                       await widget.lock.saveVaultNfcConfig(
@@ -1236,7 +1236,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: ChoiceChip(
-                    label: const Text('NFC tap only'),
+                    label: Text(l10n.pinsNfcModeTapOnly),
                     selected: cfg.mode == NfcUnlockMode.tapOnly,
                     onSelected: (_) async {
                       await widget.lock.saveVaultNfcConfig(
@@ -1251,8 +1251,8 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
             if (cfg.mode == NfcUnlockMode.tapOnly) ...[
               const SizedBox(height: 10),
               _Toggle(
-                label: 'Disable PIN-only fallback',
-                line: 'Requires NFC key or recovery key to open the vault.',
+                label: l10n.pinsNfcDisablePinFallback,
+                line: l10n.pinsNfcDisablePinFallbackLine,
                 on: cfg.pinFallbackDisabled,
                 onTap: () async {
                   await widget.lock.saveVaultNfcConfig(
@@ -1290,7 +1290,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                       onPressed: () {
                         Clipboard.setData(ClipboardData(text: _newRecovery!));
                       },
-                      child: const Text('Copy recovery key'),
+                      child: Text(l10n.commonCopy),
                     ),
                   ],
                 ),
@@ -1311,7 +1311,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                 ),
                 subtitle: Text(
                   s.isRecovery
-                      ? 'Recovery slot'
+                      ? l10n.pinsNfcRecoverySlot
                       : (s.hmacSecret ? 'FIDO2 hmac-secret' : 'FIDO2'),
                   style: HaloType.sans(size: 12, color: HaloColors.text2),
                 ),
@@ -1335,7 +1335,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                         ? null
                         : _enrollKey,
                     child: Text(
-                      _enrolling ? 'Waiting for tap...' : 'Add NFC Key',
+                      _enrolling ? l10n.pinsNfcWaitingTap : l10n.pinsNfcAddKey,
                     ),
                   ),
                 ),
@@ -1343,7 +1343,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: _addRecovery,
-                    child: const Text('Add Recovery'),
+                    child: Text(l10n.pinsNfcAddRecovery),
                   ),
                 ),
               ],

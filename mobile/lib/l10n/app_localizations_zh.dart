@@ -11598,32 +11598,114 @@ class AppLocalizationsZh extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "隔离归档";
 
   @override
-  String get onboardingProtectionLead => "在此设备上用于专属对话的可选独立空间。";
+  String get onboardingProtectionOneTimeTitle => '仅在初始设置期间可用';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "仅在初始设置期间可用";
+  String get onboardingProtectionOneTimeLine => '隔离归档的设置仅在此初始阶段可用。如果您点击“忽略”，归档将不会被配置，且无法在此设备上访问。';
 
   @override
-  String get onboardingProtectionOneTimeLine => "隔离归档的设置仅在此初始阶段可用。如果您点击“忽略”，归档将不会被配置，且无法在此设备上访问。";
+  String get onboardingProtectionDualPinTitle => '辅助访问 PIN 码';
 
   @override
-  String get onboardingProtectionDualPinTitle => "辅助访问 PIN 码";
+  String get onboardingProtectionDualPinLine => '您的主 PIN 码用于打开日常环境。您可以设置一个可选的第二个 PIN 码来管理隔离归档。';
 
   @override
-  String get onboardingProtectionDualPinLine => "您的主 PIN 码用于打开日常环境。您可以设置一个可选的第二个 PIN 码来管理隔离归档。";
+  String get onboardingAppLockMandatoryLine => '必须设置应用锁以保护此设备上的聊天记录。';
 
   @override
-  String get onboardingAppLockMandatoryLine => "\u5fc5\u987b\u8bbe\u7f6e\u5e94\u7528\u9501\u4ee5\u4fdd\u62a4\u6b64\u8bbe\u5907\u4e0a\u7684\u804a\u5929\u8bb0\u5f55\u3002";
+  String get onboardingProtectionSetupVault => '设置隔离归档';
 
   @override
-  String get onboardingProtectionSetupVault => "设置隔离归档";
+  String get onboardingProtectionHeadline => '隔离归档';
 
   @override
-  String get onboardingProtectionIgnore => "忽略";
+  String get onboardingProtectionLead => '在此设备上用于专属对话的可选独立空间。';
+
+  @override
+  String get onboardingProtectionIgnore => '忽略';
+
+  @override
+  String get pinsNfcTitle => 'Hardware key (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'FIDO2 key for opening the vault';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keys',
+      one: '1 key',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Vault NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'NFC hardware not detected.';
+
+  @override
+  String get pinsNfcDisabled => 'Enable NFC in Android settings first.';
+
+  @override
+  String get pinsNfcLead => 'Slots live only inside the vault. The lock screen shows nothing.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'NFC tap only';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Disable PIN-only fallback';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Requires NFC key or recovery key to open the vault.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Enter Vault PIN for 2FA';
+
+  @override
+  String get pinsNfcVaultPinHint => 'Vault PIN';
+
+  @override
+  String get pinsNfcTapNow => 'Tap your NFC FIDO2 key now...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC unavailable';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return 'Enrolled $label';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'Key did not return hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Save this recovery key offline';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Recovery slot';
+
+  @override
+  String get pinsNfcAddKey => 'Add NFC Key';
+
+  @override
+  String get pinsNfcWaitingTap => 'Waiting for tap...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Add Recovery';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23102,29 +23184,112 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "隔离归档";
 
   @override
-  String get onboardingProtectionLead => "在此设备上用于专属对话的可选独立空间。";
+  String get onboardingProtectionOneTimeTitle => '僅在初始設定期間可用';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "仅在初始设置期间可用";
+  String get onboardingProtectionOneTimeLine => '隔離封存的設定僅在此初始階段可用。如果您點選「忽略」，封存將不會被設定，且無法在此裝置上存取。';
 
   @override
-  String get onboardingProtectionOneTimeLine => "隔离归档的设置仅在此初始阶段可用。如果您点击“忽略”，归档将不会被配置，且无法在此设备上访问。";
+  String get onboardingProtectionDualPinTitle => '次要存取 PIN 碼';
 
   @override
-  String get onboardingProtectionDualPinTitle => "辅助访问 PIN 码";
+  String get onboardingProtectionDualPinLine => '您的主要 PIN 碼用於開啟日常環境。您可以設定可選的第二個 PIN 碼來管理隔離封存。';
 
   @override
-  String get onboardingProtectionDualPinLine => "您的主 PIN 码用于打开日常环境。您可以设置一个可选的第二个 PIN 码来管理隔离归档。";
+  String get onboardingAppLockMandatoryLine => '必須設定應用程式鎖定以保護此裝置上的聊天記錄。';
 
   @override
-  String get onboardingAppLockMandatoryLine => "\u5fc5\u9808\u8a2d\u5b9a\u61c9\u7528\u7a0b\u5f0f\u9396\u5b9a\u4ee5\u4fdd\u8b77\u6b64\u88dd\u7f6e\u4e0a\u7684\u804a\u5929\u8a18\u9304\u3002";
+  String get onboardingProtectionSetupVault => '設定隔離封存';
 
   @override
-  String get onboardingProtectionSetupVault => "设置隔离归档";
+  String get onboardingProtectionHeadline => '隔離封存';
+
   @override
-  String get onboardingProtectionIgnore => "忽略";
+  String get onboardingProtectionLead => '在此裝置上用於專屬對話的可選獨立空間。';
+
+  @override
+  String get onboardingProtectionIgnore => '忽略';
+
+  @override
+  String get pinsNfcTitle => 'Hardware key (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'FIDO2 key for opening the vault';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keys',
+      one: '1 key',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Vault NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'NFC hardware not detected.';
+
+  @override
+  String get pinsNfcDisabled => 'Enable NFC in Android settings first.';
+
+  @override
+  String get pinsNfcLead => 'Slots live only inside the vault. The lock screen shows nothing.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'NFC tap only';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Disable PIN-only fallback';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Requires NFC key or recovery key to open the vault.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Enter Vault PIN for 2FA';
+
+  @override
+  String get pinsNfcVaultPinHint => 'Vault PIN';
+
+  @override
+  String get pinsNfcTapNow => 'Tap your NFC FIDO2 key now...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC unavailable';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return 'Enrolled $label';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'Key did not return hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Save this recovery key offline';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Recovery slot';
+
+  @override
+  String get pinsNfcAddKey => 'Add NFC Key';
+
+  @override
+  String get pinsNfcWaitingTap => 'Waiting for tap...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Add Recovery';
 }

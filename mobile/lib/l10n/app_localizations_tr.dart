@@ -11654,29 +11654,112 @@ class AppLocalizationsTr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Favori GIF $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "Yalıtılmış arşiv";
 
   @override
-  String get onboardingProtectionLead => "Bu cihazdaki özel konuşmalar için isteğe bağlı ayrı alan.";
+  String get onboardingProtectionOneTimeTitle => 'Yalnızca ilk kurulum sırasında kullanılabilir';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "Yalnızca ilk kurulum sırasında kullanılabilir";
+  String get onboardingProtectionOneTimeLine => 'Yalıtılmış bir arşiv kurulumu yalnızca bu ilk aşamada mümkündür. \"Yoksay\" seçeneğine dokunursanız arşiv yapılandırılmayacak ve bu cihazda erişilemeyecektir.';
 
   @override
-  String get onboardingProtectionOneTimeLine => "Yalıtılmış bir arşiv kurulumu yalnızca bu ilk aşamada mümkündür. \"Yoksay\" seçeneğine dokunursanız arşiv yapılandırılmayacak ve bu cihazda erişilemeyecektir.";
+  String get onboardingProtectionDualPinTitle => 'İkincil erişim PIN\'i';
 
   @override
-  String get onboardingProtectionDualPinTitle => "İkincil erişim PIN'i";
+  String get onboardingProtectionDualPinLine => 'Ana PIN\'iniz standart ortamı açar. Yalıtılmış bir arşivi yönetmek için isteğe bağlı ikinci bir PIN belirleyebilirsiniz.';
 
   @override
-  String get onboardingProtectionDualPinLine => "Ana PIN'iniz standart ortamı açar. Yalıtılmış bir arşivi yönetmek için isteğe bağlı ikinci bir PIN belirleyebilirsiniz.";
+  String get onboardingAppLockMandatoryLine => 'Bu cihazdaki sohbetlerinizi korumak için uygulama kilidi zorunludur.';
 
   @override
-  String get onboardingAppLockMandatoryLine => "Bu cihazdaki sohbetlerinizi korumak i\u00e7in uygulama kilidi zorunludur.";
+  String get onboardingProtectionSetupVault => 'Yalıtılmış arşiv oluştur';
 
   @override
-  String get onboardingProtectionSetupVault => "Yalıtılmış arşiv oluştur";
+  String get onboardingProtectionHeadline => 'Yalıtılmış arşiv';
+
   @override
-  String get onboardingProtectionIgnore => "Yoksay";
+  String get onboardingProtectionLead => 'Bu cihazdaki özel konuşmalar için isteğe bağlı ayrı alan.';
+
+  @override
+  String get onboardingProtectionIgnore => 'Yoksay';
+
+  @override
+  String get pinsNfcTitle => 'Hardware key (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'FIDO2 key for opening the vault';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keys',
+      one: '1 key',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Vault NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'NFC hardware not detected.';
+
+  @override
+  String get pinsNfcDisabled => 'Enable NFC in Android settings first.';
+
+  @override
+  String get pinsNfcLead => 'Slots live only inside the vault. The lock screen shows nothing.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'NFC tap only';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Disable PIN-only fallback';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Requires NFC key or recovery key to open the vault.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Enter Vault PIN for 2FA';
+
+  @override
+  String get pinsNfcVaultPinHint => 'Vault PIN';
+
+  @override
+  String get pinsNfcTapNow => 'Tap your NFC FIDO2 key now...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC unavailable';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return 'Enrolled $label';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'Key did not return hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Save this recovery key offline';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Recovery slot';
+
+  @override
+  String get pinsNfcAddKey => 'Add NFC Key';
+
+  @override
+  String get pinsNfcWaitingTap => 'Waiting for tap...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Add Recovery';
 }

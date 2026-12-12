@@ -7515,7 +7515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinsHiddenChats => 'Hidden chats';
 
   @override
-  String get pinsHiddenLine => 'Chosen chats stay out of sight until you enter your hidden chats PIN: not in the list, not in search, no notifications.';
+  String get pinsHiddenLine => 'Conversations in the isolated archive remain out of sight until its PIN is entered: not in chat lists, search, or notifications.';
 
   @override
   String get pinsSetUp => 'Set up';
@@ -11663,29 +11663,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Favourite GIF $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "Isolated archive";
 
   @override
-  String get onboardingProtectionLead => "Optional separated space for dedicated conversations on this device.";
+  String get onboardingProtectionOneTimeTitle => 'Available during initial setup only';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "Available during initial setup only";
+  String get onboardingProtectionOneTimeLine => 'Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.';
 
   @override
-  String get onboardingProtectionOneTimeLine => "Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.";
+  String get onboardingProtectionDualPinTitle => 'Secondary access PIN';
 
   @override
-  String get onboardingProtectionDualPinTitle => "Secondary access PIN";
+  String get onboardingProtectionDualPinLine => 'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.';
 
   @override
-  String get onboardingProtectionDualPinLine => "Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.";
+  String get onboardingAppLockMandatoryLine => 'An app lock is required to protect your chats on this device.';
 
   @override
-  String get onboardingAppLockMandatoryLine => "An app lock is required to protect your chats on this device.";
+  String get onboardingProtectionSetupVault => 'Set up isolated archive';
 
   @override
-  String get onboardingProtectionSetupVault => "Set up isolated archive";
+  String get onboardingProtectionHeadline => 'Isolated archive';
+
   @override
-  String get onboardingProtectionIgnore => "Ignore";
+  String get onboardingProtectionLead => 'Optional separated space for dedicated conversations on this device.';
+
+  @override
+  String get onboardingProtectionIgnore => 'Ignore';
+
+  @override
+  String get pinsNfcTitle => 'Hardware key (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'FIDO2 key for opening the vault';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keys',
+      one: '1 key',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Vault NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'NFC hardware not detected.';
+
+  @override
+  String get pinsNfcDisabled => 'Enable NFC in Android settings first.';
+
+  @override
+  String get pinsNfcLead => 'Slots live only inside the vault. The lock screen shows nothing.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'NFC tap only';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Disable PIN-only fallback';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Requires NFC key or recovery key to open the vault.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Enter Vault PIN for 2FA';
+
+  @override
+  String get pinsNfcVaultPinHint => 'Vault PIN';
+
+  @override
+  String get pinsNfcTapNow => 'Tap your NFC FIDO2 key now...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC unavailable';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return 'Enrolled $label';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'Key did not return hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Save this recovery key offline';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Recovery slot';
+
+  @override
+  String get pinsNfcAddKey => 'Add NFC Key';
+
+  @override
+  String get pinsNfcWaitingTap => 'Waiting for tap...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Add Recovery';
 }

@@ -8761,7 +8761,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'The chat with Marios. You can write anonymously.'**
+  /// **'The chat with CyberPingU. You can write anonymously.'**
   String get settingsReportInKryfoSub;
 
   /// screens/settings_screen.dart
@@ -12979,7 +12979,7 @@ abstract class AppLocalizations {
   /// App lock, Advanced protection: the hidden chats row, its line
   ///
   /// In en, this message translates to:
-  /// **'Chosen chats stay out of sight until you enter your hidden chats PIN: not in the list, not in search, no notifications.'**
+  /// **'Conversations in the isolated archive remain out of sight until its PIN is entered: not in chat lists, search, or notifications.'**
   String get pinsHiddenLine;
 
   /// App lock, Advanced protection: the hidden chats row, its state outside the hidden chats (always the same)
@@ -13267,25 +13267,25 @@ abstract class AppLocalizations {
   /// a scanned or pasted card with the developer's three words and another key (app/links.dart, handleHaloUriAdded). "Marios" stays in Latin letters
   ///
   /// In en, this message translates to:
-  /// **'This link says it is Marios, but its key does not match. It was not added.'**
+  /// **'This link says it is CyberPingU, but its key does not match. It was not added.'**
   String get devLinkMismatch;
 
   /// screens/search_screen.dart: the developer's name. Latin letters in every language
   ///
   /// In en, this message translates to:
-  /// **'Marios'**
+  /// **'CyberPingU'**
   String get devName;
 
   /// screens/home_screen.dart, screens/archived_screen.dart, screens/search_screen.dart, screens/dev_about_sheet.dart: the developer chat's title on home, in search and on its sheet: his name, then what he did. Marios stays in Latin letters, the middle dot keeps its spaces
   ///
   /// In en, this message translates to:
-  /// **'Marios · built Kryfo'**
+  /// **'CyberPingU · built Kryfo'**
   String get devRowTitle;
 
   /// screens/home_screen.dart, screens/archived_screen.dart: the first line of the developer chat, in his words. also the row's preview until a message says more
   ///
   /// In en, this message translates to:
-  /// **'Hi, I\'m Marios, I build Kryfo. Tell me anything: bugs, ideas, questions. I read everything.'**
+  /// **'Hi, I\'m CyberPingU, I build Kryfo. Tell me anything: bugs, ideas, questions. I read everything.'**
   String get devWelcome;
 
   /// screens/dev_about_sheet.dart, screens/search_screen.dart, widgets/dev_avatar.dart: under the developer chat's title: his key is built into the app. not the pin that keeps a chat at the top
@@ -13303,7 +13303,7 @@ abstract class AppLocalizations {
   /// screens/dev_about_sheet.dart: the developer chat's sheet: why nobody else can write as him
   ///
   /// In en, this message translates to:
-  /// **'Marios\'s key is built into Kryfo. Every message from him is checked against it, so nobody else can write as him.'**
+  /// **'CyberPingU\'s key is built into Kryfo. Every message from him is checked against it, so nobody else can write as him.'**
   String get devAboutLine;
 
   /// screens/dev_about_sheet.dart: over the developer's key on his sheet, printed as sixteen groups of four
@@ -13327,19 +13327,19 @@ abstract class AppLocalizations {
   /// screens/dev_about_sheet.dart: asked before the developer chat is deleted, when what was sent there is taken back from his phone too. Marios stays in Latin letters
   ///
   /// In en, this message translates to:
-  /// **'Every message goes, and the chat will not come back. What you sent is taken back from Marios\'s phone too.'**
+  /// **'Every message goes, and the chat will not come back. What you sent is taken back from CyberPingU\'s phone too.'**
   String get devDeleteLineBack;
 
   /// screens/dev_about_sheet.dart: asked before a developer chat started anonymously is deleted, when what was sent there is taken back from his phone too. Marios stays in Latin letters
   ///
   /// In en, this message translates to:
-  /// **'Every message and the name made for this chat go, and the chat will not come back. What you sent is taken back from Marios\'s phone too.'**
+  /// **'Every message and the name made for this chat go, and the chat will not come back. What you sent is taken back from CyberPingU\'s phone too.'**
   String get devDeleteLineAnonBack;
 
   /// screens/dev_about_sheet.dart: a toast after the developer chat was deleted, when some of what was sent could not be taken back from his phone in time. Marios stays in Latin letters
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} message could not be taken back from Marios\'s phone} other{{count} messages could not be taken back from Marios\'s phone}}'**
+  /// **'{count, plural, one{{count} message could not be taken back from CyberPingU\'s phone} other{{count} messages could not be taken back from CyberPingU\'s phone}}'**
   String devDeleteNotTakenBack(int count);
 
   /// screens/dev_about_sheet.dart: a toast when deleting the developer chat failed and it is kept
@@ -13387,7 +13387,7 @@ abstract class AppLocalizations {
   /// screens/support_screen.dart: under No one has written yet. Only the developer's own phone shows it, in English.
   ///
   /// In en, this message translates to:
-  /// **'Chats people start from the Marios row land here, not in requests.'**
+  /// **'Chats people start from the CyberPingU row land here, not in requests.'**
   String get supportEmptyLine;
 
   /// screens/support_screen.dart: a swipe and a menu row: puts a chat away. Only the developer's own phone shows it, in English.
@@ -13441,7 +13441,7 @@ abstract class AppLocalizations {
   /// notifications.dart: the channel's line in android's settings. Only the developer's own phone shows it, in English.
   ///
   /// In en, this message translates to:
-  /// **'Chats people start from the Marios row'**
+  /// **'Chats people start from the CyberPingU row'**
   String get supportChannelLine;
 
   /// screens/settings_screen.dart: under Reset my invite link, which is off on the developer's own phone. Only the developer's own phone shows it, in English.
@@ -13519,7 +13519,7 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: opens the chat with the developer, and brings it back after a delete
   ///
   /// In en, this message translates to:
-  /// **'Write to Marios'**
+  /// **'Write to CyberPingU'**
   String get settingsWriteToMarios;
 
   /// screens/settings_screen.dart: under Write to Marios
@@ -13531,7 +13531,7 @@ abstract class AppLocalizations {
   /// screens/seen_screen.dart: a row of the table: the chat with the developer
   ///
   /// In en, this message translates to:
-  /// **'The Marios chat'**
+  /// **'The CyberPingU chat'**
   String get seenDevChat;
 
   /// screens/seen_screen.dart: a table cell, two short lines at most: he sees something only once you write
@@ -13567,7 +13567,7 @@ abstract class AppLocalizations {
   /// widgets/dev_note.dart: the sheet Who sees what, writing with the three words
   ///
   /// In en, this message translates to:
-  /// **'With your three words, it is a chat like any other: Marios can write back, and your face and supporter badge stay with you.'**
+  /// **'With your three words, it is a chat like any other: CyberPingU can write back, and your face and supporter badge stay with you.'**
   String get devWhoWords;
 
   /// widgets/dev_note.dart: the sheet Who sees what, writing anonymously
@@ -13603,25 +13603,25 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart, dev chat: the card of Marios this app has built in is from before Kryfo 0.6 and has no post-quantum key, so no new chat with him can start; a later app has his new card. calm, not an error
   ///
   /// In en, this message translates to:
-  /// **'Update Kryfo to message Marios.'**
+  /// **'Update Kryfo to message CyberPingU.'**
   String get devUpdateToWrite;
 
   /// screens/chat_screen.dart: above the composer of the developer chat when his pinned key did not check out
   ///
   /// In en, this message translates to:
-  /// **'Could not check Marios\'s key. Nothing was sent.'**
+  /// **'Could not check CyberPingU\'s key. Nothing was sent.'**
   String get devKeyCheckFailed;
 
   /// screens/chat_screen.dart: in place of the composer of the developer chat once the messages allowed before he answers are sent
   ///
   /// In en, this message translates to:
-  /// **'Marios will read these. You can write more once he replies.'**
+  /// **'CyberPingU will read these. You can write more once he replies.'**
   String get devLockLine;
 
   /// screens/chat_screen.dart: a quiet line at the top of the developer chat once a newer key of his is built into the app
   ///
   /// In en, this message translates to:
-  /// **'Marios has a new key'**
+  /// **'CyberPingU has a new key'**
   String get devNewKey;
 
   /// screens/chat_screen.dart, screens/dev_about_sheet.dart: the button under the line of an anonymous developer chat that can only be read, and the yes of the sheet it opens: that chat goes and a fresh one opens. later also for a chat on a key he has replaced
@@ -13825,7 +13825,7 @@ abstract class AppLocalizations {
   /// app/links.dart: the developer's card opened after his chat was deleted; only the settings row starts a new one
   ///
   /// In en, this message translates to:
-  /// **'You deleted the chat with Marios. To start a new one, tap Write to Marios in Settings.'**
+  /// **'You deleted the chat with CyberPingU. To start a new one, tap Write to CyberPingU in Settings.'**
   String get devLinkGone;
 
   /// lock_state.dart: the pad is held past a minute and a half; left is minutes:seconds or hours:minutes:seconds
@@ -20023,7 +20023,7 @@ abstract class AppLocalizations {
   /// screens/conn_check_sheet.dart: opens the chat with the developer with the report in the composer, for the person to send. Marios stays in Latin letters
   ///
   /// In en, this message translates to:
-  /// **'Send to Marios'**
+  /// **'Send to CyberPingU'**
   String get connCheckSend;
 
   /// settings, about: opens the chat with the developer with a short template to tell why the person uses Kryfo
@@ -20158,23 +20158,197 @@ abstract class AppLocalizations {
   /// **'Favourite GIF {number}'**
   String gifFavTileA11y(String number);
 
-  String get onboardingProtectionHeadline;
-
-  String get onboardingProtectionLead;
-
+  /// screens/onboarding_screen.dart: onboardingProtectionOneTimeTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Available during initial setup only'**
   String get onboardingProtectionOneTimeTitle;
 
+  /// screens/onboarding_screen.dart: onboardingProtectionOneTimeLine
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up an isolated archive is only available during this initial phase. If you tap \"Ignore\", the archive will not be configured and cannot be accessed on this device.'**
   String get onboardingProtectionOneTimeLine;
 
+  /// screens/onboarding_screen.dart: onboardingProtectionDualPinTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary access PIN'**
   String get onboardingProtectionDualPinTitle;
 
+  /// screens/onboarding_screen.dart: onboardingProtectionDualPinLine
+  ///
+  /// In en, this message translates to:
+  /// **'Your main PIN opens the everyday environment. You can set an optional second PIN to manage an isolated archive.'**
   String get onboardingProtectionDualPinLine;
 
+  /// No description provided for @onboardingAppLockMandatoryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'An app lock is required to protect your chats on this device.'**
   String get onboardingAppLockMandatoryLine;
 
+  /// screens/onboarding_screen.dart: onboardingProtectionSetupVault
+  ///
+  /// In en, this message translates to:
+  /// **'Set up isolated archive'**
   String get onboardingProtectionSetupVault;
 
+  /// screens/onboarding_screen.dart: onboardingProtectionHeadline
+  ///
+  /// In en, this message translates to:
+  /// **'Isolated archive'**
+  String get onboardingProtectionHeadline;
+
+  /// screens/onboarding_screen.dart: onboardingProtectionLead
+  ///
+  /// In en, this message translates to:
+  /// **'Optional separated space for dedicated conversations on this device.'**
+  String get onboardingProtectionLead;
+
+  /// screens/onboarding_screen.dart: onboardingProtectionIgnore
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore'**
   String get onboardingProtectionIgnore;
+
+  /// No description provided for @pinsNfcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware key (NFC)'**
+  String get pinsNfcTitle;
+
+  /// No description provided for @pinsNfcSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FIDO2 key for opening the vault'**
+  String get pinsNfcSubtitle;
+
+  /// No description provided for @pinsNfcKeyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 key} other{{count} keys}}'**
+  String pinsNfcKeyCount(num count);
+
+  /// No description provided for @pinsNfcSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault NFC FIDO2'**
+  String get pinsNfcSheetTitle;
+
+  /// No description provided for @pinsNfcUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC hardware not detected.'**
+  String get pinsNfcUnsupported;
+
+  /// No description provided for @pinsNfcDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable NFC in Android settings first.'**
+  String get pinsNfcDisabled;
+
+  /// No description provided for @pinsNfcLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Slots live only inside the vault. The lock screen shows nothing.'**
+  String get pinsNfcLead;
+
+  /// No description provided for @pinsNfcModePinAndTap.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN + NFC (2FA)'**
+  String get pinsNfcModePinAndTap;
+
+  /// No description provided for @pinsNfcModeTapOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC tap only'**
+  String get pinsNfcModeTapOnly;
+
+  /// No description provided for @pinsNfcDisablePinFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable PIN-only fallback'**
+  String get pinsNfcDisablePinFallback;
+
+  /// No description provided for @pinsNfcDisablePinFallbackLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires NFC key or recovery key to open the vault.'**
+  String get pinsNfcDisablePinFallbackLine;
+
+  /// No description provided for @pinsNfcAskPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Vault PIN for 2FA'**
+  String get pinsNfcAskPinTitle;
+
+  /// No description provided for @pinsNfcVaultPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault PIN'**
+  String get pinsNfcVaultPinHint;
+
+  /// No description provided for @pinsNfcTapNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your NFC FIDO2 key now...'**
+  String get pinsNfcTapNow;
+
+  /// No description provided for @pinsNfcUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC unavailable'**
+  String get pinsNfcUnavailable;
+
+  /// No description provided for @pinsNfcEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled {label}'**
+  String pinsNfcEnrolled(Object label);
+
+  /// No description provided for @pinsNfcError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String pinsNfcError(Object error);
+
+  /// No description provided for @pinsNfcNoHmacSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Key did not return hmac-secret'**
+  String get pinsNfcNoHmacSecret;
+
+  /// No description provided for @pinsNfcSaveRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this recovery key offline'**
+  String get pinsNfcSaveRecovery;
+
+  /// No description provided for @pinsNfcRecoverySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery slot'**
+  String get pinsNfcRecoverySlot;
+
+  /// No description provided for @pinsNfcAddKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add NFC Key'**
+  String get pinsNfcAddKey;
+
+  /// No description provided for @pinsNfcWaitingTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for tap...'**
+  String get pinsNfcWaitingTap;
+
+  /// No description provided for @pinsNfcAddRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Recovery'**
+  String get pinsNfcAddRecovery;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

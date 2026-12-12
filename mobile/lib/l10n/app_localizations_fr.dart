@@ -11668,29 +11668,112 @@ class AppLocalizationsFr extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favori $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "Archive isolée";
 
   @override
-  String get onboardingProtectionLead => "Espace facultatif séparé pour les conversations dédiées sur cet appareil.";
+  String get onboardingProtectionOneTimeTitle => 'Disponible uniquement lors de la configuration initiale';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "Disponible uniquement lors de la configuration initiale";
+  String get onboardingProtectionOneTimeLine => 'La configuration d\'une archive isolée n\'est possible que lors de cette phase initiale. Si vous appuyez sur « Ignorer », l\'archive ne sera pas configurée et ne sera pas accessible sur cet appareil.';
 
   @override
-  String get onboardingProtectionOneTimeLine => "La configuration d'une archive isolée n'est possible que lors de cette phase initiale. Si vous appuyez sur « Ignorer », l'archive ne sera pas configurée et ne sera pas accessible sur cet appareil.";
+  String get onboardingProtectionDualPinTitle => 'Code PIN d\'accès secondaire';
 
   @override
-  String get onboardingProtectionDualPinTitle => "Code PIN d'accès secondaire";
+  String get onboardingProtectionDualPinLine => 'Votre code PIN principal ouvre l\'environnement habituel. Vous pouvez définir un deuxième code PIN facultatif pour gérer une archive isolée.';
 
   @override
-  String get onboardingProtectionDualPinLine => "Votre code PIN principal ouvre l'environnement habituel. Vous pouvez définir un deuxième code PIN facultatif pour gérer une archive isolée.";
+  String get onboardingAppLockMandatoryLine => 'Le verrouillage de l\'application est obligatoire pour protéger vos échanges sur cet appareil.';
 
   @override
-  String get onboardingAppLockMandatoryLine => "Le verrouillage de l'application est obligatoire pour prot\u00e9ger vos \u00e9changes sur cet appareil.";
+  String get onboardingProtectionSetupVault => 'Configurer une archive isolée';
 
   @override
-  String get onboardingProtectionSetupVault => "Configurer une archive isolée";
+  String get onboardingProtectionHeadline => 'Archive isolée';
+
   @override
-  String get onboardingProtectionIgnore => "Ignorer";
+  String get onboardingProtectionLead => 'Espace facultatif séparé pour les conversations dédiées sur cet appareil.';
+
+  @override
+  String get onboardingProtectionIgnore => 'Ignorer';
+
+  @override
+  String get pinsNfcTitle => 'Clé matérielle (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'Clé FIDO2 pour ouvrir le coffre';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clés',
+      one: '1 clé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Coffre NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'Matériel NFC non détecté.';
+
+  @override
+  String get pinsNfcDisabled => 'Activez d\'abord le NFC dans les paramètres Android.';
+
+  @override
+  String get pinsNfcLead => 'Les emplacements n\'existent que dans le coffre. L\'écran de verrouillage n\'affiche rien.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'NFC uniquement';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Désactiver le secours par PIN seul';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Exige une clé NFC ou de récupération pour ouvrir le coffre.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Entrez le PIN du coffre pour la 2FA';
+
+  @override
+  String get pinsNfcVaultPinHint => 'PIN du coffre';
+
+  @override
+  String get pinsNfcTapNow => 'Approchez votre clé NFC FIDO2...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC indisponible';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return '$label enregistrée';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Erreur : $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'La clé n\'a pas renvoyé hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Enregistrez cette clé de récupération hors ligne';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Emplacement de récupération';
+
+  @override
+  String get pinsNfcAddKey => 'Ajouter une clé NFC';
+
+  @override
+  String get pinsNfcWaitingTap => 'En attente du contact...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Ajouter récupération';
 }

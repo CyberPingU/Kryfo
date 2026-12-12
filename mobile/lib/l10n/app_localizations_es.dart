@@ -11669,29 +11669,112 @@ class AppLocalizationsEs extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF favorito $number';
   }
-  @override
-  String get onboardingProtectionHeadline => "Archivo aislado";
 
   @override
-  String get onboardingProtectionLead => "Espacio opcional separado para conversaciones dedicadas en este dispositivo.";
+  String get onboardingProtectionOneTimeTitle => 'Disponible solo durante la configuración inicial';
 
   @override
-  String get onboardingProtectionOneTimeTitle => "Disponible solo durante la configuración inicial";
+  String get onboardingProtectionOneTimeLine => 'La configuración de un archivo aislado solo está disponible en esta fase inicial. Si tocas «Ignorar», el archivo no se configurará y no estará accesible en este dispositivo.';
 
   @override
-  String get onboardingProtectionOneTimeLine => "La configuración de un archivo aislado solo está disponible en esta fase inicial. Si tocas «Ignorar», el archivo no se configurará y no estará accesible en este dispositivo.";
+  String get onboardingProtectionDualPinTitle => 'PIN de acceso secundario';
 
   @override
-  String get onboardingProtectionDualPinTitle => "PIN de acceso secundario";
+  String get onboardingProtectionDualPinLine => 'Tu PIN principal abre el entorno habitual. Puedes configurar un segundo PIN opcional para gestionar un archivo aislado.';
 
   @override
-  String get onboardingProtectionDualPinLine => "Tu PIN principal abre el entorno habitual. Puedes configurar un segundo PIN opcional para gestionar un archivo aislado.";
+  String get onboardingAppLockMandatoryLine => 'El bloqueo de la app es obligatorio para proteger tus chats en este dispositivo.';
 
   @override
-  String get onboardingAppLockMandatoryLine => "El bloqueo de la app es obligatorio para proteger tus chats en este dispositivo.";
+  String get onboardingProtectionSetupVault => 'Configurar archivo aislado';
 
   @override
-  String get onboardingProtectionSetupVault => "Configurar archivo aislado";
+  String get onboardingProtectionHeadline => 'Archivo aislado';
+
   @override
-  String get onboardingProtectionIgnore => "Ignorar";
+  String get onboardingProtectionLead => 'Espacio opcional separado para conversaciones dedicadas en este dispositivo.';
+
+  @override
+  String get onboardingProtectionIgnore => 'Ignorar';
+
+  @override
+  String get pinsNfcTitle => 'Llave de hardware (NFC)';
+
+  @override
+  String get pinsNfcSubtitle => 'Llave FIDO2 para abrir la bóveda';
+
+  @override
+  String pinsNfcKeyCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count llaves',
+      one: '1 llave',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pinsNfcSheetTitle => 'Bóveda NFC FIDO2';
+
+  @override
+  String get pinsNfcUnsupported => 'Hardware NFC no detectado.';
+
+  @override
+  String get pinsNfcDisabled => 'Activa primero el NFC en los ajustes de Android.';
+
+  @override
+  String get pinsNfcLead => 'Los espacios solo existen dentro de la bóveda. La pantalla de bloqueo no muestra nada.';
+
+  @override
+  String get pinsNfcModePinAndTap => 'PIN + NFC (2FA)';
+
+  @override
+  String get pinsNfcModeTapOnly => 'Solo toque NFC';
+
+  @override
+  String get pinsNfcDisablePinFallback => 'Desactivar respaldo con solo PIN';
+
+  @override
+  String get pinsNfcDisablePinFallbackLine => 'Requiere llave NFC o clave de recuperación para abrir la bóveda.';
+
+  @override
+  String get pinsNfcAskPinTitle => 'Introduce el PIN de la bóveda para 2FA';
+
+  @override
+  String get pinsNfcVaultPinHint => 'PIN de la bóveda';
+
+  @override
+  String get pinsNfcTapNow => 'Acerca ahora tu llave NFC FIDO2...';
+
+  @override
+  String get pinsNfcUnavailable => 'NFC no disponible';
+
+  @override
+  String pinsNfcEnrolled(Object label) {
+    return 'Registrada $label';
+  }
+
+  @override
+  String pinsNfcError(Object error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get pinsNfcNoHmacSecret => 'La llave no devolvió hmac-secret';
+
+  @override
+  String get pinsNfcSaveRecovery => 'Guarda esta clave de recuperación sin conexión';
+
+  @override
+  String get pinsNfcRecoverySlot => 'Espacio de recuperación';
+
+  @override
+  String get pinsNfcAddKey => 'Añadir llave NFC';
+
+  @override
+  String get pinsNfcWaitingTap => 'Esperando toque...';
+
+  @override
+  String get pinsNfcAddRecovery => 'Añadir recuperación';
 }
