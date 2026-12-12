@@ -12,7 +12,8 @@ description: |
   - completely anonymous routing via an embedded Tor onion daemon (with support for WebTunnel and obfs4 bridges);
   - post-quantum end-to-end encryption based on PQXDH and Double Ratchet;
   - locally generated three-word identifier, requiring no phone number, email address, or central account;
-  - isolated archive (vault) with a dedicated PIN and automated uniform vault sealing for plausible deniability;
+  - isolated archive (vault) with a dedicated PIN, automated uniform vault sealing for plausible deniability, and optional NFC FIDO2 hardware key / recovery slots (2FA or tap-only, silent lock-screen reader, fixed-size dummy storage init);
+  - phone-relayed multi-device sync: the primary phone relays accepted outgoing copies between linked desktop clients even when PCs are used at different times;
   - asynchronous push notifications via UnifiedPush (UP-Tor bridge and custom ntfy server);
   - zero-drop push delivery: continuous instant push registration by default (with an opt-in toggle in settings to re-enable upstream rest rotation; vault chats remain strictly excluded);
   - hardened background execution: background JobService timeout reduced from 170s to 120s with aligned Dart check-in budgets so Tor wake, relay catch-up, and Tor sleep finish cleanly without socket leaks or battery drain;
