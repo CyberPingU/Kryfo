@@ -1,0 +1,2066 @@
+diff --git a/mobile/android/app/src/main/AndroidManifest.xml b/mobile/android/app/src/main/AndroidManifest.xml
+index 1429151cb..173c27c69 100644
+--- a/mobile/android/app/src/main/AndroidManifest.xml
++++ b/mobile/android/app/src/main/AndroidManifest.xml
+@@ -1,6 +1,8 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:tools="http://schemas.android.com/tools">
+     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
++    <uses-permission android:name="android.permission.NFC" />
++    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+     <!-- android's word when this window is screenshotted or recorded -->
+     <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
+     <uses-permission android:name="android.permission.DETECT_SCREEN_RECORDING" />
+diff --git a/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt b/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt
+index d7b74fa17..44c26ee04 100644
+--- a/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt
++++ b/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt
+@@ -90,6 +90,7 @@ open class MainActivity : FlutterFragmentActivity() {
+     }
+     private var videos: VideoPlayers? = null
+     private var pdfs: PdfPages? = null
++    private var nfcFido: NfcFido? = null
+     companion object {
+         private const val NOTIF_PERM_REQUEST = 1001
+         private const val PERM_PREFS = "halo_perm"
+@@ -189,6 +190,7 @@ open class MainActivity : FlutterFragmentActivity() {
+         super.onPause()
+         openedAt = 0L
+         SharePick.wait.paused()
++        nfcFido?.stop()
+     }
+ 
+     override fun onStart() {
+@@ -478,6 +480,8 @@ open class MainActivity : FlutterFragmentActivity() {
+     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+         videos?.releaseAll()
+         pdfs?.releaseAll()
++        nfcFido?.stop()
++        nfcFido = null
+         pdfs = null
+         videos = null
+         super.cleanUpFlutterEngine(flutterEngine)
+@@ -516,6 +520,11 @@ open class MainActivity : FlutterFragmentActivity() {
+             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/pdf")
+                 .setMethodCallHandler { call, result -> d.handle(call, result) }
+         }
++        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/nfc_fido").also { ch ->
++            val nfc = NfcFido(this, ch)
++            nfcFido = nfc
++            ch.setMethodCallHandler { call, result -> nfc.handle(call, result) }
++        }
+         PinKey.attach(applicationContext)
+         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "halo/platform")
+             .setMethodCallHandler { call, result ->
+diff --git a/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
+new file mode 100644
+index 000000000..69f4feb32
+--- /dev/null
++++ b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
+@@ -0,0 +1,611 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++package app.kryfo
++
++import android.app.Activity
++import android.nfc.NfcAdapter
++import android.nfc.Tag
++import android.nfc.tech.IsoDep
++import android.os.Handler
++import android.os.Looper
++import io.flutter.plugin.common.MethodCall
++import io.flutter.plugin.common.MethodChannel
++import java.io.ByteArrayOutputStream
++import java.math.BigInteger
++import java.security.AlgorithmParameters
++import java.security.KeyFactory
++import java.security.KeyPairGenerator
++import java.security.MessageDigest
++import java.security.SecureRandom
++import java.security.interfaces.ECPublicKey
++import java.security.spec.ECGenParameterSpec
++import java.security.spec.ECParameterSpec
++import java.security.spec.ECPoint
++import java.security.spec.ECPublicKeySpec
++import javax.crypto.Cipher
++import javax.crypto.KeyAgreement
++import javax.crypto.Mac
++import javax.crypto.spec.IvParameterSpec
++import javax.crypto.spec.SecretKeySpec
++
++// fido2 / ctap2 over nfc (IsoDep): enrolls a non-resident credential with
++// hmac-secret when supported, and asserts silently on the lock screen.
++class NfcFido(
++    private val activity: Activity,
++    private val channel: MethodChannel,
++) : NfcAdapter.ReaderCallback {
++
++    private val main = Handler(Looper.getMainLooper())
++    private val rng = SecureRandom()
++
++    private sealed class Mode {
++        data class Enroll(
++            val rpId: String,
++            val userId: ByteArray,
++            val userName: String,
++            val salt: ByteArray,
++        ) : Mode()
++
++        data class Unlock(
++            val rpId: String,
++            val credentialIds: List<ByteArray>,
++            val challenge: ByteArray,
++            val salt: ByteArray?,
++        ) : Mode()
++    }
++
++    @Volatile
++    private var mode: Mode? = null
++
++    fun handle(call: MethodCall, result: MethodChannel.Result) {
++        when (call.method) {
++            "isAvailable" -> {
++                val adapter = NfcAdapter.getDefaultAdapter(activity)
++                result.success(
++                    mapOf(
++                        "supported" to (adapter != null),
++                        "enabled" to (adapter?.isEnabled == true),
++                    )
++                )
++            }
++            "startEnroll" -> {
++                val rpId = call.argument<String>("rpId")
++                val userIdHex = call.argument<String>("userIdHex")
++                val userName = call.argument<String>("userName") ?: "H-Kryfo"
++                val saltHex = call.argument<String>("saltHex")
++                if (rpId.isNullOrEmpty() || userIdHex.isNullOrEmpty() || saltHex.isNullOrEmpty()) {
++                    result.error("bad_args", "missing enroll arguments", null)
++                    return
++                }
++                val userId = fromHex(userIdHex)
++                val salt = fromHex(saltHex)
++                if (userId == null || salt == null || salt.size != 32) {
++                    result.error("bad_args", "invalid hex or salt length", null)
++                    return
++                }
++                mode = Mode.Enroll(rpId, userId, userName, salt)
++                result.success(startReader())
++            }
++            "startUnlock" -> {
++                val rpId = call.argument<String>("rpId")
++                val idsHex = call.argument<List<String>>("credentialIdsHex")
++                val challengeHex = call.argument<String>("challengeHex")
++                val saltHex = call.argument<String?>("saltHex")
++                if (rpId.isNullOrEmpty() || idsHex.isNullOrEmpty() || challengeHex.isNullOrEmpty()) {
++                    result.error("bad_args", "missing unlock arguments", null)
++                    return
++                }
++                val ids = idsHex.mapNotNull { fromHex(it) }
++                val challenge = fromHex(challengeHex)
++                val salt = if (saltHex != null) fromHex(saltHex) else null
++                if (ids.size != idsHex.size || challenge == null || (salt != null && salt.size != 32)) {
++                    result.error("bad_args", "invalid unlock hex", null)
++                    return
++                }
++                mode = Mode.Unlock(rpId, ids, challenge, salt)
++                result.success(startReader())
++            }
++            "stop" -> {
++                stop()
++                result.success(null)
++            }
++            else -> result.notImplemented()
++        }
++    }
++
++    private fun startReader(): Boolean {
++        val adapter = NfcAdapter.getDefaultAdapter(activity) ?: return false
++        if (!adapter.isEnabled) return false
++        val flags = NfcAdapter.FLAG_READER_NFC_A or
++            NfcAdapter.FLAG_READER_NFC_B or
++            NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK or
++            NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS
++        adapter.enableReaderMode(activity, this, flags, null)
++        return true
++    }
++
++    fun stop() {
++        mode = null
++        try {
++            NfcAdapter.getDefaultAdapter(activity)?.disableReaderMode(activity)
++        } catch (_: Exception) {
++        }
++    }
++
++    override fun onTagDiscovered(tag: Tag) {
++        val current = mode ?: return
++        val iso = IsoDep.get(tag)
++        if (iso == null) {
++            emit(mapOf("ok" to false, "error" to "not_isodep"))
++            return
++        }
++        try {
++            iso.connect()
++            iso.timeout = 5000
++            val out = when (current) {
++                is Mode.Enroll -> runEnroll(iso, current)
++                is Mode.Unlock -> runUnlock(iso, current)
++            }
++            emit(out)
++        } catch (e: CtapException) {
++            emit(mapOf("ok" to false, "error" to "ctap_${e.code}", "message" to (e.message ?: "")))
++        } catch (e: Exception) {
++            emit(mapOf("ok" to false, "error" to "io_error", "message" to (e.message ?: "")))
++        } finally {
++            try {
++                iso.close()
++            } catch (_: Exception) {
++            }
++        }
++    }
++
++    private fun emit(payload: Map<String, Any?>) {
++        main.post { channel.invokeMethod("onResult", payload) }
++    }
++
++    private fun runEnroll(iso: IsoDep, m: Mode.Enroll): Map<String, Any?> {
++        selectFido2(iso)
++        val info = getInfo(iso)
++        val exts = (info[2L] as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
++        val pinProtos = (info[6L] as? List<*>)?.mapNotNull { (it as? Number)?.toInt() } ?: emptyList()
++        val useHmac = exts.contains("hmac-secret") && pinProtos.contains(1)
++
++        val clientDataHash = ByteArray(32).also { rng.nextBytes(it) }
++        val req = linkedMapOf<Any, Any>(
++            1L to clientDataHash,
++            2L to mapOf("id" to m.rpId, "name" to "H-Kryfo"),
++            3L to mapOf("id" to m.userId, "name" to m.userName, "displayName" to m.userName),
++            4L to listOf(mapOf("type" to "public-key", "alg" to -7L)),
++            7L to mapOf("rk" to false),
++        )
++        if (useHmac) {
++            req[6L] = mapOf("hmac-secret" to true)
++        }
++        val rsp = ctapCommand(iso, 0x01, Cbor.encode(req))
++        val authData = rsp[2L] as? ByteArray ?: throw CtapException(-1, "missing authData")
++        val parsed = Ctap2.parseAuthData(authData)
++        val credId = parsed.credentialId ?: throw CtapException(-1, "missing credentialId")
++        val pubKey = parsed.cosePublicKeyBytes ?: throw CtapException(-1, "missing publicKey")
++        val hmacEnabled = useHmac && (parsed.extensions["hmac-secret"] == true)
++
++        var secretHex: String? = null
++        if (hmacEnabled) {
++            val challenge = ByteArray(32).also { rng.nextBytes(it) }
++            val assertMap = runGetAssertion(
++                iso = iso,
++                rpId = m.rpId,
++                credIds = listOf(credId),
++                challenge = challenge,
++                salt = m.salt,
++            )
++            secretHex = assertMap["secret"] as? String
++        }
++        return mapOf(
++            "ok" to true,
++            "kind" to "enroll",
++            "credentialId" to toHex(credId),
++            "publicKey" to toHex(pubKey),
++            "hmacSecret" to (secretHex != null),
++            "secret" to secretHex,
++        )
++    }
++
++    private fun runUnlock(iso: IsoDep, m: Mode.Unlock): Map<String, Any?> {
++        selectFido2(iso)
++        val res = runGetAssertion(
++            iso = iso,
++            rpId = m.rpId,
++            credIds = m.credentialIds,
++            challenge = m.challenge,
++            salt = m.salt,
++        )
++        return res + ("kind" to "unlock")
++    }
++
++    private fun runGetAssertion(
++        iso: IsoDep,
++        rpId: String,
++        credIds: List<ByteArray>,
++        challenge: ByteArray,
++        salt: ByteArray?,
++    ): Map<String, Any?> {
++        val clientDataHash = sha256(challenge)
++        val allowList = credIds.map { mapOf("type" to "public-key", "id" to it) }
++        val req = linkedMapOf<Any, Any>(
++            1L to rpId,
++            2L to clientDataHash,
++            3L to allowList,
++            5L to mapOf("up" to true),
++        )
++        var agreement: Ctap2.EphemeralAgreement? = null
++        if (salt != null) {
++            val kaRsp = ctapCommand(
++                iso,
++                0x06,
++                Cbor.encode(mapOf(1L to 1L, 2L to 2L)),
++            )
++            val peerCose = kaRsp[1L] as? Map<*, *> ?: throw CtapException(-1, "missing keyAgreement")
++            val ephem = Ctap2.ecdhSharedSecret(peerCose)
++            agreement = ephem
++            val saltEnc = Ctap2.aesCbcEncrypt(ephem.sharedSecret, salt)
++            val saltAuth = Ctap2.hmacSha256(ephem.sharedSecret, saltEnc).copyOf(16)
++            req[4L] = mapOf(
++                "hmac-secret" to mapOf(
++                    1L to ephem.platformCose,
++                    2L to saltEnc,
++                    3L to saltAuth,
++                )
++            )
++        }
++        val rsp = ctapCommand(iso, 0x02, Cbor.encode(req))
++        val credMap = rsp[1L] as? Map<*, *>
++        val usedId = (credMap?.get("id") as? ByteArray) ?: credIds.first()
++        val authData = rsp[2L] as? ByteArray ?: throw CtapException(-1, "missing authData")
++        val sig = rsp[3L] as? ByteArray ?: throw CtapException(-1, "missing signature")
++
++        var secretHex: String? = null
++        if (agreement != null) {
++            val parsed = Ctap2.parseAuthData(authData, hasAttested = false)
++            val encSecret = parsed.extensions["hmac-secret"] as? ByteArray
++            if (encSecret != null && encSecret.size >= 32) {
++                val raw = Ctap2.aesCbcDecrypt(agreement.sharedSecret, encSecret)
++                secretHex = toHex(raw.copyOf(32))
++            }
++        }
++        return mapOf(
++            "ok" to true,
++            "credentialId" to toHex(usedId),
++            "authData" to toHex(authData),
++            "signature" to toHex(sig),
++            "secret" to secretHex,
++        )
++    }
++
++    private fun selectFido2(iso: IsoDep) {
++        val aid = byteArrayOf(
++            0xA0.toByte(), 0x00, 0x00, 0x06,
++            0x47, 0x2F, 0x00, 0x01,
++        )
++        val apdu = byteArrayOf(0x00, 0xA4.toByte(), 0x04, 0x00, aid.size.toByte()) + aid + byteArrayOf(0x00)
++        val rsp = transceiveFull(iso, apdu)
++        if (rsp.size < 2) throw CtapException(-1, "select failed")
++    }
++
++    private fun getInfo(iso: IsoDep): Map<*, *> = ctapCommand(iso, 0x04, ByteArray(0))
++
++    private fun ctapCommand(iso: IsoDep, cmd: Int, payload: ByteArray): Map<*, *> {
++        val body = byteArrayOf(cmd.toByte()) + payload
++        val apdu = if (body.size <= 255) {
++            byteArrayOf(0x80.toByte(), 0x10, 0x00, 0x00, body.size.toByte()) + body + byteArrayOf(0x00)
++        } else {
++            byteArrayOf(
++                0x80.toByte(),
++                0x10,
++                0x00,
++                0x00,
++                0x00,
++                ((body.size shr 8) and 0xFF).toByte(),
++                (body.size and 0xFF).toByte(),
++            ) + body + byteArrayOf(0x00, 0x00)
++        }
++        val raw = transceiveFull(iso, apdu)
++        if (raw.isEmpty()) throw CtapException(-1, "empty ctap response")
++        val status = raw[0].toInt() and 0xFF
++        if (status != 0x00) throw CtapException(status, "ctap error 0x${status.toString(16)}")
++        if (raw.size == 1) return emptyMap<Any, Any>()
++        return Cbor.decode(raw, 1) as? Map<*, *> ?: throw CtapException(-1, "expected cbor map")
++    }
++
++    private fun transceiveFull(iso: IsoDep, apdu: ByteArray): ByteArray {
++        val out = ByteArrayOutputStream()
++        var rsp = iso.transceive(apdu)
++        while (true) {
++            if (rsp.size < 2) throw CtapException(-1, "short apdu response")
++            val sw1 = rsp[rsp.size - 2].toInt() and 0xFF
++            val sw2 = rsp[rsp.size - 1].toInt() and 0xFF
++            out.write(rsp, 0, rsp.size - 2)
++            if (sw1 == 0x90 && sw2 == 0x00) break
++            if (sw1 == 0x61) {
++                val getMore = byteArrayOf(0x00, 0xC0.toByte(), 0x00, 0x00, sw2.toByte())
++                rsp = iso.transceive(getMore)
++                continue
++            }
++            throw CtapException((sw1 shl 8) or sw2, "apdu sw=${sw1.toString(16)}${sw2.toString(16)}")
++        }
++        return out.toByteArray()
++    }
++
++    class CtapException(val code: Int, message: String) : Exception(message)
++
++    companion object {
++        fun sha256(b: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(b)
++
++        fun toHex(b: ByteArray): String = b.joinToString("") { "%02x".format(it) }
++
++        fun fromHex(s: String): ByteArray? {
++            if (s.length % 2 != 0) return null
++            return try {
++                ByteArray(s.length / 2) { i -> s.substring(i * 2, i * 2 + 2).toInt(16).toByte() }
++            } catch (_: NumberFormatException) {
++                null
++            }
++        }
++    }
++}
++
++// ctap2 crypto helpers: p-256 ecdh key agreement and aes-cbc / hmac-sha256
++// for pin/uv auth protocol 1.
++internal object Ctap2 {
++    data class ParsedAuthData(
++        val credentialId: ByteArray?,
++        val cosePublicKeyBytes: ByteArray?,
++        val extensions: Map<*, *>,
++    )
++
++    data class EphemeralAgreement(
++        val sharedSecret: ByteArray,
++        val platformCose: Map<Long, Any>,
++    )
++
++    fun parseAuthData(authData: ByteArray, hasAttested: Boolean = true): ParsedAuthData {
++        if (authData.size < 37) throw NfcFido.CtapException(-1, "short authData")
++        val flags = authData[32].toInt() and 0xFF
++        val attested = hasAttested && (flags and 0x40) != 0
++        val hasExt = (flags and 0x80) != 0
++        var off = 37
++        var credId: ByteArray? = null
++        var pubBytes: ByteArray? = null
++        if (attested) {
++            if (authData.size < off + 18) throw NfcFido.CtapException(-1, "short attested data")
++            off += 16 // aaguid
++            val len = ((authData[off].toInt() and 0xFF) shl 8) or (authData[off + 1].toInt() and 0xFF)
++            off += 2
++            if (authData.size < off + len) throw NfcFido.CtapException(-1, "short credId")
++            credId = authData.copyOfRange(off, off + len)
++            off += len
++            val (decodedPub, nextOff) = Cbor.decodeWithEnd(authData, off)
++            if (decodedPub !is Map<*, *>) throw NfcFido.CtapException(-1, "invalid cose key")
++            pubBytes = authData.copyOfRange(off, nextOff)
++            off = nextOff
++        }
++        val exts = if (hasExt && off < authData.size) {
++            (Cbor.decode(authData, off) as? Map<*, *>) ?: emptyMap<Any, Any>()
++        } else {
++            emptyMap<Any, Any>()
++        }
++        return ParsedAuthData(credId, pubBytes, exts)
++    }
++
++    fun ecdhSharedSecret(peerCose: Map<*, *>): EphemeralAgreement {
++        val x = peerCose[-2L] as? ByteArray ?: throw NfcFido.CtapException(-1, "missing cose x")
++        val y = peerCose[-3L] as? ByteArray ?: throw NfcFido.CtapException(-1, "missing cose y")
++        val params = AlgorithmParameters.getInstance("EC").apply {
++            init(ECGenParameterSpec("secp256r1"))
++        }
++        val ecSpec = params.getParameterSpec(ECParameterSpec::class.java)
++        val peerPoint = ECPoint(BigInteger(1, x), BigInteger(1, y))
++        val peerPub = KeyFactory.getInstance("EC").generatePublic(ECPublicKeySpec(peerPoint, ecSpec))
++
++        val kpg = KeyPairGenerator.getInstance("EC").apply { initialize(ecSpec) }
++        val kp = kpg.generateKeyPair()
++        val ka = KeyAgreement.getInstance("ECDH").apply {
++            init(kp.private)
++            doPhase(peerPub, true)
++        }
++        val shared = NfcFido.sha256(ka.generateSecret())
++        val myPub = kp.public as ECPublicKey
++        val platformCose = linkedMapOf<Long, Any>(
++            1L to 2L,
++            3L to -25L,
++            -1L to 1L,
++            -2L to fixed32(myPub.w.affineX),
++            -3L to fixed32(myPub.w.affineY),
++        )
++        return EphemeralAgreement(shared, platformCose)
++    }
++
++    fun aesCbcEncrypt(key: ByteArray, data: ByteArray): ByteArray {
++        val c = Cipher.getInstance("AES/CBC/NoPadding")
++        c.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(ByteArray(16)))
++        return c.doFinal(data)
++    }
++
++    fun aesCbcDecrypt(key: ByteArray, data: ByteArray): ByteArray {
++        val c = Cipher.getInstance("AES/CBC/NoPadding")
++        c.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(ByteArray(16)))
++        return c.doFinal(data)
++    }
++
++    fun hmacSha256(key: ByteArray, data: ByteArray): ByteArray {
++        val m = Mac.getInstance("HmacSHA256")
++        m.init(SecretKeySpec(key, "HmacSHA256"))
++        return m.doFinal(data)
++    }
++
++    fun fixed32(n: BigInteger): ByteArray {
++        val raw = n.toByteArray()
++        return when {
++            raw.size == 32 -> raw
++            raw.size > 32 -> raw.copyOfRange(raw.size - 32, raw.size)
++            else -> ByteArray(32 - raw.size) + raw
++        }
++    }
++}
++
++// minimal deterministic cbor codec covering the subset ctap2 uses.
++internal object Cbor {
++    fun encode(v: Any?): ByteArray {
++        val out = ByteArrayOutputStream()
++        write(out, v)
++        return out.toByteArray()
++    }
++
++    private fun write(out: ByteArrayOutputStream, v: Any?) {
++        when (v) {
++            null -> out.write(0xF6)
++            is Boolean -> out.write(if (v) 0xF5 else 0xF4)
++            is Int -> writeInt(out, v.toLong())
++            is Long -> writeInt(out, v)
++            is ByteArray -> {
++                writeHead(out, 2, v.size.toLong())
++                out.write(v)
++            }
++            is String -> {
++                val b = v.toByteArray(Charsets.UTF_8)
++                writeHead(out, 3, b.size.toLong())
++                out.write(b)
++            }
++            is List<*> -> {
++                writeHead(out, 4, v.size.toLong())
++                for (item in v) write(out, item)
++            }
++            is Map<*, *> -> {
++                writeHead(out, 5, v.size.toLong())
++                // ctap2 canonical ordering: sort encoded keys by length, then bytewise
++                val entries = v.entries.map { encode(it.key) to it.value }.sortedWith { a, b ->
++                    if (a.first.size != b.first.size) a.first.size - b.first.size
++                    else compareBytes(a.first, b.first)
++                }
++                for ((kBytes, value) in entries) {
++                    out.write(kBytes)
++                    write(out, value)
++                }
++            }
++            else -> throw IllegalArgumentException("unsupported cbor type: ${v::class.java}")
++        }
++    }
++
++    private fun writeInt(out: ByteArrayOutputStream, n: Long) {
++        if (n >= 0) writeHead(out, 0, n) else writeHead(out, 1, -1L - n)
++    }
++
++    private fun writeHead(out: ByteArrayOutputStream, major: Int, n: Long) {
++        val m = major shl 5
++        when {
++            n < 24 -> out.write(m or n.toInt())
++            n <= 0xFF -> {
++                out.write(m or 24)
++                out.write(n.toInt())
++            }
++            n <= 0xFFFF -> {
++                out.write(m or 25)
++                out.write(((n shr 8) and 0xFF).toInt())
++                out.write((n and 0xFF).toInt())
++            }
++            n <= 0xFFFFFFFFL -> {
++                out.write(m or 26)
++                out.write(((n shr 24) and 0xFF).toInt())
++                out.write(((n shr 16) and 0xFF).toInt())
++                out.write(((n shr 8) and 0xFF).toInt())
++                out.write((n and 0xFF).toInt())
++            }
++            else -> {
++                out.write(m or 27)
++                for (shift in 56 downTo 0 step 8) {
++                    out.write(((n shr shift) and 0xFF).toInt())
++                }
++            }
++        }
++    }
++
++    private fun compareBytes(a: ByteArray, b: ByteArray): Int {
++        for (i in a.indices) {
++            val d = (a[i].toInt() and 0xFF) - (b[i].toInt() and 0xFF)
++            if (d != 0) return d
++        }
++        return 0
++    }
++
++    fun decode(b: ByteArray, offset: Int = 0): Any? = decodeWithEnd(b, offset).first
++
++    fun decodeWithEnd(b: ByteArray, offset: Int): Pair<Any?, Int> {
++        val r = Reader(b, offset)
++        val v = r.read()
++        return v to r.pos
++    }
++
++    private class Reader(private val b: ByteArray, var pos: Int) {
++        fun read(): Any? {
++            if (pos >= b.size) throw NfcFido.CtapException(-1, "cbor eof")
++            val initial = b[pos++].toInt() and 0xFF
++            val major = initial ushr 5
++            val add = initial and 0x1F
++            return when (major) {
++                0 -> readLen(add)
++                1 -> -1L - readLen(add)
++                2 -> {
++                    val len = readLen(add).toInt()
++                    val end = pos + len
++                    if (end > b.size) throw NfcFido.CtapException(-1, "cbor bytes eof")
++                    b.copyOfRange(pos, end).also { pos = end }
++                }
++                3 -> {
++                    val len = readLen(add).toInt()
++                    val end = pos + len
++                    if (end > b.size) throw NfcFido.CtapException(-1, "cbor str eof")
++                    String(b, pos, len, Charsets.UTF_8).also { pos = end }
++                }
++                4 -> {
++                    val len = readLen(add).toInt()
++                    List(len) { read() }
++                }
++                5 -> {
++                    val len = readLen(add).toInt()
++                    val map = linkedMapOf<Any?, Any?>()
++                    repeat(len) {
++                        val k = read()
++                        map[k] = read()
++                    }
++                    map
++                }
++                7 -> when (add) {
++                    20 -> false
++                    21 -> true
++                    22, 23 -> null
++                    else -> throw NfcFido.CtapException(-1, "unsupported cbor simple $add")
++                }
++                else -> throw NfcFido.CtapException(-1, "unsupported cbor major $major")
++            }
++        }
++
++        private fun readLen(add: Int): Long = when {
++            add < 24 -> add.toLong()
++            add == 24 -> (b[pos++].toInt() and 0xFF).toLong()
++            add == 25 -> {
++                val v = ((b[pos].toInt() and 0xFF) shl 8) or (b[pos + 1].toInt() and 0xFF)
++                pos += 2
++                v.toLong()
++            }
++            add == 26 -> {
++                var v = 0L
++                repeat(4) { v = (v shl 8) or (b[pos++].toInt() and 0xFF).toLong() }
++                v
++            }
++            add == 27 -> {
++                var v = 0L
++                repeat(8) { v = (v shl 8) or (b[pos++].toInt() and 0xFF).toLong() }
++                v
++            }
++            else -> throw NfcFido.CtapException(-1, "unsupported cbor add $add")
++        }
++    }
++}
+diff --git a/mobile/android/app/src/test/kotlin/app/kryfo/NfcFidoTest.kt b/mobile/android/app/src/test/kotlin/app/kryfo/NfcFidoTest.kt
+new file mode 100644
+index 000000000..088d8fbe4
+--- /dev/null
++++ b/mobile/android/app/src/test/kotlin/app/kryfo/NfcFidoTest.kt
+@@ -0,0 +1,95 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++package app.kryfo
++
++import java.io.ByteArrayOutputStream
++import java.security.KeyPairGenerator
++import java.security.interfaces.ECPublicKey
++import java.security.spec.ECGenParameterSpec
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class NfcFidoTest {
++    @Test
++    fun cborRoundtripAndCanonicalOrder() {
++        val input = linkedMapOf<Any, Any>(
++            "z" to true,
++            10L to "ten",
++            -7L to byteArrayOf(1, 2, 3),
++            1L to listOf(1L, -25L, false),
++        )
++        val encoded = Cbor.encode(input)
++        val decoded = Cbor.decode(encoded) as Map<*, *>
++        assertEquals(true, decoded["z"])
++        assertEquals("ten", decoded[10L])
++        assertArrayEquals(byteArrayOf(1, 2, 3), decoded[-7L] as ByteArray)
++        assertEquals(listOf(1L, -25L, false), decoded[1L])
++
++        // canonical order puts 1-byte ints before 1-byte text strings
++        val keys = decoded.keys.toList()
++        assertEquals(1L, keys[0])
++        assertEquals(10L, keys[1])
++        assertEquals(-7L, keys[2])
++        assertEquals("z", keys[3])
++    }
++
++    @Test
++    fun parseAuthDataExtractsCredentialAndExtensions() {
++        val coseKey = linkedMapOf<Long, Any>(
++            1L to 2L,
++            3L to -7L,
++            -1L to 1L,
++            -2L to ByteArray(32) { 0x11 },
++            -3L to ByteArray(32) { 0x22 },
++        )
++        val credId = byteArrayOf(0xAA.toByte(), 0xBB.toByte(), 0xCC.toByte(), 0xDD.toByte())
++        val ext = mapOf("hmac-secret" to true)
++
++        val buf = ByteArrayOutputStream()
++        buf.write(ByteArray(32) { 0x01 }) // rpIdHash
++        buf.write(0x01 or 0x40 or 0x80) // UP | AT | ED
++        buf.write(byteArrayOf(0, 0, 0, 1)) // signCount
++        buf.write(ByteArray(16) { 0x05 }) // aaguid
++        buf.write(0x00)
++        buf.write(credId.size)
++        buf.write(credId)
++        buf.write(Cbor.encode(coseKey))
++        buf.write(Cbor.encode(ext))
++
++        val parsed = Ctap2.parseAuthData(buf.toByteArray(), hasAttested = true)
++        assertArrayEquals(credId, parsed.credentialId)
++        assertNotNull(parsed.cosePublicKeyBytes)
++        assertEquals(true, parsed.extensions["hmac-secret"])
++    }
++
++    @Test
++    fun ecdhAndAesCbcHmacSecretRoundtrip() {
++        val kpg = KeyPairGenerator.getInstance("EC").apply {
++            initialize(ECGenParameterSpec("secp256r1"))
++        }
++        val tokenKp = kpg.generateKeyPair()
++        val tokenPub = tokenKp.public as ECPublicKey
++        val tokenCose = linkedMapOf<Long, Any>(
++            1L to 2L,
++            3L to -25L,
++            -1L to 1L,
++            -2L to Ctap2.fixed32(tokenPub.w.affineX),
++            -3L to Ctap2.fixed32(tokenPub.w.affineY),
++        )
++
++        val agreement = Ctap2.ecdhSharedSecret(tokenCose)
++        assertEquals(32, agreement.sharedSecret.size)
++
++        val salt = ByteArray(32) { it.toByte() }
++        val enc = Ctap2.aesCbcEncrypt(agreement.sharedSecret, salt)
++        val mac = Ctap2.hmacSha256(agreement.sharedSecret, enc)
++        assertEquals(32, enc.size)
++        assertEquals(32, mac.size)
++
++        val dec = Ctap2.aesCbcDecrypt(agreement.sharedSecret, enc)
++        assertArrayEquals(salt, dec)
++        assertTrue(NfcFido.toHex(dec).length == 64)
++    }
++}
+diff --git a/mobile/lib/lock_state.dart b/mobile/lib/lock_state.dart
+index a4d36c2a6..937b722d9 100644
+--- a/mobile/lib/lock_state.dart
++++ b/mobile/lib/lock_state.dart
+@@ -26,6 +26,7 @@ import 'l10n/l10n.dart';
+ import 'l10n/numbers.dart';
+ import 'lock_guard.dart' show LockDropped, lockGuard;
+ import 'native_libs.dart';
++import 'nfc_fido.dart';
+ import 'notifications.dart';
+ import 'pin_key.dart';
+ 
+@@ -33,7 +34,17 @@ import 'pin_key.dart';
+ // as decoy, with its key handed to the session
+ // unavailable: the phone's pin key did not answer and the pin matched
+ // nothing it could check without it. never a miss
+-enum PinResult { normal, panic, decoy, vault, invalid, throttled, unavailable }
++// awaitingNfc: vault pin accepted in 2fa mode, waiting for the nfc tap
++enum PinResult {
++  normal,
++  panic,
++  decoy,
++  vault,
++  invalid,
++  throttled,
++  unavailable,
++  awaitingNfc,
++}
+ 
+ // which entry of the table plays which part. fixed, so a pin set in one
+ // place can never land on another's entry
+@@ -852,6 +863,7 @@ class LockState extends ChangeNotifier {
+   static const _kPanicSalt = 'halo.lock.panic_salt';
+   static const _kMisses = 'halo.lock.misses';
+   static const _kUntil = 'halo.lock.until';
++  static const _kVaultNfc = 'halo.lock.vault_nfc';
+   // the security update card: 1 when the table was there before 0.6 moved
+   // pins under the pin key, 0 for a table made since. never shown on 0
+   static const _kCard = 'halo.lock.card';
+@@ -946,9 +958,94 @@ class LockState extends ChangeNotifier {
+   bool get inVault => _inVault;
+   set inVault(bool v) {
+     _inVault = v;
++    if (!v) _openVaultKey = null;
++    notifyListeners();
++  }
++
++  VaultNfcConfig _vaultNfc = const VaultNfcConfig();
++  VaultNfcConfig get vaultNfc => _vaultNfc;
++  bool get hasNfcVaultSlots => _vaultNfc.enabled;
++  bool get hasRecoveryVaultSlots => _vaultNfc.recoverySlots.isNotEmpty;
++
++  String? _openVaultKey;
++  String? get openVaultKey => _inVault ? _openVaultKey : null;
++
++  String? _pendingVaultPin;
++  String? _pendingNfcSecret;
++  DateTime? _pendingExpiresAt;
++
++  void _clearPendingNfc() {
++    _pendingVaultPin = null;
++    _pendingNfcSecret = null;
++    _pendingExpiresAt = null;
++  }
++
++  bool get _pendingValid =>
++      _pendingExpiresAt != null && DateTime.now().isBefore(_pendingExpiresAt!);
++
++  Future<void> saveVaultNfcConfig(VaultNfcConfig cfg) async {
++    final real = cfg.slots.where((s) => !s.isDummy).toList();
++    if (real.isEmpty) {
++      _vaultNfc = const VaultNfcConfig();
++      await _store.write(_kVaultNfc, VaultNfcConfig.dummy().encode());
++    } else {
++      _vaultNfc = cfg.copyWith(slots: real);
++      await _store.write(_kVaultNfc, _vaultNfc.encode());
++    }
+     notifyListeners();
+   }
+ 
++  // called silently from LockScreen when an enrolled nfc fido2 key is tapped.
++  Future<bool> unlockWithNfc(NfcFidoEvent ev) async {
++    if (!ev.ok || !_vaultNfc.enabled || !_locked) return false;
++    final secret = ev.secret;
++    if (secret == null || secret.isEmpty) return false;
++    final matching = _vaultNfc.fidoSlots.where(
++      (s) => ev.credentialId == null || s.credentialId == ev.credentialId,
++    );
++    if (_vaultNfc.mode == NfcUnlockMode.tapOnly) {
++      for (final slot in matching) {
++        final key = VaultSlotCrypto.unwrapFidoSlot(slot, secretHex: secret);
++        if (key != null && await _openVaultDirectly(key)) return true;
++      }
++      return false;
++    }
++    // pinAndTap mode: check if the vault pin was already entered within ttl
++    if (_pendingValid && _pendingVaultPin != null) {
++      for (final slot in matching) {
++        final key = VaultSlotCrypto.unwrapFidoSlot(
++          slot,
++          secretHex: secret,
++          pin: _pendingVaultPin,
++        );
++        if (key != null && await _openVaultDirectly(key)) return true;
++      }
++    }
++    _pendingNfcSecret = secret;
++    _pendingExpiresAt = DateTime.now().add(const Duration(seconds: 30));
++    return false;
++  }
++
++  Future<bool> unlockWithRecoveryKey(String recoveryKey) async {
++    if (!_vaultNfc.enabled || !_locked) return false;
++    for (final slot in _vaultNfc.recoverySlots) {
++      final key = VaultSlotCrypto.unwrapRecoverySlot(slot, recoveryKey);
++      if (key != null && await _openVaultDirectly(key)) return true;
++    }
++    return false;
++  }
++
++  Future<bool> _openVaultDirectly(String vaultKey) async {
++    _clearPendingNfc();
++    _counters = const LockCounters();
++    await _store.write(_kState, _counters.encode());
++    final res = await _open(PinResult.vault, vaultKey);
++    if (res != PinResult.vault) return false;
++    _locked = false;
++    notifyListeners();
++    return true;
++  }
++
+   bool _paused = false;
+   bool _dWipe = false;
+   bool _dDecoy = false;
+@@ -1119,6 +1216,13 @@ class LockState extends ChangeNotifier {
+       _cardFlag = await _store.read(_kCard);
+       _cardDone = await _store.read(_kCardDone) == 'true';
+       _setApp = await _store.read(_kSetApp) == 'true';
++      final rawNfc = await _store.read(_kVaultNfc);
++      if (rawNfc == null) {
++        await _store.write(_kVaultNfc, VaultNfcConfig.dummy().encode());
++        _vaultNfc = const VaultNfcConfig();
++      } else {
++        _vaultNfc = VaultNfcConfig.decode(rawNfc);
++      }
+       await _readFlags();
+       _unreadable = false;
+     } catch (e) {
+@@ -1780,6 +1884,12 @@ class LockState extends ChangeNotifier {
+     final boot = await _clock.bootCount();
+     var base = _counters.rebased(uptime, boot);
+     final held = base.holdLeft(uptime, boot) > 0;
++    if (!held &&
++        _vaultNfc.recoverySlots.isNotEmpty &&
++        pin.trim().length >= 32 &&
++        await unlockWithRecoveryKey(pin)) {
++      return PinResult.vault;
++    }
+     _standIn ??= await _engine.newTable(14);
+     // what the phone's state asks for, the same whatever is typed
+     await _keyReady();
+@@ -1798,7 +1908,7 @@ class LockState extends ChangeNotifier {
+     final decoy = kind == PinKind.decoy || decoysVault;
+ 
+     var result = PinResult.invalid;
+-    final LockCounters next;
++    LockCounters next;
+     if (wipe) {
+       // someone forced to open the phone can always wipe it, held or not
+       result = PinResult.panic;
+@@ -1825,6 +1935,37 @@ class LockState extends ChangeNotifier {
+     } else {
+       next = base.miss(uptime, boot);
+     }
++    // nfc vault policy gate: in tapOnly with fallback disabled, pin alone does
++    // not open the vault; in pinAndTap, hold until nfc tap arrives (or unwrap
++    // immediately if the key was tapped within the last 30s).
++    if (result == PinResult.vault && _vaultNfc.enabled) {
++      if (_vaultNfc.mode == NfcUnlockMode.tapOnly) {
++        if (_vaultNfc.pinFallbackDisabled) {
++          result = PinResult.invalid;
++          next = base.miss(uptime, boot);
++        }
++      } else {
++        String? nfcKey;
++        if (_pendingValid && _pendingNfcSecret != null) {
++          for (final slot in _vaultNfc.fidoSlots) {
++            nfcKey = VaultSlotCrypto.unwrapFidoSlot(
++              slot,
++              secretHex: _pendingNfcSecret!,
++              pin: pin,
++            );
++            if (nfcKey != null) break;
++          }
++        }
++        if (nfcKey == null) {
++          _pendingVaultPin = pin;
++          _pendingNfcSecret = null;
++          _pendingExpiresAt = DateTime.now().add(const Duration(seconds: 30));
++          result = PinResult.awaitingNfc;
++        } else {
++          _clearPendingNfc();
++        }
++      }
++    }
+     await _store.write(_kState, next.encode());
+     _counters = next;
+     final opensVault =
+@@ -1898,6 +2039,7 @@ class LockState extends ChangeNotifier {
+       try {
+         if (vaultKey.isEmpty) throw StateError('no key');
+         await onOutcome?.call(result, vaultKey: vaultKey);
++        if (result == PinResult.vault) _openVaultKey = vaultKey;
+         return result;
+       } catch (e) {
+         // the type only: an open error may quote the key
+@@ -2734,6 +2876,8 @@ class LockState extends ChangeNotifier {
+ 
+   void lock() {
+     if (!_enabled || holding || _paused) return;
++    _openVaultKey = null;
++    _clearPendingNfc();
+     if (!_locked) {
+       _locked = true;
+       // each lock tries the finger afresh
+diff --git a/mobile/lib/nfc_fido.dart b/mobile/lib/nfc_fido.dart
+new file mode 100644
+index 000000000..ce81ea984
+--- /dev/null
++++ b/mobile/lib/nfc_fido.dart
+@@ -0,0 +1,482 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// hardware nfc fido2 slots for the vault: wraps the vault container key under
++// an hmac-secret (or ecdsa assertion signature) or a recovery key, with
++// hkdf-sha256 + sha-256-ctr + hmac-sha256 encrypt-then-mac.
++import 'dart:async';
++import 'dart:convert';
++import 'dart:io';
++import 'dart:math';
++
++import 'package:crypto/crypto.dart';
++import 'package:flutter/services.dart';
++
++/// unlock policy chosen inside the vault
++enum NfcUnlockMode {
++  /// vault pin + nfc tap (2fa)
++  pinAndTap,
++
++  /// nfc tap alone on the pin keypad
++  tapOnly;
++
++  static NfcUnlockMode fromWire(String? s) =>
++      s == 'tap_only' ? NfcUnlockMode.tapOnly : NfcUnlockMode.pinAndTap;
++
++  String get wire => this == NfcUnlockMode.tapOnly ? 'tap_only' : 'pin_and_tap';
++}
++
++class VaultNfcSlot {
++  const VaultNfcSlot({
++    required this.id,
++    required this.label,
++    required this.kind,
++    required this.credentialId,
++    required this.publicKey,
++    required this.hmacSecret,
++    required this.saltHex,
++    required this.nonceHex,
++    required this.cipherHex,
++    required this.tagHex,
++  });
++
++  final String id;
++  final String label;
++
++  /// 'fido2' or 'recovery'
++  final String kind;
++  final String credentialId;
++  final String publicKey;
++  final bool hmacSecret;
++  final String saltHex;
++  final String nonceHex;
++  final String cipherHex;
++  final String tagHex;
++
++  bool get isRecovery => kind == 'recovery';
++  bool get isDummy => kind == 'none';
++
++  Map<String, Object?> toJson() => {
++    'id': id,
++    'label': label,
++    'kind': kind,
++    'cid': credentialId,
++    'pk': publicKey,
++    'hs': hmacSecret,
++    'salt': saltHex,
++    'n': nonceHex,
++    'c': cipherHex,
++    't': tagHex,
++  };
++
++  static VaultNfcSlot? fromJson(Object? raw) {
++    if (raw is! Map) return null;
++    final id = raw['id'];
++    final label = raw['label'];
++    final kind = raw['kind'];
++    final cid = raw['cid'];
++    final pk = raw['pk'];
++    final hs = raw['hs'];
++    final salt = raw['salt'];
++    final n = raw['n'];
++    final c = raw['c'];
++    final t = raw['t'];
++    if (id is! String ||
++        label is! String ||
++        kind is! String ||
++        cid is! String ||
++        pk is! String ||
++        hs is! bool ||
++        salt is! String ||
++        n is! String ||
++        c is! String ||
++        t is! String) {
++      return null;
++    }
++    return VaultNfcSlot(
++      id: id,
++      label: label,
++      kind: kind,
++      credentialId: cid,
++      publicKey: pk,
++      hmacSecret: hs,
++      saltHex: salt,
++      nonceHex: n,
++      cipherHex: c,
++      tagHex: t,
++    );
++  }
++}
++
++class VaultNfcConfig {
++  const VaultNfcConfig({
++    this.mode = NfcUnlockMode.pinAndTap,
++    this.pinFallbackDisabled = false,
++    this.slots = const [],
++  });
++
++  final NfcUnlockMode mode;
++  final bool pinFallbackDisabled;
++  final List<VaultNfcSlot> slots;
++
++  bool get enabled => slots.any((s) => !s.isRecovery && !s.isDummy);
++  List<VaultNfcSlot> get fidoSlots => [
++    for (final s in slots)
++      if (!s.isRecovery && !s.isDummy) s,
++  ];
++  List<VaultNfcSlot> get recoverySlots => [
++    for (final s in slots)
++      if (s.isRecovery) s,
++  ];
++
++  // fixed-shape dummy record so every install holds the same storage key
++  static VaultNfcConfig dummy() => VaultNfcConfig(
++    slots: [
++      VaultNfcSlot(
++        id: VaultSlotCrypto.randomHex(8),
++        label: 'NFC Key #1',
++        kind: 'none',
++        credentialId: VaultSlotCrypto.randomHex(32),
++        publicKey: VaultSlotCrypto.randomHex(77),
++        hmacSecret: false,
++        saltHex: VaultSlotCrypto.randomHex(32),
++        nonceHex: VaultSlotCrypto.randomHex(16),
++        cipherHex: VaultSlotCrypto.randomHex(64),
++        tagHex: VaultSlotCrypto.randomHex(32),
++      ),
++    ],
++  );
++
++  VaultNfcConfig copyWith({
++    NfcUnlockMode? mode,
++    bool? pinFallbackDisabled,
++    List<VaultNfcSlot>? slots,
++  }) => VaultNfcConfig(
++    mode: mode ?? this.mode,
++    pinFallbackDisabled: pinFallbackDisabled ?? this.pinFallbackDisabled,
++    slots: slots ?? this.slots,
++  );
++
++  String encode() => jsonEncode({
++    'v': 1,
++    'm': mode.wire,
++    'no_pin': pinFallbackDisabled,
++    's': [for (final s in slots) s.toJson()],
++  });
++
++  static VaultNfcConfig decode(String? raw) {
++    if (raw == null || raw.isEmpty) return const VaultNfcConfig();
++    try {
++      final j = jsonDecode(raw);
++      if (j is! Map || j['v'] != 1) return const VaultNfcConfig();
++      final list = <VaultNfcSlot>[];
++      final rawSlots = j['s'];
++      if (rawSlots is List) {
++        for (final item in rawSlots) {
++          final parsed = VaultNfcSlot.fromJson(item);
++          if (parsed != null) list.add(parsed);
++        }
++      }
++      return VaultNfcConfig(
++        mode: NfcUnlockMode.fromWire(j['m'] as String?),
++        pinFallbackDisabled: j['no_pin'] == true,
++        slots: list,
++      );
++    } catch (_) {
++      return const VaultNfcConfig();
++    }
++  }
++}
++
++// pure-dart hkdf-sha256 + sha-256 ctr + hmac-sha256 encrypt-then-mac for
++// wrapping the 32-byte vault key inside each independent slot.
++class VaultSlotCrypto {
++  static final _rng = Random.secure();
++
++  static String randomHex(int bytes) =>
++      _toHex(List<int>.generate(bytes, (_) => _rng.nextInt(256)));
++
++  static VaultNfcSlot wrapFidoSlot({
++    required String id,
++    required String label,
++    required String credentialId,
++    required String publicKey,
++    required bool hmacSecret,
++    required String saltHex,
++    required String secretHex,
++    required String vaultKeyHex,
++    String? pin,
++  }) {
++    final secretBytes = _fromHex(secretHex)!;
++    final ikm = pin == null ? secretBytes : [...secretBytes, ...utf8.encode(pin)];
++    return _wrapWithIkm(
++      id: id,
++      label: label,
++      kind: 'fido2',
++      credentialId: credentialId,
++      publicKey: publicKey,
++      hmacSecret: hmacSecret,
++      saltHex: saltHex,
++      ikm: ikm,
++      vaultKeyHex: vaultKeyHex,
++    );
++  }
++
++  static VaultNfcSlot wrapRecoverySlot({
++    required String id,
++    required String label,
++    required String recoveryKeyHex,
++    required String vaultKeyHex,
++  }) {
++    final saltHex = randomHex(32);
++    final ikm = _fromHex(recoveryKeyHex) ?? utf8.encode(recoveryKeyHex);
++    return _wrapWithIkm(
++      id: id,
++      label: label,
++      kind: 'recovery',
++      credentialId: '',
++      publicKey: '',
++      hmacSecret: false,
++      saltHex: saltHex,
++      ikm: ikm,
++      vaultKeyHex: vaultKeyHex,
++    );
++  }
++
++  static String? unwrapFidoSlot(
++    VaultNfcSlot slot, {
++    required String secretHex,
++    String? pin,
++  }) {
++    if (slot.isRecovery) return null;
++    final secretBytes = _fromHex(secretHex);
++    if (secretBytes == null) return null;
++    final ikm = pin == null ? secretBytes : [...secretBytes, ...utf8.encode(pin)];
++    return _unwrapWithIkm(slot, ikm);
++  }
++
++  static String? unwrapRecoverySlot(VaultNfcSlot slot, String recoveryKey) {
++    if (!slot.isRecovery) return null;
++    final clean = recoveryKey.trim().toLowerCase().replaceAll(RegExp(r'[\s-]+'), '');
++    final ikm = _fromHex(clean) ?? utf8.encode(recoveryKey.trim());
++    return _unwrapWithIkm(slot, ikm);
++  }
++
++  static VaultNfcSlot _wrapWithIkm({
++    required String id,
++    required String label,
++    required String kind,
++    required String credentialId,
++    required String publicKey,
++    required bool hmacSecret,
++    required String saltHex,
++    required List<int> ikm,
++    required String vaultKeyHex,
++  }) {
++    final salt = _fromHex(saltHex)!;
++    final plain = utf8.encode(vaultKeyHex);
++    final nonce = List<int>.generate(16, (_) => _rng.nextInt(256));
++    final (encKey, macKey) = _deriveKeys(ikm, salt);
++    final cipher = _ctrXor(encKey, nonce, plain);
++    final tag = _computeTag(macKey, nonce, id, cipher);
++    return VaultNfcSlot(
++      id: id,
++      label: label,
++      kind: kind,
++      credentialId: credentialId,
++      publicKey: publicKey,
++      hmacSecret: hmacSecret,
++      saltHex: saltHex,
++      nonceHex: _toHex(nonce),
++      cipherHex: _toHex(cipher),
++      tagHex: _toHex(tag),
++    );
++  }
++
++  static String? _unwrapWithIkm(VaultNfcSlot slot, List<int> ikm) {
++    final salt = _fromHex(slot.saltHex);
++    final nonce = _fromHex(slot.nonceHex);
++    final cipher = _fromHex(slot.cipherHex);
++    final tag = _fromHex(slot.tagHex);
++    if (salt == null || nonce == null || cipher == null || tag == null) {
++      return null;
++    }
++    final (encKey, macKey) = _deriveKeys(ikm, salt);
++    final expected = _computeTag(macKey, nonce, slot.id, cipher);
++    if (!_constTimeEq(tag, expected)) return null;
++    final plain = _ctrXor(encKey, nonce, cipher);
++    try {
++      return utf8.decode(plain);
++    } catch (_) {
++      return null;
++    }
++  }
++
++  static (List<int>, List<int>) _deriveKeys(List<int> ikm, List<int> salt) {
++    final prk = Hmac(sha256, salt).convert(ikm).bytes;
++    final info = utf8.encode('hkryfo-vault-nfc-v1');
++    final t1 = Hmac(sha256, prk).convert([...info, 0x01]).bytes;
++    final t2 = Hmac(sha256, prk).convert([...t1, ...info, 0x02]).bytes;
++    return (t1, t2);
++  }
++
++  static List<int> _ctrXor(List<int> key, List<int> nonce, List<int> data) {
++    final out = List<int>.filled(data.length, 0);
++    var offset = 0;
++    var counter = 0;
++    while (offset < data.length) {
++      final block = Hmac(sha256, key).convert([
++        ...nonce,
++        (counter >> 24) & 0xFF,
++        (counter >> 16) & 0xFF,
++        (counter >> 8) & 0xFF,
++        counter & 0xFF,
++      ]).bytes;
++      for (var i = 0; i < block.length && offset < data.length; i++, offset++) {
++        out[offset] = data[offset] ^ block[i];
++      }
++      counter++;
++    }
++    return out;
++  }
++
++  static List<int> _computeTag(
++    List<int> macKey,
++    List<int> nonce,
++    String id,
++    List<int> cipher,
++  ) => Hmac(
++    sha256,
++    macKey,
++  ).convert([...nonce, ...utf8.encode(id), ...cipher]).bytes;
++
++  static bool _constTimeEq(List<int> a, List<int> b) {
++    if (a.length != b.length) return false;
++    var diff = 0;
++    for (var i = 0; i < a.length; i++) {
++      diff |= a[i] ^ b[i];
++    }
++    return diff == 0;
++  }
++
++  static String _toHex(List<int> bytes) =>
++      bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
++
++  static List<int>? _fromHex(String s) {
++    if (s.isEmpty || s.length.isOdd) return null;
++    try {
++      return [
++        for (var i = 0; i < s.length; i += 2)
++          int.parse(s.substring(i, i + 2), radix: 16),
++      ];
++    } catch (_) {
++      return null;
++    }
++  }
++}
++
++class NfcFidoEvent {
++  const NfcFidoEvent({
++    required this.ok,
++    this.kind,
++    this.credentialId,
++    this.publicKey,
++    this.hmacSecret = false,
++    this.secret,
++    this.error,
++    this.message,
++  });
++
++  final bool ok;
++  final String? kind;
++  final String? credentialId;
++  final String? publicKey;
++  final bool hmacSecret;
++  final String? secret;
++  final String? error;
++  final String? message;
++
++  static NfcFidoEvent fromMap(Map<Object?, Object?> m) => NfcFidoEvent(
++    ok: m['ok'] == true,
++    kind: m['kind'] as String?,
++    credentialId: m['credentialId'] as String?,
++    publicKey: m['publicKey'] as String?,
++    hmacSecret: m['hmacSecret'] == true,
++    secret: m['secret'] as String?,
++    error: m['error'] as String?,
++    message: m['message'] as String?,
++  );
++}
++
++class PlatformNfcFido {
++  PlatformNfcFido._() {
++    _ch.setMethodCallHandler((call) async {
++      if (call.method == 'onResult' && call.arguments is Map) {
++        _events.add(NfcFidoEvent.fromMap(call.arguments as Map));
++      }
++    });
++  }
++
++  static final PlatformNfcFido instance = PlatformNfcFido._();
++  static const _ch = MethodChannel('kryfo/nfc_fido');
++  static const rpId = 'work.dreadful.kryfo';
++
++  final _events = StreamController<NfcFidoEvent>.broadcast();
++  Stream<NfcFidoEvent> get events => _events.stream;
++
++  Future<({bool supported, bool enabled})> isAvailable() async {
++    if (!Platform.isAndroid) return (supported: false, enabled: false);
++    try {
++      final r = await _ch.invokeMethod<Map<Object?, Object?>>('isAvailable');
++      return (
++        supported: r?['supported'] == true,
++        enabled: r?['enabled'] == true,
++      );
++    } catch (_) {
++      return (supported: false, enabled: false);
++    }
++  }
++
++  Future<bool> startEnroll({
++    required String userIdHex,
++    required String saltHex,
++    String userName = 'H-Kryfo Vault',
++  }) async {
++    if (!Platform.isAndroid) return false;
++    try {
++      return await _ch.invokeMethod<bool>('startEnroll', {
++            'rpId': rpId,
++            'userIdHex': userIdHex,
++            'userName': userName,
++            'saltHex': saltHex,
++          }) ==
++          true;
++    } catch (_) {
++      return false;
++    }
++  }
++
++  Future<bool> startUnlock({
++    required List<String> credentialIdsHex,
++    required String challengeHex,
++    String? saltHex,
++  }) async {
++    if (!Platform.isAndroid || credentialIdsHex.isEmpty) return false;
++    try {
++      return await _ch.invokeMethod<bool>('startUnlock', {
++            'rpId': rpId,
++            'credentialIdsHex': credentialIdsHex,
++            'challengeHex': challengeHex,
++            'saltHex': saltHex,
++          }) ==
++          true;
++    } catch (_) {
++      return false;
++    }
++  }
++
++  Future<void> stop() async {
++    if (!Platform.isAndroid) return;
++    try {
++      await _ch.invokeMethod<void>('stop');
++    } catch (_) {}
++  }
++}
+diff --git a/mobile/lib/screens/lock_screen.dart b/mobile/lib/screens/lock_screen.dart
+index 11485c23c..1b30392b8 100644
+--- a/mobile/lib/screens/lock_screen.dart
++++ b/mobile/lib/screens/lock_screen.dart
+@@ -3,12 +3,14 @@
+ // fingerprint prompt fires on entry; "use fingerprint" fires it again.
+ 
+ import 'dart:async';
++import 'dart:io';
+ 
+ import 'package:flutter/material.dart' hide LockState;
+ import 'package:flutter/services.dart';
+ import '../app_icon.dart' show AppFace, appFaceNow;
+ import '../dlog.dart';
+ import '../lock_state.dart';
++import '../nfc_fido.dart';
+ import '../pass_rules.dart';
+ import '../wipe.dart';
+ import '../widgets/confirm_sheet.dart';
+@@ -90,9 +92,46 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
+       // and a pin key that read as gone
+       if (_lock.keyNote == KeyNote.lost) unawaited(_lock.recheckLost());
+       _fingerWhenInFront();
++      _startNfcWhenInFront();
+     });
+   }
+ 
++  StreamSubscription<NfcFidoEvent>? _nfcSub;
++  AppLifecycleListener? _nfcLife;
++
++  void _startNfcWhenInFront() {
++    if (!mounted || !Platform.isAndroid || !_lock.hasNfcVaultSlots) return;
++    _nfcSub ??= PlatformNfcFido.instance.events.listen((ev) async {
++      if (!mounted || !_lock.locked) return;
++      final opened = await _lock.unlockWithNfc(ev);
++      if (opened) {
++        HapticFeedback.mediumImpact();
++      } else if (ev.ok) {
++        // valid key tapped in pinAndTap mode before the pin: subtle feedback
++        HapticFeedback.selectionClick();
++      }
++    });
++    _nfcLife ??= AppLifecycleListener(
++      onResume: _armNfc,
++      onPause: () => unawaited(PlatformNfcFido.instance.stop()),
++    );
++    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
++      unawaited(_armNfc());
++    }
++  }
++
++  Future<void> _armNfc() async {
++    if (!mounted || !_lock.locked || !_lock.hasNfcVaultSlots) return;
++    final slots = _lock.vaultNfc.fidoSlots;
++    if (slots.isEmpty) return;
++    final hmacSlot = slots.where((s) => s.hmacSecret).firstOrNull;
++    await PlatformNfcFido.instance.startUnlock(
++      credentialIdsHex: [for (final s in slots) s.credentialId],
++      challengeHex: VaultSlotCrypto.randomHex(32),
++      saltHex: hmacSlot?.saltHex,
++    );
++  }
++
+   // the prompt only while the app is in front: the pad goes up as the app
+   // leaves, and a prompt asked for then is gone on the way back
+   AppLifecycleListener? _toFront;
+@@ -130,6 +169,9 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
+   @override
+   void dispose() {
+     _lock.removeListener(_onLock);
++    _nfcSub?.cancel();
++    _nfcLife?.dispose();
++    if (Platform.isAndroid) unawaited(PlatformNfcFido.instance.stop());
+     _shake.dispose();
+     _toFront?.dispose();
+     _breath.dispose();
+@@ -199,6 +241,14 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
+           _busy = false;
+         });
+       }
++      // 2fa mode: vault pin accepted, silently waiting for the nfc key tap
++      if (result == PinResult.awaitingNfc && mounted) {
++        HapticFeedback.lightImpact();
++        setState(() {
++          _pin = '';
++          _busy = false;
++        });
++      }
+     }
+   }
+ 
+diff --git a/mobile/lib/screens/pins_screen.dart b/mobile/lib/screens/pins_screen.dart
+index 2556596ff..ab2237504 100644
+--- a/mobile/lib/screens/pins_screen.dart
++++ b/mobile/lib/screens/pins_screen.dart
+@@ -4,12 +4,14 @@
+ // install would. hidden chats read "Set up" everywhere but inside them, so
+ // the page never says whether there are any.
+ import 'dart:async';
++import 'dart:io';
+ 
+ import 'package:flutter/material.dart' hide LockState;
+ import 'package:flutter/services.dart';
+ 
+ import '../dlog.dart';
+ import '../lock_state.dart';
++import '../nfc_fido.dart';
+ import '../theme.dart';
+ import '../widgets/ease_size.dart';
+ import '../widgets/halo_buttons.dart';
+@@ -363,6 +365,20 @@ class _PinsScreenState extends State<PinsScreen> {
+                         stateColor: HaloColors.violet,
+                         onTap: on ? _hiddenRow : null,
+                       ),
++                    if (_host.decoyAndVault && vault && Platform.isAndroid)
++                      _ExtraRow(
++                        icon: Icons.nfc,
++                        tint: HaloColors.violet,
++                        name: 'Hardware key (NFC)',
++                        line: 'FIDO2 key for opening the vault',
++                        state: _lock.hasNfcVaultSlots
++                            ? '${_lock.vaultNfc.fidoSlots.length} key'
++                            : l10n.commonOff,
++                        stateColor: _lock.hasNfcVaultSlots
++                            ? HaloColors.violet
++                            : HaloColors.text,
++                        onTap: on ? _nfcRow : null,
++                      ),
+                     if (_host.decoyAndVault)
+                       _HowRow(
+                         onTap: () =>
+@@ -1002,3 +1018,339 @@ class _Toggle extends StatelessWidget {
+     );
+   }
+ }
++
++extension on _PinsScreenState {
++  Future<void> _nfcRow() async {
++    final vaultKey = _lock.openVaultKey;
++    if (vaultKey == null || vaultKey.isEmpty) return;
++    await showModalBottomSheet<void>(
++      context: context,
++      isScrollControlled: true,
++      backgroundColor: Colors.transparent,
++      builder: (_) => _VaultNfcSheet(lock: _lock, vaultKey: vaultKey),
++    );
++  }
++}
++
++class _VaultNfcSheet extends StatefulWidget {
++  const _VaultNfcSheet({required this.lock, required this.vaultKey});
++  final LockState lock;
++  final String vaultKey;
++
++  @override
++  State<_VaultNfcSheet> createState() => _VaultNfcSheetState();
++}
++
++class _VaultNfcSheetState extends State<_VaultNfcSheet> {
++  bool _supported = true;
++  bool _enabled = true;
++  bool _enrolling = false;
++  String? _status;
++  String? _newRecovery;
++  StreamSubscription<NfcFidoEvent>? _sub;
++
++  @override
++  void initState() {
++    super.initState();
++    unawaited(_checkNfc());
++  }
++
++  Future<void> _checkNfc() async {
++    final info = await PlatformNfcFido.instance.isAvailable();
++    if (!mounted) return;
++    setState(() {
++      _supported = info.supported;
++      _enabled = info.enabled;
++    });
++  }
++
++  @override
++  void dispose() {
++    _sub?.cancel();
++    unawaited(PlatformNfcFido.instance.stop());
++    super.dispose();
++  }
++
++  Future<String?> _askPin(String title) async {
++    final c = TextEditingController();
++    final res = await showDialog<String>(
++      context: context,
++      builder: (ctx) => AlertDialog(
++        backgroundColor: HaloColors.surface2,
++        title: Text(title, style: HaloType.sans(size: 16, color: HaloColors.text)),
++        content: TextField(
++          controller: c,
++          obscureText: true,
++          autofocus: true,
++          keyboardType: TextInputType.number,
++          style: HaloType.sans(size: 16, color: HaloColors.text),
++          decoration: const InputDecoration(hintText: 'Vault PIN'),
++        ),
++        actions: [
++          TextButton(
++            onPressed: () => Navigator.pop(ctx),
++            child: const Text('Cancel'),
++          ),
++          TextButton(
++            onPressed: () => Navigator.pop(ctx, c.text),
++            child: const Text('OK'),
++          ),
++        ],
++      ),
++    );
++    c.dispose();
++    return res;
++  }
++
++  Future<void> _enrollKey() async {
++    final cfg = widget.lock.vaultNfc;
++    String? pin;
++    if (cfg.mode == NfcUnlockMode.pinAndTap) {
++      pin = await _askPin('Enter Vault PIN for 2FA');
++      if (pin == null || pin.isEmpty) return;
++    }
++    final saltHex = cfg.fidoSlots.firstOrNull?.saltHex ??
++        VaultSlotCrypto.randomHex(32);
++    final userIdHex = VaultSlotCrypto.randomHex(16);
++
++    await _sub?.cancel();
++    _sub = PlatformNfcFido.instance.events.listen((ev) async {
++      if (!mounted) return;
++      await PlatformNfcFido.instance.stop();
++      await _sub?.cancel();
++      _sub = null;
++      if (!ev.ok || ev.credentialId == null || ev.publicKey == null) {
++        setState(() {
++          _enrolling = false;
++          _status = 'Error: ${ev.error ?? "tap failed"}';
++        });
++        return;
++      }
++      final secretHex = ev.secret ?? '';
++      if (secretHex.isEmpty) {
++        setState(() {
++          _enrolling = false;
++          _status = 'Key did not return hmac-secret';
++        });
++        return;
++      }
++      final nextIndex = cfg.fidoSlots.length + 1;
++      final slot = VaultSlotCrypto.wrapFidoSlot(
++        id: VaultSlotCrypto.randomHex(8),
++        label: 'NFC Key #$nextIndex',
++        credentialId: ev.credentialId!,
++        publicKey: ev.publicKey!,
++        hmacSecret: ev.hmacSecret,
++        saltHex: saltHex,
++        secretHex: secretHex,
++        vaultKeyHex: widget.vaultKey,
++        pin: pin,
++      );
++      await widget.lock.saveVaultNfcConfig(
++        cfg.copyWith(slots: [...cfg.slots, slot]),
++      );
++      if (!mounted) return;
++      setState(() {
++        _enrolling = false;
++        _status = 'Enrolled ${slot.label}';
++      });
++    });
++
++    final started = await PlatformNfcFido.instance.startEnroll(
++      userIdHex: userIdHex,
++      saltHex: saltHex,
++    );
++    if (!mounted) return;
++    setState(() {
++      _enrolling = started;
++      _status = started ? 'Tap your NFC FIDO2 key now...' : 'NFC unavailable';
++    });
++  }
++
++  Future<void> _addRecovery() async {
++    final cfg = widget.lock.vaultNfc;
++    final recHex = VaultSlotCrypto.randomHex(32);
++    final slot = VaultSlotCrypto.wrapRecoverySlot(
++      id: VaultSlotCrypto.randomHex(8),
++      label: 'Recovery #${cfg.recoverySlots.length + 1}',
++      recoveryKeyHex: recHex,
++      vaultKeyHex: widget.vaultKey,
++    );
++    await widget.lock.saveVaultNfcConfig(
++      cfg.copyWith(slots: [...cfg.slots, slot]),
++    );
++    if (!mounted) return;
++    setState(() {
++      _newRecovery = recHex;
++      _status = 'Save this recovery key offline';
++    });
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final cfg = widget.lock.vaultNfc;
++    return Container(
++      decoration: BoxDecoration(
++        color: HaloColors.surface,
++        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
++      ),
++      child: SingleChildScrollView(
++        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
++        child: Column(
++          crossAxisAlignment: CrossAxisAlignment.start,
++          mainAxisSize: MainAxisSize.min,
++          children: [
++            const Center(child: SheetHandle()),
++            const SizedBox(height: 14),
++            Text(
++              'Vault NFC FIDO2',
++              style: HaloType.sans(size: 18, color: HaloColors.text),
++            ),
++            const SizedBox(height: 6),
++            Text(
++              !_supported
++                  ? 'NFC hardware not detected.'
++                  : !_enabled
++                  ? 'Enable NFC in Android settings first.'
++                  : 'Slots live only inside the vault. The lock screen shows nothing.',
++              style: HaloType.sans(size: 13, color: HaloColors.text2),
++            ),
++            const SizedBox(height: 16),
++            Row(
++              children: [
++                Expanded(
++                  child: ChoiceChip(
++                    label: const Text('PIN + NFC (2FA)'),
++                    selected: cfg.mode == NfcUnlockMode.pinAndTap,
++                    onSelected: (_) async {
++                      await widget.lock.saveVaultNfcConfig(
++                        cfg.copyWith(
++                          mode: NfcUnlockMode.pinAndTap,
++                          pinFallbackDisabled: false,
++                        ),
++                      );
++                      if (mounted) setState(() {});
++                    },
++                  ),
++                ),
++                const SizedBox(width: 8),
++                Expanded(
++                  child: ChoiceChip(
++                    label: const Text('NFC tap only'),
++                    selected: cfg.mode == NfcUnlockMode.tapOnly,
++                    onSelected: (_) async {
++                      await widget.lock.saveVaultNfcConfig(
++                        cfg.copyWith(mode: NfcUnlockMode.tapOnly),
++                      );
++                      if (mounted) setState(() {});
++                    },
++                  ),
++                ),
++              ],
++            ),
++            if (cfg.mode == NfcUnlockMode.tapOnly) ...[
++              const SizedBox(height: 10),
++              _Toggle(
++                label: 'Disable PIN-only fallback',
++                line: 'Requires NFC key or recovery key to open the vault.',
++                on: cfg.pinFallbackDisabled,
++                onTap: () async {
++                  await widget.lock.saveVaultNfcConfig(
++                    cfg.copyWith(pinFallbackDisabled: !cfg.pinFallbackDisabled),
++                  );
++                  if (mounted) setState(() {});
++                },
++              ),
++            ],
++            const SizedBox(height: 12),
++            if (_status != null)
++              Padding(
++                padding: const EdgeInsets.only(bottom: 10),
++                child: Text(
++                  _status!,
++                  style: HaloType.sans(size: 13, color: HaloColors.violet),
++                ),
++              ),
++            if (_newRecovery != null) ...[
++              Container(
++                padding: const EdgeInsets.all(12),
++                decoration: BoxDecoration(
++                  color: HaloColors.surface2,
++                  borderRadius: BorderRadius.circular(10),
++                ),
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.start,
++                  children: [
++                    SelectableText(
++                      _newRecovery!,
++                      style: HaloType.mono(size: 12, color: HaloColors.text),
++                    ),
++                    const SizedBox(height: 6),
++                    TextButton(
++                      onPressed: () {
++                        Clipboard.setData(ClipboardData(text: _newRecovery!));
++                      },
++                      child: const Text('Copy recovery key'),
++                    ),
++                  ],
++                ),
++              ),
++              const SizedBox(height: 12),
++            ],
++            for (final s in cfg.slots)
++              ListTile(
++                dense: true,
++                contentPadding: EdgeInsets.zero,
++                leading: Icon(
++                  s.isRecovery ? Icons.key_outlined : Icons.nfc,
++                  color: HaloColors.violet,
++                ),
++                title: Text(
++                  s.label,
++                  style: HaloType.sans(size: 14, color: HaloColors.text),
++                ),
++                subtitle: Text(
++                  s.isRecovery
++                      ? 'Recovery slot'
++                      : (s.hmacSecret ? 'FIDO2 hmac-secret' : 'FIDO2'),
++                  style: HaloType.sans(size: 12, color: HaloColors.text2),
++                ),
++                trailing: IconButton(
++                  icon: Icon(Icons.delete_outline, color: HaloColors.rose),
++                  onPressed: () async {
++                    final next = cfg.slots.where((x) => x.id != s.id).toList();
++                    await widget.lock.saveVaultNfcConfig(
++                      cfg.copyWith(slots: next),
++                    );
++                    if (mounted) setState(() {});
++                  },
++                ),
++              ),
++            const SizedBox(height: 12),
++            Row(
++              children: [
++                Expanded(
++                  child: FilledButton(
++                    onPressed: _enrolling || !_supported || !_enabled
++                        ? null
++                        : _enrollKey,
++                    child: Text(
++                      _enrolling ? 'Waiting for tap...' : 'Add NFC Key',
++                    ),
++                  ),
++                ),
++                const SizedBox(width: 8),
++                Expanded(
++                  child: OutlinedButton(
++                    onPressed: _addRecovery,
++                    child: const Text('Add Recovery'),
++                  ),
++                ),
++              ],
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
+diff --git a/mobile/test/nfc_fido_test.dart b/mobile/test/nfc_fido_test.dart
+new file mode 100644
+index 000000000..b8903531e
+--- /dev/null
++++ b/mobile/test/nfc_fido_test.dart
+@@ -0,0 +1,104 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++import 'package:flutter_test/flutter_test.dart';
++import 'package:kryfo/nfc_fido.dart';
++
++void main() {
++  test('tapOnly fido slot wraps and unwraps vault key', () {
++    final secret = VaultSlotCrypto.randomHex(32);
++    final salt = VaultSlotCrypto.randomHex(32);
++    const vaultKey =
++        '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
++
++    final slot = VaultSlotCrypto.wrapFidoSlot(
++      id: 'slot1',
++      label: 'Thetis #1',
++      credentialId: 'aabbccdd',
++      publicKey: '11223344',
++      hmacSecret: true,
++      saltHex: salt,
++      secretHex: secret,
++      vaultKeyHex: vaultKey,
++    );
++
++    expect(VaultSlotCrypto.unwrapFidoSlot(slot, secretHex: secret), vaultKey);
++    expect(
++      VaultSlotCrypto.unwrapFidoSlot(
++        slot,
++        secretHex: VaultSlotCrypto.randomHex(32),
++      ),
++      isNull,
++    );
++  });
++
++  test('pinAndTap fido slot requires both pin and hardware secret', () {
++    final secret = VaultSlotCrypto.randomHex(32);
++    final salt = VaultSlotCrypto.randomHex(32);
++    const vaultKey =
++        'fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210';
++
++    final slot = VaultSlotCrypto.wrapFidoSlot(
++      id: 'slot2',
++      label: 'Thetis #2',
++      credentialId: 'deadbeef',
++      publicKey: '55667788',
++      hmacSecret: true,
++      saltHex: salt,
++      secretHex: secret,
++      vaultKeyHex: vaultKey,
++      pin: '1337',
++    );
++
++    expect(VaultSlotCrypto.unwrapFidoSlot(slot, secretHex: secret), isNull);
++    expect(
++      VaultSlotCrypto.unwrapFidoSlot(slot, secretHex: secret, pin: '0000'),
++      isNull,
++    );
++    expect(
++      VaultSlotCrypto.unwrapFidoSlot(slot, secretHex: secret, pin: '1337'),
++      vaultKey,
++    );
++  });
++
++  test('recovery slot and config encode/decode roundtrip', () {
++    final rec = VaultSlotCrypto.randomHex(32);
++    const vaultKey =
++        'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
++    final rSlot = VaultSlotCrypto.wrapRecoverySlot(
++      id: 'rec1',
++      label: 'Recovery #1',
++      recoveryKeyHex: rec,
++      vaultKeyHex: vaultKey,
++    );
++
++    final cfg = VaultNfcConfig(
++      mode: NfcUnlockMode.tapOnly,
++      pinFallbackDisabled: true,
++      slots: [rSlot],
++    );
++    final decoded = VaultNfcConfig.decode(cfg.encode());
++    expect(decoded.mode, NfcUnlockMode.tapOnly);
++    expect(decoded.pinFallbackDisabled, isTrue);
++    expect(decoded.recoverySlots, hasLength(1));
++    expect(
++      VaultSlotCrypto.unwrapRecoverySlot(
++        decoded.recoverySlots.first,
++        rec.toUpperCase(),
++      ),
++      vaultKey,
++    );
++    expect(
++      VaultSlotCrypto.unwrapRecoverySlot(decoded.recoverySlots.first, 'wrong'),
++      isNull,
++    );
++  });
++
++  test('dummy config is indistinguishable in shape but reports disabled', () {
++    final d = VaultNfcConfig.dummy();
++    final decoded = VaultNfcConfig.decode(d.encode());
++    expect(decoded.enabled, isFalse);
++    expect(decoded.fidoSlots, isEmpty);
++    expect(decoded.recoverySlots, isEmpty);
++    expect(decoded.slots, hasLength(1));
++    expect(decoded.slots.first.isDummy, isTrue);
++  });
++}
