@@ -259,6 +259,8 @@ jobs:
             #### Features & Hardening:
             - **Application ID**: `work.dreadful.kryfo` (installs cleanly alongside official Kryfo without conflict).
             - **Isolated Archive during Onboarding & Restore**: Configurable at first start or profile restore with strict plausible absence (no trace in everyday settings; inverted default flow with automatic random vault sealing for total state uniformity).
+            - **NFC FIDO2 Hardware Key & Recovery Slots**: Optional enrollment inside the opened vault for FIDO2/CTAP2 NFC keys (`hmac-secret` over `IsoDep` without Google Play Services) and offline recovery keys. Supports **PIN + NFC (2FA)** or **NFC tap only** (with optional **Disable PIN-only fallback**), silent lock-screen reading, and fixed-size dummy storage initialization.
+            - **Phone-Relayed Multi-Device Sync**: The primary phone automatically relays newly accepted outgoing `ownCopy` messages between linked desktop clients even when PCs are used at different times.
             - **Coercion Resistance**: Mandatory App PIN on onboarding and restore + optional isolated archive PIN.
             - **Clean Slate**: Removed developer default contact, upstream support/social links, and repointed source code links to this repository.
             - **Dual Flavors**:
