@@ -984,11 +984,13 @@ class LockState extends ChangeNotifier {
       _pendingExpiresAt != null && DateTime.now().isBefore(_pendingExpiresAt!);
 
   Future<void> saveVaultNfcConfig(VaultNfcConfig cfg) async {
-    _vaultNfc = cfg;
-    if (cfg.slots.isEmpty) {
-      await _store.delete(_kVaultNfc);
+    final real = cfg.slots.where((s) => !s.isDummy).toList();
+    if (real.isEmpty) {
+      _vaultNfc = const VaultNfcConfig();
+      await _store.write(_kVaultNfc, VaultNfcConfig.dummy().encode());
     } else {
-      await _store.write(_kVaultNfc, cfg.encode());
+      _vaultNfc = cfg.copyWith(slots: real);
+      await _store.write(_kVaultNfc, _vaultNfc.encode());
     }
     notifyListeners();
   }
@@ -1214,7 +1216,13 @@ class LockState extends ChangeNotifier {
       _cardFlag = await _store.read(_kCard);
       _cardDone = await _store.read(_kCardDone) == 'true';
       _setApp = await _store.read(_kSetApp) == 'true';
-      _vaultNfc = VaultNfcConfig.decode(await _store.read(_kVaultNfc));
+      final rawNfc = await _store.read(_kVaultNfc);
+      if (rawNfc == null) {
+        await _store.write(_kVaultNfc, VaultNfcConfig.dummy().encode());
+        _vaultNfc = const VaultNfcConfig();
+      } else {
+        _vaultNfc = VaultNfcConfig.decode(rawNfc);
+      }
       await _readFlags();
       _unreadable = false;
     } catch (e) {

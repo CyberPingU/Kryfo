@@ -91,4 +91,14 @@ void main() {
       isNull,
     );
   });
+
+  test('dummy config is indistinguishable in shape but reports disabled', () {
+    final d = VaultNfcConfig.dummy();
+    final decoded = VaultNfcConfig.decode(d.encode());
+    expect(decoded.enabled, isFalse);
+    expect(decoded.fidoSlots, isEmpty);
+    expect(decoded.recoverySlots, isEmpty);
+    expect(decoded.slots, hasLength(1));
+    expect(decoded.slots.first.isDummy, isTrue);
+  });
 }

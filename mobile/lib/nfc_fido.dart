@@ -52,6 +52,7 @@ class VaultNfcSlot {
   final String tagHex;
 
   bool get isRecovery => kind == 'recovery';
+  bool get isDummy => kind == 'none';
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -116,15 +117,33 @@ class VaultNfcConfig {
   final bool pinFallbackDisabled;
   final List<VaultNfcSlot> slots;
 
-  bool get enabled => slots.any((s) => !s.isRecovery);
+  bool get enabled => slots.any((s) => !s.isRecovery && !s.isDummy);
   List<VaultNfcSlot> get fidoSlots => [
     for (final s in slots)
-      if (!s.isRecovery) s,
+      if (!s.isRecovery && !s.isDummy) s,
   ];
   List<VaultNfcSlot> get recoverySlots => [
     for (final s in slots)
       if (s.isRecovery) s,
   ];
+
+  // fixed-shape dummy record so every install holds the same storage key
+  static VaultNfcConfig dummy() => VaultNfcConfig(
+    slots: [
+      VaultNfcSlot(
+        id: VaultSlotCrypto.randomHex(8),
+        label: 'NFC Key #1',
+        kind: 'none',
+        credentialId: VaultSlotCrypto.randomHex(32),
+        publicKey: VaultSlotCrypto.randomHex(77),
+        hmacSecret: false,
+        saltHex: VaultSlotCrypto.randomHex(32),
+        nonceHex: VaultSlotCrypto.randomHex(16),
+        cipherHex: VaultSlotCrypto.randomHex(64),
+        tagHex: VaultSlotCrypto.randomHex(32),
+      ),
+    ],
+  );
 
   VaultNfcConfig copyWith({
     NfcUnlockMode? mode,
