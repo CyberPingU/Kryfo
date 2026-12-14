@@ -11790,4 +11790,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pinsNfcPinBlocked => 'PIN della chiavetta bloccato.';
+
+  @override
+  String get pinsNfcAddTag => 'Aggiungi tag NFC';
+
+  @override
+  String get pinsNfcTapTagNow => 'Avvicina ora un tag NFC riscrivibile...';
+
+  @override
+  String get pinsNfcTagSlot => 'Tag NFC (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => 'Nota: i tag NFC normali salvano un segreto statico e sono clonabili; usa PIN + NFC per maggiore sicurezza.';
+
+  @override
+  String get pinsNfcNotNdef => 'Questo tag non supporta NDEF.';
+
+  @override
+  String get pinsNfcReadOnly => 'Questo tag NFC è in sola lettura.';
+
+  @override
+  String get pinsNfcTooSmall => 'Spazio insufficiente su questo tag NFC.';
 }

@@ -11788,4 +11788,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+
+  @override
+  String get pinsNfcAddTag => 'Adicionar tag NFC';
+
+  @override
+  String get pinsNfcTapTagNow => 'Aproxime agora uma tag NFC gravável...';
+
+  @override
+  String get pinsNfcTagSlot => 'Tag NFC (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => 'Nota: tags NFC comuns armazenam um segredo estático e podem ser clonadas; use PIN + NFC para maior segurança.';
+
+  @override
+  String get pinsNfcNotNdef => 'Esta tag não suporta NDEF.';
+
+  @override
+  String get pinsNfcReadOnly => 'Esta tag NFC é somente leitura.';
+
+  @override
+  String get pinsNfcTooSmall => 'Esta tag NFC não tem espaço suficiente.';
 }

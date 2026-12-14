@@ -101,4 +101,42 @@ void main() {
     expect(decoded.slots, hasLength(1));
     expect(decoded.slots.first.isDummy, isTrue);
   });
+
+  test('ndef slot wraps and unwraps in both tapOnly and pinAndTap', () {
+    final secret = VaultSlotCrypto.randomHex(32);
+    const vaultKey =
+        '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+
+    final tapSlot = VaultSlotCrypto.wrapNdefSlot(
+      id: 'ndef1',
+      label: 'NFC Tag #1',
+      credentialId: '00112233445566778899aabbccddeeff',
+      secretHex: secret,
+      vaultKeyHex: vaultKey,
+    );
+    expect(tapSlot.isNdef, isTrue);
+    expect(VaultSlotCrypto.unwrapFidoSlot(tapSlot, secretHex: secret), vaultKey);
+    expect(
+      VaultSlotCrypto.unwrapFidoSlot(
+        tapSlot,
+        secretHex: VaultSlotCrypto.randomHex(32),
+      ),
+      isNull,
+    );
+
+    final pinSlot = VaultSlotCrypto.wrapNdefSlot(
+      id: 'ndef2',
+      label: 'NFC Tag #2',
+      credentialId: 'ffeeddccbbaa99887766554433221100',
+      secretHex: secret,
+      vaultKeyHex: vaultKey,
+      pin: '4242',
+    );
+    expect(pinSlot.isNdef, isTrue);
+    expect(VaultSlotCrypto.unwrapFidoSlot(pinSlot, secretHex: secret), isNull);
+    expect(
+      VaultSlotCrypto.unwrapFidoSlot(pinSlot, secretHex: secret, pin: '4242'),
+      vaultKey,
+    );
+  });
 }

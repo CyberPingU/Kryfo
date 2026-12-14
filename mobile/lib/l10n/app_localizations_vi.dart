@@ -11718,4 +11718,25 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+
+  @override
+  String get pinsNfcAddTag => 'Thêm thẻ NFC';
+
+  @override
+  String get pinsNfcTapTagNow => 'Chạm thẻ NFC có thể ghi ngay bây giờ...';
+
+  @override
+  String get pinsNfcTagSlot => 'Thẻ NFC (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => 'Lưu ý: thẻ NFC thông thường lưu bí mật tĩnh và có thể bị sao chép; hãy dùng PIN + NFC để bảo mật hơn.';
+
+  @override
+  String get pinsNfcNotNdef => 'Thẻ này không hỗ trợ NDEF.';
+
+  @override
+  String get pinsNfcReadOnly => 'Thẻ NFC này chỉ đọc.';
+
+  @override
+  String get pinsNfcTooSmall => 'Thẻ NFC này không đủ dung lượng.';
 }

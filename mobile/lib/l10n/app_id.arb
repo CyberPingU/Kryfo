@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "Tambah tag NFC",
+  "pinsNfcTapTagNow": "Tempelkan tag NFC yang dapat ditulis sekarang...",
+  "pinsNfcTagSlot": "Tag NFC (NDEF)",
+  "pinsNfcTagWarning": "Catatan: tag NFC biasa menyimpan rahasia statis dan dapat dikloning; gunakan PIN + NFC untuk keamanan lebih tinggi.",
+  "pinsNfcNotNdef": "Tag ini tidak mendukung NDEF.",
+  "pinsNfcReadOnly": "Tag NFC ini hanya-baca.",
+  "pinsNfcTooSmall": "Tag NFC ini tidak memiliki cukup ruang."
 }

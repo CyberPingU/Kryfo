@@ -3346,5 +3346,12 @@
   "pinsNfcAskFidoPinTitle": "Inserisci il PIN della chiavetta",
   "pinsNfcFidoPinHint": "PIN FIDO2",
   "pinsNfcPinInvalid": "PIN della chiavetta errato.",
-  "pinsNfcPinBlocked": "PIN della chiavetta bloccato."
+  "pinsNfcPinBlocked": "PIN della chiavetta bloccato.",
+  "pinsNfcAddTag": "Aggiungi tag NFC",
+  "pinsNfcTapTagNow": "Avvicina ora un tag NFC riscrivibile...",
+  "pinsNfcTagSlot": "Tag NFC (NDEF)",
+  "pinsNfcTagWarning": "Nota: i tag NFC normali salvano un segreto statico e sono clonabili; usa PIN + NFC per maggiore sicurezza.",
+  "pinsNfcNotNdef": "Questo tag non supporta NDEF.",
+  "pinsNfcReadOnly": "Questo tag NFC è in sola lettura.",
+  "pinsNfcTooSmall": "Spazio insufficiente su questo tag NFC."
 }

@@ -41,7 +41,7 @@ class VaultNfcSlot {
   final String id;
   final String label;
 
-  /// 'fido2' or 'recovery'
+  /// 'fido2', 'ndef', 'recovery', or 'none'
   final String kind;
   final String credentialId;
   final String publicKey;
@@ -51,6 +51,7 @@ class VaultNfcSlot {
   final String cipherHex;
   final String tagHex;
 
+  bool get isNdef => kind == 'ndef';
   bool get isRecovery => kind == 'recovery';
   bool get isDummy => kind == 'none';
 
@@ -220,6 +221,29 @@ class VaultSlotCrypto {
     );
   }
 
+  static VaultNfcSlot wrapNdefSlot({
+    required String id,
+    required String label,
+    required String credentialId,
+    required String secretHex,
+    required String vaultKeyHex,
+    String? pin,
+  }) {
+    final secretBytes = _fromHex(secretHex)!;
+    final ikm = pin == null ? secretBytes : [...secretBytes, ...utf8.encode(pin)];
+    return _wrapWithIkm(
+      id: id,
+      label: label,
+      kind: 'ndef',
+      credentialId: credentialId,
+      publicKey: '',
+      hmacSecret: false,
+      saltHex: randomHex(32),
+      ikm: ikm,
+      vaultKeyHex: vaultKeyHex,
+    );
+  }
+
   static VaultNfcSlot wrapRecoverySlot({
     required String id,
     required String label,
@@ -246,7 +270,7 @@ class VaultSlotCrypto {
     required String secretHex,
     String? pin,
   }) {
-    if (slot.isRecovery) return null;
+    if (slot.isRecovery || slot.isDummy) return null;
     final secretBytes = _fromHex(secretHex);
     if (secretBytes == null) return null;
     final ikm = pin == null ? secretBytes : [...secretBytes, ...utf8.encode(pin)];
@@ -456,18 +480,31 @@ class PlatformNfcFido {
     }
   }
 
+  Future<bool> startNdefEnroll() async {
+    if (!Platform.isAndroid) return false;
+    try {
+      return await _ch.invokeMethod<bool>('startNdefEnroll') == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<bool> startUnlock({
     required List<String> credentialIdsHex,
     required String challengeHex,
     String? saltHex,
+    bool allowNdef = false,
   }) async {
-    if (!Platform.isAndroid || credentialIdsHex.isEmpty) return false;
+    if (!Platform.isAndroid || (credentialIdsHex.isEmpty && !allowNdef)) {
+      return false;
+    }
     try {
       return await _ch.invokeMethod<bool>('startUnlock', {
             'rpId': rpId,
             'credentialIdsHex': credentialIdsHex,
             'challengeHex': challengeHex,
             'saltHex': saltHex,
+            'allowNdef': allowNdef,
           }) ==
           true;
     } catch (_) {

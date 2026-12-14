@@ -20373,6 +20373,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Security key PIN is blocked.'**
   String get pinsNfcPinBlocked;
+
+  /// No description provided for @pinsNfcAddTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add NFC Tag'**
+  String get pinsNfcAddTag;
+
+  /// No description provided for @pinsNfcTapTagNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a writable NFC tag now...'**
+  String get pinsNfcTapTagNow;
+
+  /// No description provided for @pinsNfcTagSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC tag (NDEF)'**
+  String get pinsNfcTagSlot;
+
+  /// No description provided for @pinsNfcTagWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: plain NFC tags store a static secret and can be cloned; use PIN + NFC for stronger security.'**
+  String get pinsNfcTagWarning;
+
+  /// No description provided for @pinsNfcNotNdef.
+  ///
+  /// In en, this message translates to:
+  /// **'This tag does not support NDEF.'**
+  String get pinsNfcNotNdef;
+
+  /// No description provided for @pinsNfcReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This NFC tag is read-only.'**
+  String get pinsNfcReadOnly;
+
+  /// No description provided for @pinsNfcTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'This NFC tag does not have enough storage.'**
+  String get pinsNfcTooSmall;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

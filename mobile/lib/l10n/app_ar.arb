@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "إضافة علامة NFC",
+  "pinsNfcTapTagNow": "قرّب علامة NFC قابلة للكتابة الآن...",
+  "pinsNfcTagSlot": "علامة NFC (NDEF)",
+  "pinsNfcTagWarning": "ملاحظة: تخزن علامات NFC العادية سراً ثابتاً ويمكن استنساخها؛ استخدم PIN + NFC لأمان أقوى.",
+  "pinsNfcNotNdef": "هذه العلامة لا تدعم NDEF.",
+  "pinsNfcReadOnly": "علامة NFC هذه للقراءة فقط.",
+  "pinsNfcTooSmall": "لا توجد مساحة كافية على علامة NFC هذه."
 }

@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "Добавить NFC-метку",
+  "pinsNfcTapTagNow": "Приложите перезаписываемую NFC-метку...",
+  "pinsNfcTagSlot": "NFC-метка (NDEF)",
+  "pinsNfcTagWarning": "Примечание: обычные NFC-метки хранят статический секрет и могут быть клонированы; используйте ПИН + NFC для большей надёжности.",
+  "pinsNfcNotNdef": "Эта метка не поддерживает NDEF.",
+  "pinsNfcReadOnly": "Эта NFC-метка доступна только для чтения.",
+  "pinsNfcTooSmall": "На этой NFC-метке недостаточно памяти."
 }

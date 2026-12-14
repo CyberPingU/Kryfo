@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "Додати NFC-мітку",
+  "pinsNfcTapTagNow": "Прикладіть перезаписувану NFC-мітку...",
+  "pinsNfcTagSlot": "NFC-мітка (NDEF)",
+  "pinsNfcTagWarning": "Примітка: звичайні NFC-мітки зберігають статичний секрет і можуть бути клоновані; використовуйте ПІН + NFC для кращого захисту.",
+  "pinsNfcNotNdef": "Ця мітка не підтримує NDEF.",
+  "pinsNfcReadOnly": "Ця NFC-мітка лише для читання.",
+  "pinsNfcTooSmall": "На цій NFC-мітці недостатньо пам'яті."
 }

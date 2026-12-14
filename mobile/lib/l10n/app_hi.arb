@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "NFC टैग जोड़ें",
+  "pinsNfcTapTagNow": "अब लिखने योग्य NFC टैग टैप करें...",
+  "pinsNfcTagSlot": "NFC टैग (NDEF)",
+  "pinsNfcTagWarning": "नोट: सामान्य NFC टैग एक स्थिर सीक्रेट रखते हैं और क्लोन किए जा सकते हैं; बेहतर सुरक्षा के लिए PIN + NFC उपयोग करें।",
+  "pinsNfcNotNdef": "यह टैग NDEF का समर्थन नहीं करता।",
+  "pinsNfcReadOnly": "यह NFC टैग केवल पढ़ने के लिए है।",
+  "pinsNfcTooSmall": "इस NFC टैग में पर्याप्त स्थान नहीं है।"
 }

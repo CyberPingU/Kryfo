@@ -2,9 +2,13 @@
 package app.kryfo
 
 import android.app.Activity
+import android.nfc.NdefMessage
+import android.nfc.NdefRecord
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
+import android.nfc.tech.Ndef
+import android.nfc.tech.NdefFormatable
 import android.os.Handler
 import android.os.Looper
 import io.flutter.plugin.common.MethodCall
@@ -46,11 +50,14 @@ class NfcFido(
             val fidoPin: String? = null,
         ) : Mode()
 
+        object EnrollNdef : Mode()
+
         data class Unlock(
             val rpId: String,
             val credentialIds: List<ByteArray>,
             val challenge: ByteArray,
             val salt: ByteArray?,
+            val allowNdef: Boolean = false,
         ) : Mode()
     }
 
@@ -85,26 +92,35 @@ class NfcFido(
                     return
                 }
                 mode = Mode.Enroll(rpId, userId, userName, salt, fidoPin)
-                result.success(startReader())
+                result.success(startReader(skipNdefCheck = true))
+            }
+            "startNdefEnroll" -> {
+                mode = Mode.EnrollNdef
+                result.success(startReader(skipNdefCheck = false))
             }
             "startUnlock" -> {
                 val rpId = call.argument<String>("rpId")
-                val idsHex = call.argument<List<String>>("credentialIdsHex")
-                val challengeHex = call.argument<String>("challengeHex")
+                val idsHex = call.argument<List<String>>("credentialIdsHex") ?: emptyList()
+                val challengeHex = call.argument<String?>("challengeHex")
                 val saltHex = call.argument<String?>("saltHex")
-                if (rpId.isNullOrEmpty() || idsHex.isNullOrEmpty() || challengeHex.isNullOrEmpty()) {
+                val allowNdef = call.argument<Boolean>("allowNdef") ?: false
+                if (rpId.isNullOrEmpty() || (idsHex.isEmpty() && !allowNdef)) {
                     result.error("bad_args", "missing unlock arguments", null)
                     return
                 }
+                if (idsHex.isNotEmpty() && challengeHex.isNullOrEmpty()) {
+                    result.error("bad_args", "missing challenge", null)
+                    return
+                }
                 val ids = idsHex.mapNotNull { fromHex(it) }
-                val challenge = fromHex(challengeHex)
+                val challenge = if (challengeHex != null) fromHex(challengeHex) else ByteArray(0)
                 val salt = if (saltHex != null) fromHex(saltHex) else null
                 if (ids.size != idsHex.size || challenge == null || (salt != null && salt.size != 32)) {
                     result.error("bad_args", "invalid unlock hex", null)
                     return
                 }
-                mode = Mode.Unlock(rpId, ids, challenge, salt)
-                result.success(startReader())
+                mode = Mode.Unlock(rpId, ids, challenge, salt, allowNdef)
+                result.success(startReader(skipNdefCheck = !allowNdef))
             }
             "stop" -> {
                 stop()
@@ -114,13 +130,15 @@ class NfcFido(
         }
     }
 
-    private fun startReader(): Boolean {
+    private fun startReader(skipNdefCheck: Boolean = true): Boolean {
         val adapter = NfcAdapter.getDefaultAdapter(activity) ?: return false
         if (!adapter.isEnabled) return false
-        val flags = NfcAdapter.FLAG_READER_NFC_A or
+        var flags = NfcAdapter.FLAG_READER_NFC_A or
             NfcAdapter.FLAG_READER_NFC_B or
-            NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK or
             NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS
+        if (skipNdefCheck) {
+            flags = flags or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK
+        }
         adapter.enableReaderMode(activity, this, flags, null)
         return true
     }
@@ -135,6 +153,44 @@ class NfcFido(
 
     override fun onTagDiscovered(tag: Tag) {
         val current = mode ?: return
+        if (current is Mode.EnrollNdef) {
+            try {
+                emit(runEnrollNdef(tag))
+            } catch (e: Exception) {
+                emit(mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "io_error", "message" to (e.message ?: "")))
+            }
+            return
+        }
+        if (current is Mode.Unlock) {
+            val iso = if (current.credentialIds.isNotEmpty()) IsoDep.get(tag) else null
+            if (iso == null) {
+                if (current.allowNdef) {
+                    try {
+                        emit(runUnlockNdef(tag))
+                    } catch (e: Exception) {
+                        emit(mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "io_error", "message" to (e.message ?: "")))
+                    }
+                } else {
+                    emit(mapOf("ok" to false, "error" to "not_isodep"))
+                }
+                return
+            }
+            try {
+                iso.connect()
+                iso.timeout = 5000
+                emit(runUnlock(iso, current))
+            } catch (e: CtapException) {
+                emit(mapOf("ok" to false, "error" to "ctap_${e.code}", "message" to (e.message ?: "")))
+            } catch (e: Exception) {
+                emit(mapOf("ok" to false, "error" to "io_error", "message" to (e.message ?: "")))
+            } finally {
+                try {
+                    iso.close()
+                } catch (_: Exception) {
+                }
+            }
+            return
+        }
         val iso = IsoDep.get(tag)
         if (iso == null) {
             emit(mapOf("ok" to false, "error" to "not_isodep"))
@@ -143,11 +199,7 @@ class NfcFido(
         try {
             iso.connect()
             iso.timeout = 5000
-            val out = when (current) {
-                is Mode.Enroll -> runEnroll(iso, current)
-                is Mode.Unlock -> runUnlock(iso, current)
-            }
-            emit(out)
+            emit(runEnroll(iso, current as Mode.Enroll))
         } catch (e: CtapException) {
             emit(mapOf("ok" to false, "error" to "ctap_${e.code}", "message" to (e.message ?: "")))
         } catch (e: Exception) {
@@ -158,6 +210,87 @@ class NfcFido(
             } catch (_: Exception) {
             }
         }
+    }
+
+    private fun runEnrollNdef(tag: Tag): Map<String, Any?> {
+        val keyId = ByteArray(16).also { rng.nextBytes(it) }
+        val secret = ByteArray(32).also { rng.nextBytes(it) }
+        val payload = keyId + secret
+        val record = NdefRecord.createMime(NDEF_MIME_TYPE, payload)
+        val msg = NdefMessage(arrayOf(record))
+        val msgSize = msg.toByteArray().size
+
+        val ndef = Ndef.get(tag)
+        if (ndef != null) {
+            try {
+                ndef.connect()
+                if (!ndef.isWritable) {
+                    return mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "ndef_readonly")
+                }
+                if (msgSize > ndef.maxSize) {
+                    return mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "ndef_too_small")
+                }
+                ndef.writeNdefMessage(msg)
+            } finally {
+                try {
+                    ndef.close()
+                } catch (_: Exception) {
+                }
+            }
+        } else {
+            val fmt = NdefFormatable.get(tag)
+                ?: return mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "not_ndef")
+            try {
+                fmt.connect()
+                fmt.format(msg)
+            } finally {
+                try {
+                    fmt.close()
+                } catch (_: Exception) {
+                }
+            }
+        }
+        return mapOf(
+            "ok" to true,
+            "kind" to "enroll_ndef",
+            "credentialId" to toHex(keyId),
+            "secret" to toHex(secret),
+        )
+    }
+
+    private fun runUnlockNdef(tag: Tag): Map<String, Any?> {
+        val ndef = Ndef.get(tag)
+            ?: return mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "not_ndef")
+        try {
+            ndef.connect()
+            val msg = ndef.ndefMessage ?: ndef.cachedNdefMessage
+                ?: return mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "ndef_empty")
+            for (rec in msg.records) {
+                if (rec.tnf == NdefRecord.TNF_MIME_MEDIA &&
+                    String(rec.type, Charsets.US_ASCII) == NDEF_MIME_TYPE &&
+                    rec.payload.size == 48
+                ) {
+                    val keyId = rec.payload.copyOfRange(0, 16)
+                    val secret = rec.payload.copyOfRange(16, 48)
+                    return mapOf(
+                        "ok" to true,
+                        "kind" to "unlock_ndef",
+                        "credentialId" to toHex(keyId),
+                        "secret" to toHex(secret),
+                    )
+                }
+            }
+            return mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "ndef_no_match")
+        } finally {
+            try {
+                ndef.close()
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    companion object {
+        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
     }
 
     private fun emit(payload: Map<String, Any?>) {

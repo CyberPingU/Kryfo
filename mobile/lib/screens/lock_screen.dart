@@ -124,11 +124,14 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
     if (!mounted || !_lock.locked || !_lock.hasNfcVaultSlots) return;
     final slots = _lock.vaultNfc.fidoSlots;
     if (slots.isEmpty) return;
-    final hmacSlot = slots.where((s) => s.hmacSecret).firstOrNull;
+    final fidoSlots = slots.where((s) => !s.isNdef).toList();
+    final hmacSlot = fidoSlots.where((s) => s.hmacSecret).firstOrNull;
+    final hasNdef = slots.any((s) => s.isNdef);
     await PlatformNfcFido.instance.startUnlock(
-      credentialIdsHex: [for (final s in slots) s.credentialId],
+      credentialIdsHex: [for (final s in fidoSlots) s.credentialId],
       challengeHex: VaultSlotCrypto.randomHex(32),
       saltHex: hmacSlot?.saltHex,
+      allowNdef: hasNdef,
     );
   }
 

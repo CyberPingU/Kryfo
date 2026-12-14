@@ -11917,4 +11917,25 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+
+  @override
+  String get pinsNfcAddTag => 'Додати NFC-мітку';
+
+  @override
+  String get pinsNfcTapTagNow => 'Прикладіть перезаписувану NFC-мітку...';
+
+  @override
+  String get pinsNfcTagSlot => 'NFC-мітка (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => 'Примітка: звичайні NFC-мітки зберігають статичний секрет і можуть бути клоновані; використовуйте ПІН + NFC для кращого захисту.';
+
+  @override
+  String get pinsNfcNotNdef => 'Ця мітка не підтримує NDEF.';
+
+  @override
+  String get pinsNfcReadOnly => 'Ця NFC-мітка лише для читання.';
+
+  @override
+  String get pinsNfcTooSmall => 'На цій NFC-мітці недостатньо пам\'яті.';
 }

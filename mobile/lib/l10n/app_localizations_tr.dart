@@ -11774,4 +11774,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+
+  @override
+  String get pinsNfcAddTag => 'NFC etiketi ekle';
+
+  @override
+  String get pinsNfcTapTagNow => 'Şimdi yazılabilir bir NFC etiketi dokundurun...';
+
+  @override
+  String get pinsNfcTagSlot => 'NFC etiketi (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => 'Not: Düz NFC etiketleri statik bir gizli anahtar saklar ve kopyalanabilir; daha güçlü güvenlik için PIN + NFC kullanın.';
+
+  @override
+  String get pinsNfcNotNdef => 'Bu etiket NDEF desteklemiyor.';
+
+  @override
+  String get pinsNfcReadOnly => 'Bu NFC etiketi salt okunurdur.';
+
+  @override
+  String get pinsNfcTooSmall => 'Bu NFC etiketinde yeterli alan yok.';
 }

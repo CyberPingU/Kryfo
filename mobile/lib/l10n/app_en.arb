@@ -15919,5 +15919,12 @@
   "pinsNfcAskFidoPinTitle": "Enter security key PIN",
   "pinsNfcFidoPinHint": "FIDO2 PIN",
   "pinsNfcPinInvalid": "Incorrect security key PIN.",
-  "pinsNfcPinBlocked": "Security key PIN is blocked."
+  "pinsNfcPinBlocked": "Security key PIN is blocked.",
+  "pinsNfcAddTag": "Add NFC Tag",
+  "pinsNfcTapTagNow": "Tap a writable NFC tag now...",
+  "pinsNfcTagSlot": "NFC tag (NDEF)",
+  "pinsNfcTagWarning": "Note: plain NFC tags store a static secret and can be cloned; use PIN + NFC for stronger security.",
+  "pinsNfcNotNdef": "This tag does not support NDEF.",
+  "pinsNfcReadOnly": "This NFC tag is read-only.",
+  "pinsNfcTooSmall": "This NFC tag does not have enough storage."
 }

@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "NFC etiketi ekle",
+  "pinsNfcTapTagNow": "Şimdi yazılabilir bir NFC etiketi dokundurun...",
+  "pinsNfcTagSlot": "NFC etiketi (NDEF)",
+  "pinsNfcTagWarning": "Not: Düz NFC etiketleri statik bir gizli anahtar saklar ve kopyalanabilir; daha güçlü güvenlik için PIN + NFC kullanın.",
+  "pinsNfcNotNdef": "Bu etiket NDEF desteklemiyor.",
+  "pinsNfcReadOnly": "Bu NFC etiketi salt okunurdur.",
+  "pinsNfcTooSmall": "Bu NFC etiketinde yeterli alan yok."
 }

@@ -11920,4 +11920,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+
+  @override
+  String get pinsNfcAddTag => 'Добавить NFC-метку';
+
+  @override
+  String get pinsNfcTapTagNow => 'Приложите перезаписываемую NFC-метку...';
+
+  @override
+  String get pinsNfcTagSlot => 'NFC-метка (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => 'Примечание: обычные NFC-метки хранят статический секрет и могут быть клонированы; используйте ПИН + NFC для большей надёжности.';
+
+  @override
+  String get pinsNfcNotNdef => 'Эта метка не поддерживает NDEF.';
+
+  @override
+  String get pinsNfcReadOnly => 'Эта NFC-метка доступна только для чтения.';
+
+  @override
+  String get pinsNfcTooSmall => 'На этой NFC-метке недостаточно памяти.';
 }

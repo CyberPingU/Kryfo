@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "Thêm thẻ NFC",
+  "pinsNfcTapTagNow": "Chạm thẻ NFC có thể ghi ngay bây giờ...",
+  "pinsNfcTagSlot": "Thẻ NFC (NDEF)",
+  "pinsNfcTagWarning": "Lưu ý: thẻ NFC thông thường lưu bí mật tĩnh và có thể bị sao chép; hãy dùng PIN + NFC để bảo mật hơn.",
+  "pinsNfcNotNdef": "Thẻ này không hỗ trợ NDEF.",
+  "pinsNfcReadOnly": "Thẻ NFC này chỉ đọc.",
+  "pinsNfcTooSmall": "Thẻ NFC này không đủ dung lượng."
 }

@@ -11718,6 +11718,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+
+  @override
+  String get pinsNfcAddTag => '添加 NFC 标签';
+
+  @override
+  String get pinsNfcTapTagNow => '请立即贴近可写入的 NFC 标签...';
+
+  @override
+  String get pinsNfcTagSlot => 'NFC 标签 (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => '注意：普通 NFC 标签保存静态密钥且可被复制；如需更高安全性，请使用 PIN + NFC。';
+
+  @override
+  String get pinsNfcNotNdef => '此标签不支持 NDEF。';
+
+  @override
+  String get pinsNfcReadOnly => '此 NFC 标签为只读。';
+
+  @override
+  String get pinsNfcTooSmall => '此 NFC 标签存储空间不足。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -23304,4 +23325,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pinsNfcAddRecovery => 'Add Recovery';
+
+  @override
+  String get pinsNfcAddTag => '新增 NFC 標籤';
+
+  @override
+  String get pinsNfcTapTagNow => '請立即貼近可寫入的 NFC 標籤...';
+
+  @override
+  String get pinsNfcTagSlot => 'NFC 標籤 (NDEF)';
+
+  @override
+  String get pinsNfcTagWarning => '注意：一般 NFC 標籤儲存靜態金鑰且可被複製；如需更高安全性，請使用 PIN + NFC。';
+
+  @override
+  String get pinsNfcNotNdef => '此標籤不支援 NDEF。';
+
+  @override
+  String get pinsNfcReadOnly => '此 NFC 標籤為唯讀。';
+
+  @override
+  String get pinsNfcTooSmall => '此 NFC 標籤儲存空間不足。';
 }

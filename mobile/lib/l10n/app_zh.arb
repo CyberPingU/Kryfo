@@ -3342,5 +3342,12 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAddTag": "添加 NFC 标签",
+  "pinsNfcTapTagNow": "请立即贴近可写入的 NFC 标签...",
+  "pinsNfcTagSlot": "NFC 标签 (NDEF)",
+  "pinsNfcTagWarning": "注意：普通 NFC 标签保存静态密钥且可被复制；如需更高安全性，请使用 PIN + NFC。",
+  "pinsNfcNotNdef": "此标签不支持 NDEF。",
+  "pinsNfcReadOnly": "此 NFC 标签为只读。",
+  "pinsNfcTooSmall": "此 NFC 标签存储空间不足。"
 }

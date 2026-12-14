@@ -1045,6 +1045,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
   bool _supported = true;
   bool _enabled = true;
   bool _enrolling = false;
+  bool _enrollingNdef = false;
   String? _status;
   String? _newRecovery;
   StreamSubscription<NfcFidoEvent>? _sub;
@@ -1109,6 +1110,9 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
   String _enrollErrorMessage(String? code) => switch (code) {
     'ctap_49' => l10n.pinsNfcPinInvalid,
     'ctap_50' || 'ctap_51' => l10n.pinsNfcPinBlocked,
+    'not_ndef' => l10n.pinsNfcNotNdef,
+    'ndef_readonly' => l10n.pinsNfcReadOnly,
+    'ndef_too_small' => l10n.pinsNfcTooSmall,
     _ => l10n.pinsNfcError(code ?? 'tap failed'),
   };
 
@@ -1209,7 +1213,59 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     if (!mounted) return;
     setState(() {
       _enrolling = started;
+      _enrollingNdef = false;
       _status = started ? l10n.pinsNfcTapNow : l10n.pinsNfcUnavailable;
+    });
+  }
+
+  Future<void> _enrollNdef() async {
+    final cfg = widget.lock.vaultNfc;
+    String? pin;
+    if (cfg.mode == NfcUnlockMode.pinAndTap) {
+      pin = await _askPin(l10n.pinsNfcAskPinTitle);
+      if (pin == null || pin.isEmpty) return;
+    }
+    await _sub?.cancel();
+    _sub = PlatformNfcFido.instance.events.listen((ev) async {
+      if (!mounted) return;
+      await PlatformNfcFido.instance.stop();
+      await _sub?.cancel();
+      _sub = null;
+      if (!ev.ok || ev.credentialId == null || ev.secret == null) {
+        setState(() {
+          _enrolling = false;
+          _enrollingNdef = false;
+          _status = _enrollErrorMessage(ev.error);
+        });
+        return;
+      }
+      final currentCfg = widget.lock.vaultNfc;
+      final nextIndex = currentCfg.fidoSlots.length + 1;
+      final slot = VaultSlotCrypto.wrapNdefSlot(
+        id: VaultSlotCrypto.randomHex(8),
+        label: 'NFC Tag #$nextIndex',
+        credentialId: ev.credentialId!,
+        secretHex: ev.secret!,
+        vaultKeyHex: widget.vaultKey,
+        pin: pin,
+      );
+      await widget.lock.saveVaultNfcConfig(
+        currentCfg.copyWith(slots: [...currentCfg.slots, slot]),
+      );
+      if (!mounted) return;
+      setState(() {
+        _enrolling = false;
+        _enrollingNdef = false;
+        _status = l10n.pinsNfcEnrolled(slot.label);
+      });
+    });
+
+    final started = await PlatformNfcFido.instance.startNdefEnroll();
+    if (!mounted) return;
+    setState(() {
+      _enrolling = started;
+      _enrollingNdef = started;
+      _status = started ? l10n.pinsNfcTapTagNow : l10n.pinsNfcUnavailable;
     });
   }
 
@@ -1358,6 +1414,8 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                 subtitle: Text(
                   s.isRecovery
                       ? l10n.pinsNfcRecoverySlot
+                      : s.isNdef
+                      ? l10n.pinsNfcTagSlot
                       : (s.hmacSecret ? 'FIDO2 hmac-secret' : 'FIDO2'),
                   style: HaloType.sans(size: 12, color: HaloColors.text2),
                 ),
@@ -1372,6 +1430,13 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                   },
                 ),
               ),
+            if (cfg.fidoSlots.any((s) => s.isNdef)) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.pinsNfcTagWarning,
+                style: HaloType.sans(size: 12, color: HaloColors.text2),
+              ),
+            ],
             const SizedBox(height: 12),
             Row(
               children: [
@@ -1381,18 +1446,34 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
                         ? null
                         : _enrollKey,
                     child: Text(
-                      _enrolling ? l10n.pinsNfcWaitingTap : l10n.pinsNfcAddKey,
+                      _enrolling && !_enrollingNdef
+                          ? l10n.pinsNfcWaitingTap
+                          : l10n.pinsNfcAddKey,
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: _addRecovery,
-                    child: Text(l10n.pinsNfcAddRecovery),
+                    onPressed: _enrolling || !_supported || !_enabled
+                        ? null
+                        : _enrollNdef,
+                    child: Text(
+                      _enrolling && _enrollingNdef
+                          ? l10n.pinsNfcWaitingTap
+                          : l10n.pinsNfcAddTag,
+                    ),
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: _addRecovery,
+                child: Text(l10n.pinsNfcAddRecovery),
+              ),
             ),
           ],
         ),
