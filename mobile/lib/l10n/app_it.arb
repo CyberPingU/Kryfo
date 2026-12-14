@@ -3342,5 +3342,9 @@
   "pinsNfcRecoverySlot": "Slot di recupero",
   "pinsNfcAddKey": "Aggiungi NFC",
   "pinsNfcWaitingTap": "In attesa del tap...",
-  "pinsNfcAddRecovery": "Aggiungi Recovery"
+  "pinsNfcAddRecovery": "Aggiungi Recovery",
+  "pinsNfcAskFidoPinTitle": "Inserisci il PIN della chiavetta",
+  "pinsNfcFidoPinHint": "PIN FIDO2",
+  "pinsNfcPinInvalid": "PIN della chiavetta errato.",
+  "pinsNfcPinBlocked": "PIN della chiavetta bloccato."
 }

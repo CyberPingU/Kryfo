@@ -92,4 +92,39 @@ class NfcFidoTest {
         assertArrayEquals(salt, dec)
         assertTrue(NfcFido.toHex(dec).length == 64)
     }
+
+    @Test
+    fun clientPinHashAndAuthParamRoundtrip() {
+        val kpg = KeyPairGenerator.getInstance("EC").apply {
+            initialize(ECGenParameterSpec("secp256r1"))
+        }
+        val tokenKp = kpg.generateKeyPair()
+        val tokenPub = tokenKp.public as ECPublicKey
+        val tokenCose = linkedMapOf<Long, Any>(
+            1L to 2L,
+            3L to -25L,
+            -1L to 1L,
+            -2L to Ctap2.fixed32(tokenPub.w.affineX),
+            -3L to Ctap2.fixed32(tokenPub.w.affineY),
+        )
+        val agreement = Ctap2.ecdhSharedSecret(tokenCose)
+
+        val pinHash = Ctap2.pinHash("123456")
+        assertEquals(16, pinHash.size)
+        val pinHashEnc = Ctap2.aesCbcEncrypt(agreement.sharedSecret, pinHash)
+        assertArrayEquals(pinHash, Ctap2.aesCbcDecrypt(agreement.sharedSecret, pinHashEnc))
+
+        val pinToken = ByteArray(16) { (it + 1).toByte() }
+        val pinTokenEnc = Ctap2.aesCbcEncrypt(agreement.sharedSecret, pinToken)
+        val unwrappedToken = Ctap2.aesCbcDecrypt(agreement.sharedSecret, pinTokenEnc)
+        assertArrayEquals(pinToken, unwrappedToken)
+
+        val clientDataHash = ByteArray(32) { 0x42 }
+        val authParam = Ctap2.pinUvAuthParam(unwrappedToken, clientDataHash)
+        assertEquals(16, authParam.size)
+        assertArrayEquals(
+            Ctap2.hmacSha256(pinToken, clientDataHash).copyOf(16),
+            authParam,
+        )
+    }
 }

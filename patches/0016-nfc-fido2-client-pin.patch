@@ -1,0 +1,676 @@
+diff --git a/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
+index 69f4feb32..bc75eb79e 100644
+--- a/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
++++ b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
+@@ -43,6 +43,7 @@ class NfcFido(
+             val userId: ByteArray,
+             val userName: String,
+             val salt: ByteArray,
++            val fidoPin: String? = null,
+         ) : Mode()
+ 
+         data class Unlock(
+@@ -78,11 +79,12 @@ class NfcFido(
+                 }
+                 val userId = fromHex(userIdHex)
+                 val salt = fromHex(saltHex)
++                val fidoPin = call.argument<String?>("fidoPin")
+                 if (userId == null || salt == null || salt.size != 32) {
+                     result.error("bad_args", "invalid hex or salt length", null)
+                     return
+                 }
+-                mode = Mode.Enroll(rpId, userId, userName, salt)
++                mode = Mode.Enroll(rpId, userId, userName, salt, fidoPin)
+                 result.success(startReader())
+             }
+             "startUnlock" -> {
+@@ -166,9 +168,38 @@ class NfcFido(
+         selectFido2(iso)
+         val info = getInfo(iso)
+         val exts = (info[2L] as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
++        val options = info[4L] as? Map<*, *> ?: emptyMap<Any, Any>()
+         val pinProtos = (info[6L] as? List<*>)?.mapNotNull { (it as? Number)?.toInt() } ?: emptyList()
+         val useHmac = exts.contains("hmac-secret") && pinProtos.contains(1)
+ 
++        var pinToken: ByteArray? = null
++        if (options["clientPin"] == true) {
++            val pin = m.fidoPin
++            if (pin.isNullOrEmpty()) {
++                return mapOf(
++                    "ok" to false,
++                    "kind" to "enroll",
++                    "error" to "pin_required",
++                )
++            }
++            if (!pinProtos.contains(1)) {
++                throw CtapException(-1, "pin protocol 1 unsupported")
++            }
++            val kaRsp = ctapCommand(iso, 0x06, Cbor.encode(mapOf(1L to 1L, 2L to 2L)))
++            val peerCose = kaRsp[1L] as? Map<*, *> ?: throw CtapException(-1, "missing keyAgreement")
++            val ephem = Ctap2.ecdhSharedSecret(peerCose)
++            val pinHashEnc = Ctap2.aesCbcEncrypt(ephem.sharedSecret, Ctap2.pinHash(pin))
++            val pinReq = linkedMapOf<Any, Any>(
++                1L to 1L,
++                2L to 5L,
++                3L to ephem.platformCose,
++                6L to pinHashEnc,
++            )
++            val pinRsp = ctapCommand(iso, 0x06, Cbor.encode(pinReq))
++            val pinTokenEnc = pinRsp[2L] as? ByteArray ?: throw CtapException(-1, "missing pinToken")
++            pinToken = Ctap2.aesCbcDecrypt(ephem.sharedSecret, pinTokenEnc)
++        }
++
+         val clientDataHash = ByteArray(32).also { rng.nextBytes(it) }
+         val req = linkedMapOf<Any, Any>(
+             1L to clientDataHash,
+@@ -180,6 +211,10 @@ class NfcFido(
+         if (useHmac) {
+             req[6L] = mapOf("hmac-secret" to true)
+         }
++        if (pinToken != null) {
++            req[8L] = Ctap2.pinUvAuthParam(pinToken, clientDataHash)
++            req[9L] = 1L
++        }
+         val rsp = ctapCommand(iso, 0x01, Cbor.encode(req))
+         val authData = rsp[2L] as? ByteArray ?: throw CtapException(-1, "missing authData")
+         val parsed = Ctap2.parseAuthData(authData)
+@@ -441,6 +476,12 @@ internal object Ctap2 {
+         return m.doFinal(data)
+     }
+ 
++    fun pinHash(pin: String): ByteArray =
++        NfcFido.sha256(pin.toByteArray(Charsets.UTF_8)).copyOf(16)
++
++    fun pinUvAuthParam(pinToken: ByteArray, data: ByteArray): ByteArray =
++        hmacSha256(pinToken, data).copyOf(16)
++
+     fun fixed32(n: BigInteger): ByteArray {
+         val raw = n.toByteArray()
+         return when {
+diff --git a/mobile/android/app/src/test/kotlin/app/kryfo/NfcFidoTest.kt b/mobile/android/app/src/test/kotlin/app/kryfo/NfcFidoTest.kt
+index 088d8fbe4..8c644b7f8 100644
+--- a/mobile/android/app/src/test/kotlin/app/kryfo/NfcFidoTest.kt
++++ b/mobile/android/app/src/test/kotlin/app/kryfo/NfcFidoTest.kt
+@@ -92,4 +92,39 @@ class NfcFidoTest {
+         assertArrayEquals(salt, dec)
+         assertTrue(NfcFido.toHex(dec).length == 64)
+     }
++
++    @Test
++    fun clientPinHashAndAuthParamRoundtrip() {
++        val kpg = KeyPairGenerator.getInstance("EC").apply {
++            initialize(ECGenParameterSpec("secp256r1"))
++        }
++        val tokenKp = kpg.generateKeyPair()
++        val tokenPub = tokenKp.public as ECPublicKey
++        val tokenCose = linkedMapOf<Long, Any>(
++            1L to 2L,
++            3L to -25L,
++            -1L to 1L,
++            -2L to Ctap2.fixed32(tokenPub.w.affineX),
++            -3L to Ctap2.fixed32(tokenPub.w.affineY),
++        )
++        val agreement = Ctap2.ecdhSharedSecret(tokenCose)
++
++        val pinHash = Ctap2.pinHash("123456")
++        assertEquals(16, pinHash.size)
++        val pinHashEnc = Ctap2.aesCbcEncrypt(agreement.sharedSecret, pinHash)
++        assertArrayEquals(pinHash, Ctap2.aesCbcDecrypt(agreement.sharedSecret, pinHashEnc))
++
++        val pinToken = ByteArray(16) { (it + 1).toByte() }
++        val pinTokenEnc = Ctap2.aesCbcEncrypt(agreement.sharedSecret, pinToken)
++        val unwrappedToken = Ctap2.aesCbcDecrypt(agreement.sharedSecret, pinTokenEnc)
++        assertArrayEquals(pinToken, unwrappedToken)
++
++        val clientDataHash = ByteArray(32) { 0x42 }
++        val authParam = Ctap2.pinUvAuthParam(unwrappedToken, clientDataHash)
++        assertEquals(16, authParam.size)
++        assertArrayEquals(
++            Ctap2.hmacSha256(pinToken, clientDataHash).copyOf(16),
++            authParam,
++        )
++    }
+ }
+diff --git a/mobile/lib/l10n/app_en.arb b/mobile/lib/l10n/app_en.arb
+index 806ab986a..90394fd04 100644
+--- a/mobile/lib/l10n/app_en.arb
++++ b/mobile/lib/l10n/app_en.arb
+@@ -15915,5 +15915,9 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAskFidoPinTitle": "Enter security key PIN",
++  "pinsNfcFidoPinHint": "FIDO2 PIN",
++  "pinsNfcPinInvalid": "Incorrect security key PIN.",
++  "pinsNfcPinBlocked": "Security key PIN is blocked."
+ }
+diff --git a/mobile/lib/l10n/app_it.arb b/mobile/lib/l10n/app_it.arb
+index 2fe96905f..4b585cc22 100644
+--- a/mobile/lib/l10n/app_it.arb
++++ b/mobile/lib/l10n/app_it.arb
+@@ -3342,5 +3342,9 @@
+   "pinsNfcRecoverySlot": "Slot di recupero",
+   "pinsNfcAddKey": "Aggiungi NFC",
+   "pinsNfcWaitingTap": "In attesa del tap...",
+-  "pinsNfcAddRecovery": "Aggiungi Recovery"
++  "pinsNfcAddRecovery": "Aggiungi Recovery",
++  "pinsNfcAskFidoPinTitle": "Inserisci il PIN della chiavetta",
++  "pinsNfcFidoPinHint": "PIN FIDO2",
++  "pinsNfcPinInvalid": "PIN della chiavetta errato.",
++  "pinsNfcPinBlocked": "PIN della chiavetta bloccato."
+ }
+diff --git a/mobile/lib/l10n/app_localizations.dart b/mobile/lib/l10n/app_localizations.dart
+index f89e00498..e24177125 100644
+--- a/mobile/lib/l10n/app_localizations.dart
++++ b/mobile/lib/l10n/app_localizations.dart
+@@ -20349,6 +20349,30 @@ abstract class AppLocalizations {
+   /// In en, this message translates to:
+   /// **'Add Recovery'**
+   String get pinsNfcAddRecovery;
++
++  /// No description provided for @pinsNfcAskFidoPinTitle.
++  ///
++  /// In en, this message translates to:
++  /// **'Enter security key PIN'**
++  String get pinsNfcAskFidoPinTitle;
++
++  /// No description provided for @pinsNfcFidoPinHint.
++  ///
++  /// In en, this message translates to:
++  /// **'FIDO2 PIN'**
++  String get pinsNfcFidoPinHint;
++
++  /// No description provided for @pinsNfcPinInvalid.
++  ///
++  /// In en, this message translates to:
++  /// **'Incorrect security key PIN.'**
++  String get pinsNfcPinInvalid;
++
++  /// No description provided for @pinsNfcPinBlocked.
++  ///
++  /// In en, this message translates to:
++  /// **'Security key PIN is blocked.'**
++  String get pinsNfcPinBlocked;
+ }
+ 
+ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+diff --git a/mobile/lib/l10n/app_localizations_ar.dart b/mobile/lib/l10n/app_localizations_ar.dart
+index 3f986103e..8c7c0362f 100644
+--- a/mobile/lib/l10n/app_localizations_ar.dart
++++ b/mobile/lib/l10n/app_localizations_ar.dart
+@@ -12016,4 +12016,16 @@ class AppLocalizationsAr extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_de.dart b/mobile/lib/l10n/app_localizations_de.dart
+index 4c5e591ad..01bf6469b 100644
+--- a/mobile/lib/l10n/app_localizations_de.dart
++++ b/mobile/lib/l10n/app_localizations_de.dart
+@@ -11776,4 +11776,16 @@ class AppLocalizationsDe extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Wiederherstellung hinzufügen';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_en.dart b/mobile/lib/l10n/app_localizations_en.dart
+index 40cb612ac..4df1b7a8a 100644
+--- a/mobile/lib/l10n/app_localizations_en.dart
++++ b/mobile/lib/l10n/app_localizations_en.dart
+@@ -11771,4 +11771,16 @@ class AppLocalizationsEn extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_es.dart b/mobile/lib/l10n/app_localizations_es.dart
+index 9329343b1..ef5e508be 100644
+--- a/mobile/lib/l10n/app_localizations_es.dart
++++ b/mobile/lib/l10n/app_localizations_es.dart
+@@ -11777,4 +11777,16 @@ class AppLocalizationsEs extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Añadir recuperación';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_fa.dart b/mobile/lib/l10n/app_localizations_fa.dart
+index ae460f925..fec4221b3 100644
+--- a/mobile/lib/l10n/app_localizations_fa.dart
++++ b/mobile/lib/l10n/app_localizations_fa.dart
+@@ -11756,4 +11756,16 @@ class AppLocalizationsFa extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_fr.dart b/mobile/lib/l10n/app_localizations_fr.dart
+index 2765909b0..169ea9506 100644
+--- a/mobile/lib/l10n/app_localizations_fr.dart
++++ b/mobile/lib/l10n/app_localizations_fr.dart
+@@ -11776,4 +11776,16 @@ class AppLocalizationsFr extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Ajouter récupération';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_hi.dart b/mobile/lib/l10n/app_localizations_hi.dart
+index 7200fc85b..31765a6dc 100644
+--- a/mobile/lib/l10n/app_localizations_hi.dart
++++ b/mobile/lib/l10n/app_localizations_hi.dart
+@@ -11764,4 +11764,16 @@ class AppLocalizationsHi extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_id.dart b/mobile/lib/l10n/app_localizations_id.dart
+index 9cfd1af0e..afdf3efea 100644
+--- a/mobile/lib/l10n/app_localizations_id.dart
++++ b/mobile/lib/l10n/app_localizations_id.dart
+@@ -11706,4 +11706,16 @@ class AppLocalizationsId extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_it.dart b/mobile/lib/l10n/app_localizations_it.dart
+index 9dcaec0c1..167a59515 100644
+--- a/mobile/lib/l10n/app_localizations_it.dart
++++ b/mobile/lib/l10n/app_localizations_it.dart
+@@ -11778,4 +11778,16 @@ class AppLocalizationsIt extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Aggiungi Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Inserisci il PIN della chiavetta';
++
++  @override
++  String get pinsNfcFidoPinHint => 'PIN FIDO2';
++
++  @override
++  String get pinsNfcPinInvalid => 'PIN della chiavetta errato.';
++
++  @override
++  String get pinsNfcPinBlocked => 'PIN della chiavetta bloccato.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_pl.dart b/mobile/lib/l10n/app_localizations_pl.dart
+index c91784bb0..517d19934 100644
+--- a/mobile/lib/l10n/app_localizations_pl.dart
++++ b/mobile/lib/l10n/app_localizations_pl.dart
+@@ -11942,4 +11942,16 @@ class AppLocalizationsPl extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_pt.dart b/mobile/lib/l10n/app_localizations_pt.dart
+index 82705ac5d..1f59a74f5 100644
+--- a/mobile/lib/l10n/app_localizations_pt.dart
++++ b/mobile/lib/l10n/app_localizations_pt.dart
+@@ -11776,4 +11776,16 @@ class AppLocalizationsPt extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_ru.dart b/mobile/lib/l10n/app_localizations_ru.dart
+index fe3a9e128..30bd0ee37 100644
+--- a/mobile/lib/l10n/app_localizations_ru.dart
++++ b/mobile/lib/l10n/app_localizations_ru.dart
+@@ -11908,4 +11908,16 @@ class AppLocalizationsRu extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_tr.dart b/mobile/lib/l10n/app_localizations_tr.dart
+index 7e8f47585..040749d30 100644
+--- a/mobile/lib/l10n/app_localizations_tr.dart
++++ b/mobile/lib/l10n/app_localizations_tr.dart
+@@ -11762,4 +11762,16 @@ class AppLocalizationsTr extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_uk.dart b/mobile/lib/l10n/app_localizations_uk.dart
+index c25e9ba64..d082b0f47 100644
+--- a/mobile/lib/l10n/app_localizations_uk.dart
++++ b/mobile/lib/l10n/app_localizations_uk.dart
+@@ -11905,4 +11905,16 @@ class AppLocalizationsUk extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_vi.dart b/mobile/lib/l10n/app_localizations_vi.dart
+index b0ce997bb..ac826654e 100644
+--- a/mobile/lib/l10n/app_localizations_vi.dart
++++ b/mobile/lib/l10n/app_localizations_vi.dart
+@@ -11706,4 +11706,16 @@ class AppLocalizationsVi extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_zh.dart b/mobile/lib/l10n/app_localizations_zh.dart
+index 7318da403..4536845e9 100644
+--- a/mobile/lib/l10n/app_localizations_zh.dart
++++ b/mobile/lib/l10n/app_localizations_zh.dart
+@@ -11706,6 +11706,18 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
++
++  @override
++  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
++
++  @override
++  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
++
++  @override
++  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
+ }
+ 
+ /// The translations for Chinese, using the Han script (`zh_Hant`).
+diff --git a/mobile/lib/nfc_fido.dart b/mobile/lib/nfc_fido.dart
+index ce81ea984..60a58467a 100644
+--- a/mobile/lib/nfc_fido.dart
++++ b/mobile/lib/nfc_fido.dart
+@@ -439,6 +439,7 @@ class PlatformNfcFido {
+     required String userIdHex,
+     required String saltHex,
+     String userName = 'H-Kryfo Vault',
++    String? fidoPin,
+   }) async {
+     if (!Platform.isAndroid) return false;
+     try {
+@@ -447,6 +448,7 @@ class PlatformNfcFido {
+             'userIdHex': userIdHex,
+             'userName': userName,
+             'saltHex': saltHex,
++            if (fidoPin != null && fidoPin.isNotEmpty) 'fidoPin': fidoPin,
+           }) ==
+           true;
+     } catch (_) {
+diff --git a/mobile/lib/screens/pins_screen.dart b/mobile/lib/screens/pins_screen.dart
+index 423e6b1bd..c36672ace 100644
+--- a/mobile/lib/screens/pins_screen.dart
++++ b/mobile/lib/screens/pins_screen.dart
+@@ -1071,7 +1071,11 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+     super.dispose();
+   }
+ 
+-  Future<String?> _askPin(String title) async {
++  Future<String?> _askPin(
++    String title, {
++    String? hint,
++    TextInputType keyboard = TextInputType.number,
++  }) async {
+     final c = TextEditingController();
+     final res = await showDialog<String>(
+       context: context,
+@@ -1082,9 +1086,9 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+           controller: c,
+           obscureText: true,
+           autofocus: true,
+-          keyboardType: TextInputType.number,
++          keyboardType: keyboard,
+           style: HaloType.sans(size: 16, color: HaloColors.text),
+-          decoration: InputDecoration(hintText: l10n.pinsNfcVaultPinHint),
++          decoration: InputDecoration(hintText: hint ?? l10n.pinsNfcVaultPinHint),
+         ),
+         actions: [
+           TextButton(
+@@ -1102,6 +1106,12 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+     return res;
+   }
+ 
++  String _enrollErrorMessage(String? code) => switch (code) {
++    'ctap_49' => l10n.pinsNfcPinInvalid,
++    'ctap_50' || 'ctap_51' => l10n.pinsNfcPinBlocked,
++    _ => l10n.pinsNfcError(code ?? 'tap failed'),
++  };
++
+   Future<void> _enrollKey() async {
+     final cfg = widget.lock.vaultNfc;
+     String? pin;
+@@ -1112,17 +1122,51 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+     final saltHex = cfg.fidoSlots.firstOrNull?.saltHex ??
+         VaultSlotCrypto.randomHex(32);
+     final userIdHex = VaultSlotCrypto.randomHex(16);
++    await _armEnroll(
++      userIdHex: userIdHex,
++      saltHex: saltHex,
++      vaultPin: pin,
++    );
++  }
+ 
++  Future<void> _armEnroll({
++    required String userIdHex,
++    required String saltHex,
++    String? vaultPin,
++    String? fidoPin,
++  }) async {
+     await _sub?.cancel();
+     _sub = PlatformNfcFido.instance.events.listen((ev) async {
+       if (!mounted) return;
+       await PlatformNfcFido.instance.stop();
+       await _sub?.cancel();
+       _sub = null;
++      if (!ev.ok && ev.error == 'pin_required') {
++        final keyPin = await _askPin(
++          l10n.pinsNfcAskFidoPinTitle,
++          hint: l10n.pinsNfcFidoPinHint,
++          keyboard: TextInputType.visiblePassword,
++        );
++        if (!mounted) return;
++        if (keyPin == null || keyPin.isEmpty) {
++          setState(() {
++            _enrolling = false;
++            _status = null;
++          });
++          return;
++        }
++        await _armEnroll(
++          userIdHex: userIdHex,
++          saltHex: saltHex,
++          vaultPin: vaultPin,
++          fidoPin: keyPin,
++        );
++        return;
++      }
+       if (!ev.ok || ev.credentialId == null || ev.publicKey == null) {
+         setState(() {
+           _enrolling = false;
+-          _status = l10n.pinsNfcError(ev.error ?? 'tap failed');
++          _status = _enrollErrorMessage(ev.error);
+         });
+         return;
+       }
+@@ -1134,6 +1178,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+         });
+         return;
+       }
++      final cfg = widget.lock.vaultNfc;
+       final nextIndex = cfg.fidoSlots.length + 1;
+       final slot = VaultSlotCrypto.wrapFidoSlot(
+         id: VaultSlotCrypto.randomHex(8),
+@@ -1144,7 +1189,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+         saltHex: saltHex,
+         secretHex: secretHex,
+         vaultKeyHex: widget.vaultKey,
+-        pin: pin,
++        pin: vaultPin,
+       );
+       await widget.lock.saveVaultNfcConfig(
+         cfg.copyWith(slots: [...cfg.slots, slot]),
+@@ -1159,6 +1204,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+     final started = await PlatformNfcFido.instance.startEnroll(
+       userIdHex: userIdHex,
+       saltHex: saltHex,
++      fidoPin: fidoPin,
+     );
+     if (!mounted) return;
+     setState(() {

@@ -43,6 +43,7 @@ class NfcFido(
             val userId: ByteArray,
             val userName: String,
             val salt: ByteArray,
+            val fidoPin: String? = null,
         ) : Mode()
 
         data class Unlock(
@@ -78,11 +79,12 @@ class NfcFido(
                 }
                 val userId = fromHex(userIdHex)
                 val salt = fromHex(saltHex)
+                val fidoPin = call.argument<String?>("fidoPin")
                 if (userId == null || salt == null || salt.size != 32) {
                     result.error("bad_args", "invalid hex or salt length", null)
                     return
                 }
-                mode = Mode.Enroll(rpId, userId, userName, salt)
+                mode = Mode.Enroll(rpId, userId, userName, salt, fidoPin)
                 result.success(startReader())
             }
             "startUnlock" -> {
@@ -166,8 +168,37 @@ class NfcFido(
         selectFido2(iso)
         val info = getInfo(iso)
         val exts = (info[2L] as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
+        val options = info[4L] as? Map<*, *> ?: emptyMap<Any, Any>()
         val pinProtos = (info[6L] as? List<*>)?.mapNotNull { (it as? Number)?.toInt() } ?: emptyList()
         val useHmac = exts.contains("hmac-secret") && pinProtos.contains(1)
+
+        var pinToken: ByteArray? = null
+        if (options["clientPin"] == true) {
+            val pin = m.fidoPin
+            if (pin.isNullOrEmpty()) {
+                return mapOf(
+                    "ok" to false,
+                    "kind" to "enroll",
+                    "error" to "pin_required",
+                )
+            }
+            if (!pinProtos.contains(1)) {
+                throw CtapException(-1, "pin protocol 1 unsupported")
+            }
+            val kaRsp = ctapCommand(iso, 0x06, Cbor.encode(mapOf(1L to 1L, 2L to 2L)))
+            val peerCose = kaRsp[1L] as? Map<*, *> ?: throw CtapException(-1, "missing keyAgreement")
+            val ephem = Ctap2.ecdhSharedSecret(peerCose)
+            val pinHashEnc = Ctap2.aesCbcEncrypt(ephem.sharedSecret, Ctap2.pinHash(pin))
+            val pinReq = linkedMapOf<Any, Any>(
+                1L to 1L,
+                2L to 5L,
+                3L to ephem.platformCose,
+                6L to pinHashEnc,
+            )
+            val pinRsp = ctapCommand(iso, 0x06, Cbor.encode(pinReq))
+            val pinTokenEnc = pinRsp[2L] as? ByteArray ?: throw CtapException(-1, "missing pinToken")
+            pinToken = Ctap2.aesCbcDecrypt(ephem.sharedSecret, pinTokenEnc)
+        }
 
         val clientDataHash = ByteArray(32).also { rng.nextBytes(it) }
         val req = linkedMapOf<Any, Any>(
@@ -179,6 +210,10 @@ class NfcFido(
         )
         if (useHmac) {
             req[6L] = mapOf("hmac-secret" to true)
+        }
+        if (pinToken != null) {
+            req[8L] = Ctap2.pinUvAuthParam(pinToken, clientDataHash)
+            req[9L] = 1L
         }
         val rsp = ctapCommand(iso, 0x01, Cbor.encode(req))
         val authData = rsp[2L] as? ByteArray ?: throw CtapException(-1, "missing authData")
@@ -440,6 +475,12 @@ internal object Ctap2 {
         m.init(SecretKeySpec(key, "HmacSHA256"))
         return m.doFinal(data)
     }
+
+    fun pinHash(pin: String): ByteArray =
+        NfcFido.sha256(pin.toByteArray(Charsets.UTF_8)).copyOf(16)
+
+    fun pinUvAuthParam(pinToken: ByteArray, data: ByteArray): ByteArray =
+        hmacSha256(pinToken, data).copyOf(16)
 
     fun fixed32(n: BigInteger): ByteArray {
         val raw = n.toByteArray()

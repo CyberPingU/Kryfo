@@ -1071,7 +1071,11 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     super.dispose();
   }
 
-  Future<String?> _askPin(String title) async {
+  Future<String?> _askPin(
+    String title, {
+    String? hint,
+    TextInputType keyboard = TextInputType.number,
+  }) async {
     final c = TextEditingController();
     final res = await showDialog<String>(
       context: context,
@@ -1082,9 +1086,9 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
           controller: c,
           obscureText: true,
           autofocus: true,
-          keyboardType: TextInputType.number,
+          keyboardType: keyboard,
           style: HaloType.sans(size: 16, color: HaloColors.text),
-          decoration: InputDecoration(hintText: l10n.pinsNfcVaultPinHint),
+          decoration: InputDecoration(hintText: hint ?? l10n.pinsNfcVaultPinHint),
         ),
         actions: [
           TextButton(
@@ -1102,6 +1106,12 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     return res;
   }
 
+  String _enrollErrorMessage(String? code) => switch (code) {
+    'ctap_49' => l10n.pinsNfcPinInvalid,
+    'ctap_50' || 'ctap_51' => l10n.pinsNfcPinBlocked,
+    _ => l10n.pinsNfcError(code ?? 'tap failed'),
+  };
+
   Future<void> _enrollKey() async {
     final cfg = widget.lock.vaultNfc;
     String? pin;
@@ -1112,17 +1122,51 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     final saltHex = cfg.fidoSlots.firstOrNull?.saltHex ??
         VaultSlotCrypto.randomHex(32);
     final userIdHex = VaultSlotCrypto.randomHex(16);
+    await _armEnroll(
+      userIdHex: userIdHex,
+      saltHex: saltHex,
+      vaultPin: pin,
+    );
+  }
 
+  Future<void> _armEnroll({
+    required String userIdHex,
+    required String saltHex,
+    String? vaultPin,
+    String? fidoPin,
+  }) async {
     await _sub?.cancel();
     _sub = PlatformNfcFido.instance.events.listen((ev) async {
       if (!mounted) return;
       await PlatformNfcFido.instance.stop();
       await _sub?.cancel();
       _sub = null;
+      if (!ev.ok && ev.error == 'pin_required') {
+        final keyPin = await _askPin(
+          l10n.pinsNfcAskFidoPinTitle,
+          hint: l10n.pinsNfcFidoPinHint,
+          keyboard: TextInputType.visiblePassword,
+        );
+        if (!mounted) return;
+        if (keyPin == null || keyPin.isEmpty) {
+          setState(() {
+            _enrolling = false;
+            _status = null;
+          });
+          return;
+        }
+        await _armEnroll(
+          userIdHex: userIdHex,
+          saltHex: saltHex,
+          vaultPin: vaultPin,
+          fidoPin: keyPin,
+        );
+        return;
+      }
       if (!ev.ok || ev.credentialId == null || ev.publicKey == null) {
         setState(() {
           _enrolling = false;
-          _status = l10n.pinsNfcError(ev.error ?? 'tap failed');
+          _status = _enrollErrorMessage(ev.error);
         });
         return;
       }
@@ -1134,6 +1178,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
         });
         return;
       }
+      final cfg = widget.lock.vaultNfc;
       final nextIndex = cfg.fidoSlots.length + 1;
       final slot = VaultSlotCrypto.wrapFidoSlot(
         id: VaultSlotCrypto.randomHex(8),
@@ -1144,7 +1189,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
         saltHex: saltHex,
         secretHex: secretHex,
         vaultKeyHex: widget.vaultKey,
-        pin: pin,
+        pin: vaultPin,
       );
       await widget.lock.saveVaultNfcConfig(
         cfg.copyWith(slots: [...cfg.slots, slot]),
@@ -1159,6 +1204,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
     final started = await PlatformNfcFido.instance.startEnroll(
       userIdHex: userIdHex,
       saltHex: saltHex,
+      fidoPin: fidoPin,
     );
     if (!mounted) return;
     setState(() {

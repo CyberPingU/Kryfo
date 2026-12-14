@@ -20349,6 +20349,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Recovery'**
   String get pinsNfcAddRecovery;
+
+  /// No description provided for @pinsNfcAskFidoPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter security key PIN'**
+  String get pinsNfcAskFidoPinTitle;
+
+  /// No description provided for @pinsNfcFidoPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'FIDO2 PIN'**
+  String get pinsNfcFidoPinHint;
+
+  /// No description provided for @pinsNfcPinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect security key PIN.'**
+  String get pinsNfcPinInvalid;
+
+  /// No description provided for @pinsNfcPinBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Security key PIN is blocked.'**
+  String get pinsNfcPinBlocked;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

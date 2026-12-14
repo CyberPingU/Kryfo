@@ -11771,4 +11771,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinsNfcAddRecovery => 'Add Recovery';
+
+  @override
+  String get pinsNfcAskFidoPinTitle => 'Enter security key PIN';
+
+  @override
+  String get pinsNfcFidoPinHint => 'FIDO2 PIN';
+
+  @override
+  String get pinsNfcPinInvalid => 'Incorrect security key PIN.';
+
+  @override
+  String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
 }

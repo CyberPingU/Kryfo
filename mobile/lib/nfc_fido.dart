@@ -439,6 +439,7 @@ class PlatformNfcFido {
     required String userIdHex,
     required String saltHex,
     String userName = 'H-Kryfo Vault',
+    String? fidoPin,
   }) async {
     if (!Platform.isAndroid) return false;
     try {
@@ -447,6 +448,7 @@ class PlatformNfcFido {
             'userIdHex': userIdHex,
             'userName': userName,
             'saltHex': saltHex,
+            if (fidoPin != null && fidoPin.isNotEmpty) 'fidoPin': fidoPin,
           }) ==
           true;
     } catch (_) {

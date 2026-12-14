@@ -11778,4 +11778,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pinsNfcAddRecovery => 'Aggiungi Recovery';
+
+  @override
+  String get pinsNfcAskFidoPinTitle => 'Inserisci il PIN della chiavetta';
+
+  @override
+  String get pinsNfcFidoPinHint => 'PIN FIDO2';
+
+  @override
+  String get pinsNfcPinInvalid => 'PIN della chiavetta errato.';
+
+  @override
+  String get pinsNfcPinBlocked => 'PIN della chiavetta bloccato.';
 }

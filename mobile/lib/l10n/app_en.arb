@@ -15915,5 +15915,9 @@
   "pinsNfcRecoverySlot": "Recovery slot",
   "pinsNfcAddKey": "Add NFC Key",
   "pinsNfcWaitingTap": "Waiting for tap...",
-  "pinsNfcAddRecovery": "Add Recovery"
+  "pinsNfcAddRecovery": "Add Recovery",
+  "pinsNfcAskFidoPinTitle": "Enter security key PIN",
+  "pinsNfcFidoPinHint": "FIDO2 PIN",
+  "pinsNfcPinInvalid": "Incorrect security key PIN.",
+  "pinsNfcPinBlocked": "Security key PIN is blocked."
 }
