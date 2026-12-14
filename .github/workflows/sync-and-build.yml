@@ -45,12 +45,13 @@ jobs:
           else
             TAG=$(git tag -l --sort=-v:refname "v*" | grep -E '^v[0-9]+(\.[0-9]+)+$' | head -n1)
           fi
-          RELEASES_JSON=$(curl -s -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            "https://api.github.com/repos/${{ github.repository }}/releases?per_page=100")
-          eval "$(RELEASES_JSON="$RELEASES_JSON" TAG="$TAG" python3 - <<'PY'
-          import json, os, re
+          curl -s -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/repos/${{ github.repository }}/releases?per_page=100" \
+            -o /tmp/releases.json
+          eval "$(TAG="$TAG" python3 - <<'PY'
+          import json, os, pathlib, re
           tag = os.environ["TAG"]
-          raw = json.loads(os.environ.get("RELEASES_JSON") or "[]")
+          raw = json.loads(pathlib.Path("/tmp/releases.json").read_text(encoding="utf-8") or "[]")
           pat = re.compile(r"^" + re.escape(tag) + r"-dreadful(?:\.(\d+))?$")
           max_rev = -1
           for rel in (raw if isinstance(raw, list) else []):

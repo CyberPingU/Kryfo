@@ -1,0 +1,1422 @@
+commit b12c9781d0bf0475b782bdad7439b16341075203
+Author: CyberPingU <cyberpingu@tuta.io>
+Date:   Mon Dec 14 22:59:20 2026 +0100
+
+    feat(vault): support writable NDEF NFC tags for vault unlock
+
+diff --git a/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
+index bc75eb79e..b73bbac80 100644
+--- a/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
++++ b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
+@@ -2,9 +2,13 @@
+ package app.kryfo
+ 
+ import android.app.Activity
++import android.nfc.NdefMessage
++import android.nfc.NdefRecord
+ import android.nfc.NfcAdapter
+ import android.nfc.Tag
+ import android.nfc.tech.IsoDep
++import android.nfc.tech.Ndef
++import android.nfc.tech.NdefFormatable
+ import android.os.Handler
+ import android.os.Looper
+ import io.flutter.plugin.common.MethodCall
+@@ -46,11 +50,14 @@ class NfcFido(
+             val fidoPin: String? = null,
+         ) : Mode()
+ 
++        object EnrollNdef : Mode()
++
+         data class Unlock(
+             val rpId: String,
+             val credentialIds: List<ByteArray>,
+             val challenge: ByteArray,
+             val salt: ByteArray?,
++            val allowNdef: Boolean = false,
+         ) : Mode()
+     }
+ 
+@@ -85,26 +92,35 @@ class NfcFido(
+                     return
+                 }
+                 mode = Mode.Enroll(rpId, userId, userName, salt, fidoPin)
+-                result.success(startReader())
++                result.success(startReader(skipNdefCheck = true))
++            }
++            "startNdefEnroll" -> {
++                mode = Mode.EnrollNdef
++                result.success(startReader(skipNdefCheck = false))
+             }
+             "startUnlock" -> {
+                 val rpId = call.argument<String>("rpId")
+-                val idsHex = call.argument<List<String>>("credentialIdsHex")
+-                val challengeHex = call.argument<String>("challengeHex")
++                val idsHex = call.argument<List<String>>("credentialIdsHex") ?: emptyList()
++                val challengeHex = call.argument<String?>("challengeHex")
+                 val saltHex = call.argument<String?>("saltHex")
+-                if (rpId.isNullOrEmpty() || idsHex.isNullOrEmpty() || challengeHex.isNullOrEmpty()) {
++                val allowNdef = call.argument<Boolean>("allowNdef") ?: false
++                if (rpId.isNullOrEmpty() || (idsHex.isEmpty() && !allowNdef)) {
+                     result.error("bad_args", "missing unlock arguments", null)
+                     return
+                 }
++                if (idsHex.isNotEmpty() && challengeHex.isNullOrEmpty()) {
++                    result.error("bad_args", "missing challenge", null)
++                    return
++                }
+                 val ids = idsHex.mapNotNull { fromHex(it) }
+-                val challenge = fromHex(challengeHex)
++                val challenge = if (challengeHex != null) fromHex(challengeHex) else ByteArray(0)
+                 val salt = if (saltHex != null) fromHex(saltHex) else null
+                 if (ids.size != idsHex.size || challenge == null || (salt != null && salt.size != 32)) {
+                     result.error("bad_args", "invalid unlock hex", null)
+                     return
+                 }
+-                mode = Mode.Unlock(rpId, ids, challenge, salt)
+-                result.success(startReader())
++                mode = Mode.Unlock(rpId, ids, challenge, salt, allowNdef)
++                result.success(startReader(skipNdefCheck = !allowNdef))
+             }
+             "stop" -> {
+                 stop()
+@@ -114,13 +130,15 @@ class NfcFido(
+         }
+     }
+ 
+-    private fun startReader(): Boolean {
++    private fun startReader(skipNdefCheck: Boolean = true): Boolean {
+         val adapter = NfcAdapter.getDefaultAdapter(activity) ?: return false
+         if (!adapter.isEnabled) return false
+-        val flags = NfcAdapter.FLAG_READER_NFC_A or
++        var flags = NfcAdapter.FLAG_READER_NFC_A or
+             NfcAdapter.FLAG_READER_NFC_B or
+-            NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK or
+             NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS
++        if (skipNdefCheck) {
++            flags = flags or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK
++        }
+         adapter.enableReaderMode(activity, this, flags, null)
+         return true
+     }
+@@ -135,6 +153,44 @@ class NfcFido(
+ 
+     override fun onTagDiscovered(tag: Tag) {
+         val current = mode ?: return
++        if (current is Mode.EnrollNdef) {
++            try {
++                emit(runEnrollNdef(tag))
++            } catch (e: Exception) {
++                emit(mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "io_error", "message" to (e.message ?: "")))
++            }
++            return
++        }
++        if (current is Mode.Unlock) {
++            val iso = if (current.credentialIds.isNotEmpty()) IsoDep.get(tag) else null
++            if (iso == null) {
++                if (current.allowNdef) {
++                    try {
++                        emit(runUnlockNdef(tag))
++                    } catch (e: Exception) {
++                        emit(mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "io_error", "message" to (e.message ?: "")))
++                    }
++                } else {
++                    emit(mapOf("ok" to false, "error" to "not_isodep"))
++                }
++                return
++            }
++            try {
++                iso.connect()
++                iso.timeout = 5000
++                emit(runUnlock(iso, current))
++            } catch (e: CtapException) {
++                emit(mapOf("ok" to false, "error" to "ctap_${e.code}", "message" to (e.message ?: "")))
++            } catch (e: Exception) {
++                emit(mapOf("ok" to false, "error" to "io_error", "message" to (e.message ?: "")))
++            } finally {
++                try {
++                    iso.close()
++                } catch (_: Exception) {
++                }
++            }
++            return
++        }
+         val iso = IsoDep.get(tag)
+         if (iso == null) {
+             emit(mapOf("ok" to false, "error" to "not_isodep"))
+@@ -143,11 +199,7 @@ class NfcFido(
+         try {
+             iso.connect()
+             iso.timeout = 5000
+-            val out = when (current) {
+-                is Mode.Enroll -> runEnroll(iso, current)
+-                is Mode.Unlock -> runUnlock(iso, current)
+-            }
+-            emit(out)
++            emit(runEnroll(iso, current as Mode.Enroll))
+         } catch (e: CtapException) {
+             emit(mapOf("ok" to false, "error" to "ctap_${e.code}", "message" to (e.message ?: "")))
+         } catch (e: Exception) {
+@@ -160,6 +212,87 @@ class NfcFido(
+         }
+     }
+ 
++    private fun runEnrollNdef(tag: Tag): Map<String, Any?> {
++        val keyId = ByteArray(16).also { rng.nextBytes(it) }
++        val secret = ByteArray(32).also { rng.nextBytes(it) }
++        val payload = keyId + secret
++        val record = NdefRecord.createMime(NDEF_MIME_TYPE, payload)
++        val msg = NdefMessage(arrayOf(record))
++        val msgSize = msg.toByteArray().size
++
++        val ndef = Ndef.get(tag)
++        if (ndef != null) {
++            try {
++                ndef.connect()
++                if (!ndef.isWritable) {
++                    return mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "ndef_readonly")
++                }
++                if (msgSize > ndef.maxSize) {
++                    return mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "ndef_too_small")
++                }
++                ndef.writeNdefMessage(msg)
++            } finally {
++                try {
++                    ndef.close()
++                } catch (_: Exception) {
++                }
++            }
++        } else {
++            val fmt = NdefFormatable.get(tag)
++                ?: return mapOf("ok" to false, "kind" to "enroll_ndef", "error" to "not_ndef")
++            try {
++                fmt.connect()
++                fmt.format(msg)
++            } finally {
++                try {
++                    fmt.close()
++                } catch (_: Exception) {
++                }
++            }
++        }
++        return mapOf(
++            "ok" to true,
++            "kind" to "enroll_ndef",
++            "credentialId" to toHex(keyId),
++            "secret" to toHex(secret),
++        )
++    }
++
++    private fun runUnlockNdef(tag: Tag): Map<String, Any?> {
++        val ndef = Ndef.get(tag)
++            ?: return mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "not_ndef")
++        try {
++            ndef.connect()
++            val msg = ndef.ndefMessage ?: ndef.cachedNdefMessage
++                ?: return mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "ndef_empty")
++            for (rec in msg.records) {
++                if (rec.tnf == NdefRecord.TNF_MIME_MEDIA &&
++                    String(rec.type, Charsets.US_ASCII) == NDEF_MIME_TYPE &&
++                    rec.payload.size == 48
++                ) {
++                    val keyId = rec.payload.copyOfRange(0, 16)
++                    val secret = rec.payload.copyOfRange(16, 48)
++                    return mapOf(
++                        "ok" to true,
++                        "kind" to "unlock_ndef",
++                        "credentialId" to toHex(keyId),
++                        "secret" to toHex(secret),
++                    )
++                }
++            }
++            return mapOf("ok" to false, "kind" to "unlock_ndef", "error" to "ndef_no_match")
++        } finally {
++            try {
++                ndef.close()
++            } catch (_: Exception) {
++            }
++        }
++    }
++
++    companion object {
++        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
++    }
++
+     private fun emit(payload: Map<String, Any?>) {
+         main.post { channel.invokeMethod("onResult", payload) }
+     }
+diff --git a/mobile/lib/l10n/app_ar.arb b/mobile/lib/l10n/app_ar.arb
+index 5588a2508..819f95e0e 100644
+--- a/mobile/lib/l10n/app_ar.arb
++++ b/mobile/lib/l10n/app_ar.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "إضافة علامة NFC",
++  "pinsNfcTapTagNow": "قرّب علامة NFC قابلة للكتابة الآن...",
++  "pinsNfcTagSlot": "علامة NFC (NDEF)",
++  "pinsNfcTagWarning": "ملاحظة: تخزن علامات NFC العادية سراً ثابتاً ويمكن استنساخها؛ استخدم PIN + NFC لأمان أقوى.",
++  "pinsNfcNotNdef": "هذه العلامة لا تدعم NDEF.",
++  "pinsNfcReadOnly": "علامة NFC هذه للقراءة فقط.",
++  "pinsNfcTooSmall": "لا توجد مساحة كافية على علامة NFC هذه."
+ }
+diff --git a/mobile/lib/l10n/app_de.arb b/mobile/lib/l10n/app_de.arb
+index 645782eb6..fd8a652a8 100644
+--- a/mobile/lib/l10n/app_de.arb
++++ b/mobile/lib/l10n/app_de.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Wiederherstellungs-Slot",
+   "pinsNfcAddKey": "NFC-Schlüssel hinzufügen",
+   "pinsNfcWaitingTap": "Warte auf Tap...",
+-  "pinsNfcAddRecovery": "Wiederherstellung hinzufügen"
++  "pinsNfcAddRecovery": "Wiederherstellung hinzufügen",
++  "pinsNfcAddTag": "NFC-Tag hinzufügen",
++  "pinsNfcTapTagNow": "Beschreibbares NFC-Tag jetzt antippen...",
++  "pinsNfcTagSlot": "NFC-Tag (NDEF)",
++  "pinsNfcTagWarning": "Hinweis: Einfache NFC-Tags speichern ein statisches Geheimnis und können geklont werden; nutze PIN + NFC für höhere Sicherheit.",
++  "pinsNfcNotNdef": "Dieses Tag unterstützt kein NDEF.",
++  "pinsNfcReadOnly": "Dieses NFC-Tag ist schreibgeschützt.",
++  "pinsNfcTooSmall": "Dieses NFC-Tag hat nicht genug Speicher."
+ }
+diff --git a/mobile/lib/l10n/app_en.arb b/mobile/lib/l10n/app_en.arb
+index 90394fd04..d8ede3ada 100644
+--- a/mobile/lib/l10n/app_en.arb
++++ b/mobile/lib/l10n/app_en.arb
+@@ -15919,5 +15919,12 @@
+   "pinsNfcAskFidoPinTitle": "Enter security key PIN",
+   "pinsNfcFidoPinHint": "FIDO2 PIN",
+   "pinsNfcPinInvalid": "Incorrect security key PIN.",
+-  "pinsNfcPinBlocked": "Security key PIN is blocked."
++  "pinsNfcPinBlocked": "Security key PIN is blocked.",
++  "pinsNfcAddTag": "Add NFC Tag",
++  "pinsNfcTapTagNow": "Tap a writable NFC tag now...",
++  "pinsNfcTagSlot": "NFC tag (NDEF)",
++  "pinsNfcTagWarning": "Note: plain NFC tags store a static secret and can be cloned; use PIN + NFC for stronger security.",
++  "pinsNfcNotNdef": "This tag does not support NDEF.",
++  "pinsNfcReadOnly": "This NFC tag is read-only.",
++  "pinsNfcTooSmall": "This NFC tag does not have enough storage."
+ }
+diff --git a/mobile/lib/l10n/app_es.arb b/mobile/lib/l10n/app_es.arb
+index 3c09b4d1c..82de6148a 100644
+--- a/mobile/lib/l10n/app_es.arb
++++ b/mobile/lib/l10n/app_es.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Espacio de recuperación",
+   "pinsNfcAddKey": "Añadir llave NFC",
+   "pinsNfcWaitingTap": "Esperando toque...",
+-  "pinsNfcAddRecovery": "Añadir recuperación"
++  "pinsNfcAddRecovery": "Añadir recuperación",
++  "pinsNfcAddTag": "Añadir etiqueta NFC",
++  "pinsNfcTapTagNow": "Acerca ahora una etiqueta NFC grabable...",
++  "pinsNfcTagSlot": "Etiqueta NFC (NDEF)",
++  "pinsNfcTagWarning": "Nota: las etiquetas NFC normales guardan un secreto estático y se pueden clonar; usa PIN + NFC para mayor seguridad.",
++  "pinsNfcNotNdef": "Esta etiqueta no es compatible con NDEF.",
++  "pinsNfcReadOnly": "Esta etiqueta NFC es de solo lectura.",
++  "pinsNfcTooSmall": "Esta etiqueta NFC no tiene suficiente espacio."
+ }
+diff --git a/mobile/lib/l10n/app_fa.arb b/mobile/lib/l10n/app_fa.arb
+index 162c72f53..b1a7768b8 100644
+--- a/mobile/lib/l10n/app_fa.arb
++++ b/mobile/lib/l10n/app_fa.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "افزودن برچسب NFC",
++  "pinsNfcTapTagNow": "اکنون یک برچسب NFC قابل نوشتن را نزدیک کنید...",
++  "pinsNfcTagSlot": "برچسب NFC (NDEF)",
++  "pinsNfcTagWarning": "توجه: برچسب‌های NFC معمولی یک راز ثابت ذخیره می‌کنند و قابل شبیه‌سازی هستند؛ برای امنیت بیشتر از PIN + NFC استفاده کنید.",
++  "pinsNfcNotNdef": "این برچسب از NDEF پشتیبانی نمی‌کند.",
++  "pinsNfcReadOnly": "این برچسب NFC فقط خواندنی است.",
++  "pinsNfcTooSmall": "این برچسب NFC فضای کافی ندارد."
+ }
+diff --git a/mobile/lib/l10n/app_fr.arb b/mobile/lib/l10n/app_fr.arb
+index 69846e474..a9132a111 100644
+--- a/mobile/lib/l10n/app_fr.arb
++++ b/mobile/lib/l10n/app_fr.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Emplacement de récupération",
+   "pinsNfcAddKey": "Ajouter une clé NFC",
+   "pinsNfcWaitingTap": "En attente du contact...",
+-  "pinsNfcAddRecovery": "Ajouter récupération"
++  "pinsNfcAddRecovery": "Ajouter récupération",
++  "pinsNfcAddTag": "Ajouter un tag NFC",
++  "pinsNfcTapTagNow": "Approchez un tag NFC inscriptible maintenant...",
++  "pinsNfcTagSlot": "Tag NFC (NDEF)",
++  "pinsNfcTagWarning": "Note : les tags NFC simples stockent un secret statique et peuvent être clonés ; utilisez PIN + NFC pour plus de sécurité.",
++  "pinsNfcNotNdef": "Ce tag ne prend pas en charge NDEF.",
++  "pinsNfcReadOnly": "Ce tag NFC est en lecture seule.",
++  "pinsNfcTooSmall": "Ce tag NFC n'a pas assez d'espace."
+ }
+diff --git a/mobile/lib/l10n/app_hi.arb b/mobile/lib/l10n/app_hi.arb
+index 54a461ed8..d36a40d03 100644
+--- a/mobile/lib/l10n/app_hi.arb
++++ b/mobile/lib/l10n/app_hi.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "NFC टैग जोड़ें",
++  "pinsNfcTapTagNow": "अब लिखने योग्य NFC टैग टैप करें...",
++  "pinsNfcTagSlot": "NFC टैग (NDEF)",
++  "pinsNfcTagWarning": "नोट: सामान्य NFC टैग एक स्थिर सीक्रेट रखते हैं और क्लोन किए जा सकते हैं; बेहतर सुरक्षा के लिए PIN + NFC उपयोग करें।",
++  "pinsNfcNotNdef": "यह टैग NDEF का समर्थन नहीं करता।",
++  "pinsNfcReadOnly": "यह NFC टैग केवल पढ़ने के लिए है।",
++  "pinsNfcTooSmall": "इस NFC टैग में पर्याप्त स्थान नहीं है।"
+ }
+diff --git a/mobile/lib/l10n/app_id.arb b/mobile/lib/l10n/app_id.arb
+index 1dcabade4..7e1ff71ae 100644
+--- a/mobile/lib/l10n/app_id.arb
++++ b/mobile/lib/l10n/app_id.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "Tambah tag NFC",
++  "pinsNfcTapTagNow": "Tempelkan tag NFC yang dapat ditulis sekarang...",
++  "pinsNfcTagSlot": "Tag NFC (NDEF)",
++  "pinsNfcTagWarning": "Catatan: tag NFC biasa menyimpan rahasia statis dan dapat dikloning; gunakan PIN + NFC untuk keamanan lebih tinggi.",
++  "pinsNfcNotNdef": "Tag ini tidak mendukung NDEF.",
++  "pinsNfcReadOnly": "Tag NFC ini hanya-baca.",
++  "pinsNfcTooSmall": "Tag NFC ini tidak memiliki cukup ruang."
+ }
+diff --git a/mobile/lib/l10n/app_it.arb b/mobile/lib/l10n/app_it.arb
+index 4b585cc22..2d1ec0d8b 100644
+--- a/mobile/lib/l10n/app_it.arb
++++ b/mobile/lib/l10n/app_it.arb
+@@ -3346,5 +3346,12 @@
+   "pinsNfcAskFidoPinTitle": "Inserisci il PIN della chiavetta",
+   "pinsNfcFidoPinHint": "PIN FIDO2",
+   "pinsNfcPinInvalid": "PIN della chiavetta errato.",
+-  "pinsNfcPinBlocked": "PIN della chiavetta bloccato."
++  "pinsNfcPinBlocked": "PIN della chiavetta bloccato.",
++  "pinsNfcAddTag": "Aggiungi tag NFC",
++  "pinsNfcTapTagNow": "Avvicina ora un tag NFC riscrivibile...",
++  "pinsNfcTagSlot": "Tag NFC (NDEF)",
++  "pinsNfcTagWarning": "Nota: i tag NFC normali salvano un segreto statico e sono clonabili; usa PIN + NFC per maggiore sicurezza.",
++  "pinsNfcNotNdef": "Questo tag non supporta NDEF.",
++  "pinsNfcReadOnly": "Questo tag NFC è in sola lettura.",
++  "pinsNfcTooSmall": "Spazio insufficiente su questo tag NFC."
+ }
+diff --git a/mobile/lib/l10n/app_localizations.dart b/mobile/lib/l10n/app_localizations.dart
+index e24177125..9468860b2 100644
+--- a/mobile/lib/l10n/app_localizations.dart
++++ b/mobile/lib/l10n/app_localizations.dart
+@@ -20373,6 +20373,48 @@ abstract class AppLocalizations {
+   /// In en, this message translates to:
+   /// **'Security key PIN is blocked.'**
+   String get pinsNfcPinBlocked;
++
++  /// No description provided for @pinsNfcAddTag.
++  ///
++  /// In en, this message translates to:
++  /// **'Add NFC Tag'**
++  String get pinsNfcAddTag;
++
++  /// No description provided for @pinsNfcTapTagNow.
++  ///
++  /// In en, this message translates to:
++  /// **'Tap a writable NFC tag now...'**
++  String get pinsNfcTapTagNow;
++
++  /// No description provided for @pinsNfcTagSlot.
++  ///
++  /// In en, this message translates to:
++  /// **'NFC tag (NDEF)'**
++  String get pinsNfcTagSlot;
++
++  /// No description provided for @pinsNfcTagWarning.
++  ///
++  /// In en, this message translates to:
++  /// **'Note: plain NFC tags store a static secret and can be cloned; use PIN + NFC for stronger security.'**
++  String get pinsNfcTagWarning;
++
++  /// No description provided for @pinsNfcNotNdef.
++  ///
++  /// In en, this message translates to:
++  /// **'This tag does not support NDEF.'**
++  String get pinsNfcNotNdef;
++
++  /// No description provided for @pinsNfcReadOnly.
++  ///
++  /// In en, this message translates to:
++  /// **'This NFC tag is read-only.'**
++  String get pinsNfcReadOnly;
++
++  /// No description provided for @pinsNfcTooSmall.
++  ///
++  /// In en, this message translates to:
++  /// **'This NFC tag does not have enough storage.'**
++  String get pinsNfcTooSmall;
+ }
+ 
+ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+diff --git a/mobile/lib/l10n/app_localizations_ar.dart b/mobile/lib/l10n/app_localizations_ar.dart
+index 8c7c0362f..3ab4f0d65 100644
+--- a/mobile/lib/l10n/app_localizations_ar.dart
++++ b/mobile/lib/l10n/app_localizations_ar.dart
+@@ -12028,4 +12028,25 @@ class AppLocalizationsAr extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'إضافة علامة NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'قرّب علامة NFC قابلة للكتابة الآن...';
++
++  @override
++  String get pinsNfcTagSlot => 'علامة NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'ملاحظة: تخزن علامات NFC العادية سراً ثابتاً ويمكن استنساخها؛ استخدم PIN + NFC لأمان أقوى.';
++
++  @override
++  String get pinsNfcNotNdef => 'هذه العلامة لا تدعم NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'علامة NFC هذه للقراءة فقط.';
++
++  @override
++  String get pinsNfcTooSmall => 'لا توجد مساحة كافية على علامة NFC هذه.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_de.dart b/mobile/lib/l10n/app_localizations_de.dart
+index 01bf6469b..af3159162 100644
+--- a/mobile/lib/l10n/app_localizations_de.dart
++++ b/mobile/lib/l10n/app_localizations_de.dart
+@@ -11788,4 +11788,25 @@ class AppLocalizationsDe extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'NFC-Tag hinzufügen';
++
++  @override
++  String get pinsNfcTapTagNow => 'Beschreibbares NFC-Tag jetzt antippen...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC-Tag (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Hinweis: Einfache NFC-Tags speichern ein statisches Geheimnis und können geklont werden; nutze PIN + NFC für höhere Sicherheit.';
++
++  @override
++  String get pinsNfcNotNdef => 'Dieses Tag unterstützt kein NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Dieses NFC-Tag ist schreibgeschützt.';
++
++  @override
++  String get pinsNfcTooSmall => 'Dieses NFC-Tag hat nicht genug Speicher.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_en.dart b/mobile/lib/l10n/app_localizations_en.dart
+index 4df1b7a8a..10216f3d5 100644
+--- a/mobile/lib/l10n/app_localizations_en.dart
++++ b/mobile/lib/l10n/app_localizations_en.dart
+@@ -11783,4 +11783,25 @@ class AppLocalizationsEn extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Add NFC Tag';
++
++  @override
++  String get pinsNfcTapTagNow => 'Tap a writable NFC tag now...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC tag (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Note: plain NFC tags store a static secret and can be cloned; use PIN + NFC for stronger security.';
++
++  @override
++  String get pinsNfcNotNdef => 'This tag does not support NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'This NFC tag is read-only.';
++
++  @override
++  String get pinsNfcTooSmall => 'This NFC tag does not have enough storage.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_es.dart b/mobile/lib/l10n/app_localizations_es.dart
+index ef5e508be..a6809e74f 100644
+--- a/mobile/lib/l10n/app_localizations_es.dart
++++ b/mobile/lib/l10n/app_localizations_es.dart
+@@ -11789,4 +11789,25 @@ class AppLocalizationsEs extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Añadir etiqueta NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'Acerca ahora una etiqueta NFC grabable...';
++
++  @override
++  String get pinsNfcTagSlot => 'Etiqueta NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Nota: las etiquetas NFC normales guardan un secreto estático y se pueden clonar; usa PIN + NFC para mayor seguridad.';
++
++  @override
++  String get pinsNfcNotNdef => 'Esta etiqueta no es compatible con NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Esta etiqueta NFC es de solo lectura.';
++
++  @override
++  String get pinsNfcTooSmall => 'Esta etiqueta NFC no tiene suficiente espacio.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_fa.dart b/mobile/lib/l10n/app_localizations_fa.dart
+index fec4221b3..41be2be89 100644
+--- a/mobile/lib/l10n/app_localizations_fa.dart
++++ b/mobile/lib/l10n/app_localizations_fa.dart
+@@ -11768,4 +11768,25 @@ class AppLocalizationsFa extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'افزودن برچسب NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'اکنون یک برچسب NFC قابل نوشتن را نزدیک کنید...';
++
++  @override
++  String get pinsNfcTagSlot => 'برچسب NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'توجه: برچسب‌های NFC معمولی یک راز ثابت ذخیره می‌کنند و قابل شبیه‌سازی هستند؛ برای امنیت بیشتر از PIN + NFC استفاده کنید.';
++
++  @override
++  String get pinsNfcNotNdef => 'این برچسب از NDEF پشتیبانی نمی‌کند.';
++
++  @override
++  String get pinsNfcReadOnly => 'این برچسب NFC فقط خواندنی است.';
++
++  @override
++  String get pinsNfcTooSmall => 'این برچسب NFC فضای کافی ندارد.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_fr.dart b/mobile/lib/l10n/app_localizations_fr.dart
+index 169ea9506..e9136f496 100644
+--- a/mobile/lib/l10n/app_localizations_fr.dart
++++ b/mobile/lib/l10n/app_localizations_fr.dart
+@@ -11788,4 +11788,25 @@ class AppLocalizationsFr extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Ajouter un tag NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'Approchez un tag NFC inscriptible maintenant...';
++
++  @override
++  String get pinsNfcTagSlot => 'Tag NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Note : les tags NFC simples stockent un secret statique et peuvent être clonés ; utilisez PIN + NFC pour plus de sécurité.';
++
++  @override
++  String get pinsNfcNotNdef => 'Ce tag ne prend pas en charge NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Ce tag NFC est en lecture seule.';
++
++  @override
++  String get pinsNfcTooSmall => 'Ce tag NFC n\'a pas assez d\'espace.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_hi.dart b/mobile/lib/l10n/app_localizations_hi.dart
+index 31765a6dc..5e4c26366 100644
+--- a/mobile/lib/l10n/app_localizations_hi.dart
++++ b/mobile/lib/l10n/app_localizations_hi.dart
+@@ -11776,4 +11776,25 @@ class AppLocalizationsHi extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'NFC टैग जोड़ें';
++
++  @override
++  String get pinsNfcTapTagNow => 'अब लिखने योग्य NFC टैग टैप करें...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC टैग (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'नोट: सामान्य NFC टैग एक स्थिर सीक्रेट रखते हैं और क्लोन किए जा सकते हैं; बेहतर सुरक्षा के लिए PIN + NFC उपयोग करें।';
++
++  @override
++  String get pinsNfcNotNdef => 'यह टैग NDEF का समर्थन नहीं करता।';
++
++  @override
++  String get pinsNfcReadOnly => 'यह NFC टैग केवल पढ़ने के लिए है।';
++
++  @override
++  String get pinsNfcTooSmall => 'इस NFC टैग में पर्याप्त स्थान नहीं है।';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_id.dart b/mobile/lib/l10n/app_localizations_id.dart
+index afdf3efea..7965a4408 100644
+--- a/mobile/lib/l10n/app_localizations_id.dart
++++ b/mobile/lib/l10n/app_localizations_id.dart
+@@ -11718,4 +11718,25 @@ class AppLocalizationsId extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Tambah tag NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'Tempelkan tag NFC yang dapat ditulis sekarang...';
++
++  @override
++  String get pinsNfcTagSlot => 'Tag NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Catatan: tag NFC biasa menyimpan rahasia statis dan dapat dikloning; gunakan PIN + NFC untuk keamanan lebih tinggi.';
++
++  @override
++  String get pinsNfcNotNdef => 'Tag ini tidak mendukung NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Tag NFC ini hanya-baca.';
++
++  @override
++  String get pinsNfcTooSmall => 'Tag NFC ini tidak memiliki cukup ruang.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_it.dart b/mobile/lib/l10n/app_localizations_it.dart
+index 167a59515..b77a2ff45 100644
+--- a/mobile/lib/l10n/app_localizations_it.dart
++++ b/mobile/lib/l10n/app_localizations_it.dart
+@@ -11790,4 +11790,25 @@ class AppLocalizationsIt extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'PIN della chiavetta bloccato.';
++
++  @override
++  String get pinsNfcAddTag => 'Aggiungi tag NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'Avvicina ora un tag NFC riscrivibile...';
++
++  @override
++  String get pinsNfcTagSlot => 'Tag NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Nota: i tag NFC normali salvano un segreto statico e sono clonabili; usa PIN + NFC per maggiore sicurezza.';
++
++  @override
++  String get pinsNfcNotNdef => 'Questo tag non supporta NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Questo tag NFC è in sola lettura.';
++
++  @override
++  String get pinsNfcTooSmall => 'Spazio insufficiente su questo tag NFC.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_pl.dart b/mobile/lib/l10n/app_localizations_pl.dart
+index 517d19934..989e74918 100644
+--- a/mobile/lib/l10n/app_localizations_pl.dart
++++ b/mobile/lib/l10n/app_localizations_pl.dart
+@@ -11954,4 +11954,25 @@ class AppLocalizationsPl extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Dodaj tag NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'Zbliż teraz zapisywalny tag NFC...';
++
++  @override
++  String get pinsNfcTagSlot => 'Tag NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Uwaga: zwykłe tagi NFC przechowują statyczny sekret i można je sklonować; użyj PIN + NFC dla wyższego bezpieczeństwa.';
++
++  @override
++  String get pinsNfcNotNdef => 'Ten tag nie obsługuje NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Ten tag NFC jest tylko do odczytu.';
++
++  @override
++  String get pinsNfcTooSmall => 'Ten tag NFC ma za mało pamięci.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_pt.dart b/mobile/lib/l10n/app_localizations_pt.dart
+index 1f59a74f5..b73f7ab8e 100644
+--- a/mobile/lib/l10n/app_localizations_pt.dart
++++ b/mobile/lib/l10n/app_localizations_pt.dart
+@@ -11788,4 +11788,25 @@ class AppLocalizationsPt extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Adicionar tag NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'Aproxime agora uma tag NFC gravável...';
++
++  @override
++  String get pinsNfcTagSlot => 'Tag NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Nota: tags NFC comuns armazenam um segredo estático e podem ser clonadas; use PIN + NFC para maior segurança.';
++
++  @override
++  String get pinsNfcNotNdef => 'Esta tag não suporta NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Esta tag NFC é somente leitura.';
++
++  @override
++  String get pinsNfcTooSmall => 'Esta tag NFC não tem espaço suficiente.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_ru.dart b/mobile/lib/l10n/app_localizations_ru.dart
+index 30bd0ee37..2804aff29 100644
+--- a/mobile/lib/l10n/app_localizations_ru.dart
++++ b/mobile/lib/l10n/app_localizations_ru.dart
+@@ -11920,4 +11920,25 @@ class AppLocalizationsRu extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Добавить NFC-метку';
++
++  @override
++  String get pinsNfcTapTagNow => 'Приложите перезаписываемую NFC-метку...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC-метка (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Примечание: обычные NFC-метки хранят статический секрет и могут быть клонированы; используйте ПИН + NFC для большей надёжности.';
++
++  @override
++  String get pinsNfcNotNdef => 'Эта метка не поддерживает NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Эта NFC-метка доступна только для чтения.';
++
++  @override
++  String get pinsNfcTooSmall => 'На этой NFC-метке недостаточно памяти.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_tr.dart b/mobile/lib/l10n/app_localizations_tr.dart
+index 040749d30..ff3d071ff 100644
+--- a/mobile/lib/l10n/app_localizations_tr.dart
++++ b/mobile/lib/l10n/app_localizations_tr.dart
+@@ -11774,4 +11774,25 @@ class AppLocalizationsTr extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'NFC etiketi ekle';
++
++  @override
++  String get pinsNfcTapTagNow => 'Şimdi yazılabilir bir NFC etiketi dokundurun...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC etiketi (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Not: Düz NFC etiketleri statik bir gizli anahtar saklar ve kopyalanabilir; daha güçlü güvenlik için PIN + NFC kullanın.';
++
++  @override
++  String get pinsNfcNotNdef => 'Bu etiket NDEF desteklemiyor.';
++
++  @override
++  String get pinsNfcReadOnly => 'Bu NFC etiketi salt okunurdur.';
++
++  @override
++  String get pinsNfcTooSmall => 'Bu NFC etiketinde yeterli alan yok.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_uk.dart b/mobile/lib/l10n/app_localizations_uk.dart
+index d082b0f47..ea4f783e9 100644
+--- a/mobile/lib/l10n/app_localizations_uk.dart
++++ b/mobile/lib/l10n/app_localizations_uk.dart
+@@ -11917,4 +11917,25 @@ class AppLocalizationsUk extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Додати NFC-мітку';
++
++  @override
++  String get pinsNfcTapTagNow => 'Прикладіть перезаписувану NFC-мітку...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC-мітка (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Примітка: звичайні NFC-мітки зберігають статичний секрет і можуть бути клоновані; використовуйте ПІН + NFC для кращого захисту.';
++
++  @override
++  String get pinsNfcNotNdef => 'Ця мітка не підтримує NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Ця NFC-мітка лише для читання.';
++
++  @override
++  String get pinsNfcTooSmall => 'На цій NFC-мітці недостатньо пам\'яті.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_vi.dart b/mobile/lib/l10n/app_localizations_vi.dart
+index ac826654e..5e3ba0f89 100644
+--- a/mobile/lib/l10n/app_localizations_vi.dart
++++ b/mobile/lib/l10n/app_localizations_vi.dart
+@@ -11718,4 +11718,25 @@ class AppLocalizationsVi extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => 'Thêm thẻ NFC';
++
++  @override
++  String get pinsNfcTapTagNow => 'Chạm thẻ NFC có thể ghi ngay bây giờ...';
++
++  @override
++  String get pinsNfcTagSlot => 'Thẻ NFC (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => 'Lưu ý: thẻ NFC thông thường lưu bí mật tĩnh và có thể bị sao chép; hãy dùng PIN + NFC để bảo mật hơn.';
++
++  @override
++  String get pinsNfcNotNdef => 'Thẻ này không hỗ trợ NDEF.';
++
++  @override
++  String get pinsNfcReadOnly => 'Thẻ NFC này chỉ đọc.';
++
++  @override
++  String get pinsNfcTooSmall => 'Thẻ NFC này không đủ dung lượng.';
+ }
+diff --git a/mobile/lib/l10n/app_localizations_zh.dart b/mobile/lib/l10n/app_localizations_zh.dart
+index 4536845e9..f5487c755 100644
+--- a/mobile/lib/l10n/app_localizations_zh.dart
++++ b/mobile/lib/l10n/app_localizations_zh.dart
+@@ -11718,6 +11718,27 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get pinsNfcPinBlocked => 'Security key PIN is blocked.';
++
++  @override
++  String get pinsNfcAddTag => '添加 NFC 标签';
++
++  @override
++  String get pinsNfcTapTagNow => '请立即贴近可写入的 NFC 标签...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC 标签 (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => '注意：普通 NFC 标签保存静态密钥且可被复制；如需更高安全性，请使用 PIN + NFC。';
++
++  @override
++  String get pinsNfcNotNdef => '此标签不支持 NDEF。';
++
++  @override
++  String get pinsNfcReadOnly => '此 NFC 标签为只读。';
++
++  @override
++  String get pinsNfcTooSmall => '此 NFC 标签存储空间不足。';
+ }
+ 
+ /// The translations for Chinese, using the Han script (`zh_Hant`).
+@@ -23304,4 +23325,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
+ 
+   @override
+   String get pinsNfcAddRecovery => 'Add Recovery';
++
++  @override
++  String get pinsNfcAddTag => '新增 NFC 標籤';
++
++  @override
++  String get pinsNfcTapTagNow => '請立即貼近可寫入的 NFC 標籤...';
++
++  @override
++  String get pinsNfcTagSlot => 'NFC 標籤 (NDEF)';
++
++  @override
++  String get pinsNfcTagWarning => '注意：一般 NFC 標籤儲存靜態金鑰且可被複製；如需更高安全性，請使用 PIN + NFC。';
++
++  @override
++  String get pinsNfcNotNdef => '此標籤不支援 NDEF。';
++
++  @override
++  String get pinsNfcReadOnly => '此 NFC 標籤為唯讀。';
++
++  @override
++  String get pinsNfcTooSmall => '此 NFC 標籤儲存空間不足。';
+ }
+diff --git a/mobile/lib/l10n/app_pl.arb b/mobile/lib/l10n/app_pl.arb
+index 188425368..80066fe04 100644
+--- a/mobile/lib/l10n/app_pl.arb
++++ b/mobile/lib/l10n/app_pl.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "Dodaj tag NFC",
++  "pinsNfcTapTagNow": "Zbliż teraz zapisywalny tag NFC...",
++  "pinsNfcTagSlot": "Tag NFC (NDEF)",
++  "pinsNfcTagWarning": "Uwaga: zwykłe tagi NFC przechowują statyczny sekret i można je sklonować; użyj PIN + NFC dla wyższego bezpieczeństwa.",
++  "pinsNfcNotNdef": "Ten tag nie obsługuje NDEF.",
++  "pinsNfcReadOnly": "Ten tag NFC jest tylko do odczytu.",
++  "pinsNfcTooSmall": "Ten tag NFC ma za mało pamięci."
+ }
+diff --git a/mobile/lib/l10n/app_pt.arb b/mobile/lib/l10n/app_pt.arb
+index b62c39d50..d5b92f342 100644
+--- a/mobile/lib/l10n/app_pt.arb
++++ b/mobile/lib/l10n/app_pt.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "Adicionar tag NFC",
++  "pinsNfcTapTagNow": "Aproxime agora uma tag NFC gravável...",
++  "pinsNfcTagSlot": "Tag NFC (NDEF)",
++  "pinsNfcTagWarning": "Nota: tags NFC comuns armazenam um segredo estático e podem ser clonadas; use PIN + NFC para maior segurança.",
++  "pinsNfcNotNdef": "Esta tag não suporta NDEF.",
++  "pinsNfcReadOnly": "Esta tag NFC é somente leitura.",
++  "pinsNfcTooSmall": "Esta tag NFC não tem espaço suficiente."
+ }
+diff --git a/mobile/lib/l10n/app_ru.arb b/mobile/lib/l10n/app_ru.arb
+index 436bbf421..35f86fc9e 100644
+--- a/mobile/lib/l10n/app_ru.arb
++++ b/mobile/lib/l10n/app_ru.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "Добавить NFC-метку",
++  "pinsNfcTapTagNow": "Приложите перезаписываемую NFC-метку...",
++  "pinsNfcTagSlot": "NFC-метка (NDEF)",
++  "pinsNfcTagWarning": "Примечание: обычные NFC-метки хранят статический секрет и могут быть клонированы; используйте ПИН + NFC для большей надёжности.",
++  "pinsNfcNotNdef": "Эта метка не поддерживает NDEF.",
++  "pinsNfcReadOnly": "Эта NFC-метка доступна только для чтения.",
++  "pinsNfcTooSmall": "На этой NFC-метке недостаточно памяти."
+ }
+diff --git a/mobile/lib/l10n/app_tr.arb b/mobile/lib/l10n/app_tr.arb
+index 96432461a..62f84c5bb 100644
+--- a/mobile/lib/l10n/app_tr.arb
++++ b/mobile/lib/l10n/app_tr.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "NFC etiketi ekle",
++  "pinsNfcTapTagNow": "Şimdi yazılabilir bir NFC etiketi dokundurun...",
++  "pinsNfcTagSlot": "NFC etiketi (NDEF)",
++  "pinsNfcTagWarning": "Not: Düz NFC etiketleri statik bir gizli anahtar saklar ve kopyalanabilir; daha güçlü güvenlik için PIN + NFC kullanın.",
++  "pinsNfcNotNdef": "Bu etiket NDEF desteklemiyor.",
++  "pinsNfcReadOnly": "Bu NFC etiketi salt okunurdur.",
++  "pinsNfcTooSmall": "Bu NFC etiketinde yeterli alan yok."
+ }
+diff --git a/mobile/lib/l10n/app_uk.arb b/mobile/lib/l10n/app_uk.arb
+index ec3626f37..52bf88a48 100644
+--- a/mobile/lib/l10n/app_uk.arb
++++ b/mobile/lib/l10n/app_uk.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "Додати NFC-мітку",
++  "pinsNfcTapTagNow": "Прикладіть перезаписувану NFC-мітку...",
++  "pinsNfcTagSlot": "NFC-мітка (NDEF)",
++  "pinsNfcTagWarning": "Примітка: звичайні NFC-мітки зберігають статичний секрет і можуть бути клоновані; використовуйте ПІН + NFC для кращого захисту.",
++  "pinsNfcNotNdef": "Ця мітка не підтримує NDEF.",
++  "pinsNfcReadOnly": "Ця NFC-мітка лише для читання.",
++  "pinsNfcTooSmall": "На цій NFC-мітці недостатньо пам'яті."
+ }
+diff --git a/mobile/lib/l10n/app_vi.arb b/mobile/lib/l10n/app_vi.arb
+index 97d770dcf..be03a4ff2 100644
+--- a/mobile/lib/l10n/app_vi.arb
++++ b/mobile/lib/l10n/app_vi.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "Thêm thẻ NFC",
++  "pinsNfcTapTagNow": "Chạm thẻ NFC có thể ghi ngay bây giờ...",
++  "pinsNfcTagSlot": "Thẻ NFC (NDEF)",
++  "pinsNfcTagWarning": "Lưu ý: thẻ NFC thông thường lưu bí mật tĩnh và có thể bị sao chép; hãy dùng PIN + NFC để bảo mật hơn.",
++  "pinsNfcNotNdef": "Thẻ này không hỗ trợ NDEF.",
++  "pinsNfcReadOnly": "Thẻ NFC này chỉ đọc.",
++  "pinsNfcTooSmall": "Thẻ NFC này không đủ dung lượng."
+ }
+diff --git a/mobile/lib/l10n/app_zh.arb b/mobile/lib/l10n/app_zh.arb
+index 2a262f56c..3f047c9d0 100644
+--- a/mobile/lib/l10n/app_zh.arb
++++ b/mobile/lib/l10n/app_zh.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "添加 NFC 标签",
++  "pinsNfcTapTagNow": "请立即贴近可写入的 NFC 标签...",
++  "pinsNfcTagSlot": "NFC 标签 (NDEF)",
++  "pinsNfcTagWarning": "注意：普通 NFC 标签保存静态密钥且可被复制；如需更高安全性，请使用 PIN + NFC。",
++  "pinsNfcNotNdef": "此标签不支持 NDEF。",
++  "pinsNfcReadOnly": "此 NFC 标签为只读。",
++  "pinsNfcTooSmall": "此 NFC 标签存储空间不足。"
+ }
+diff --git a/mobile/lib/l10n/app_zh_Hant.arb b/mobile/lib/l10n/app_zh_Hant.arb
+index e7334ff80..f39d0169c 100644
+--- a/mobile/lib/l10n/app_zh_Hant.arb
++++ b/mobile/lib/l10n/app_zh_Hant.arb
+@@ -3342,5 +3342,12 @@
+   "pinsNfcRecoverySlot": "Recovery slot",
+   "pinsNfcAddKey": "Add NFC Key",
+   "pinsNfcWaitingTap": "Waiting for tap...",
+-  "pinsNfcAddRecovery": "Add Recovery"
++  "pinsNfcAddRecovery": "Add Recovery",
++  "pinsNfcAddTag": "新增 NFC 標籤",
++  "pinsNfcTapTagNow": "請立即貼近可寫入的 NFC 標籤...",
++  "pinsNfcTagSlot": "NFC 標籤 (NDEF)",
++  "pinsNfcTagWarning": "注意：一般 NFC 標籤儲存靜態金鑰且可被複製；如需更高安全性，請使用 PIN + NFC。",
++  "pinsNfcNotNdef": "此標籤不支援 NDEF。",
++  "pinsNfcReadOnly": "此 NFC 標籤為唯讀。",
++  "pinsNfcTooSmall": "此 NFC 標籤儲存空間不足。"
+ }
+diff --git a/mobile/lib/nfc_fido.dart b/mobile/lib/nfc_fido.dart
+index 60a58467a..9767051e5 100644
+--- a/mobile/lib/nfc_fido.dart
++++ b/mobile/lib/nfc_fido.dart
+@@ -41,7 +41,7 @@ class VaultNfcSlot {
+   final String id;
+   final String label;
+ 
+-  /// 'fido2' or 'recovery'
++  /// 'fido2', 'ndef', 'recovery', or 'none'
+   final String kind;
+   final String credentialId;
+   final String publicKey;
+@@ -51,6 +51,7 @@ class VaultNfcSlot {
+   final String cipherHex;
+   final String tagHex;
+ 
++  bool get isNdef => kind == 'ndef';
+   bool get isRecovery => kind == 'recovery';
+   bool get isDummy => kind == 'none';
+ 
+@@ -220,6 +221,29 @@ class VaultSlotCrypto {
+     );
+   }
+ 
++  static VaultNfcSlot wrapNdefSlot({
++    required String id,
++    required String label,
++    required String credentialId,
++    required String secretHex,
++    required String vaultKeyHex,
++    String? pin,
++  }) {
++    final secretBytes = _fromHex(secretHex)!;
++    final ikm = pin == null ? secretBytes : [...secretBytes, ...utf8.encode(pin)];
++    return _wrapWithIkm(
++      id: id,
++      label: label,
++      kind: 'ndef',
++      credentialId: credentialId,
++      publicKey: '',
++      hmacSecret: false,
++      saltHex: randomHex(32),
++      ikm: ikm,
++      vaultKeyHex: vaultKeyHex,
++    );
++  }
++
+   static VaultNfcSlot wrapRecoverySlot({
+     required String id,
+     required String label,
+@@ -246,7 +270,7 @@ class VaultSlotCrypto {
+     required String secretHex,
+     String? pin,
+   }) {
+-    if (slot.isRecovery) return null;
++    if (slot.isRecovery || slot.isDummy) return null;
+     final secretBytes = _fromHex(secretHex);
+     if (secretBytes == null) return null;
+     final ikm = pin == null ? secretBytes : [...secretBytes, ...utf8.encode(pin)];
+@@ -456,18 +480,31 @@ class PlatformNfcFido {
+     }
+   }
+ 
++  Future<bool> startNdefEnroll() async {
++    if (!Platform.isAndroid) return false;
++    try {
++      return await _ch.invokeMethod<bool>('startNdefEnroll') == true;
++    } catch (_) {
++      return false;
++    }
++  }
++
+   Future<bool> startUnlock({
+     required List<String> credentialIdsHex,
+     required String challengeHex,
+     String? saltHex,
++    bool allowNdef = false,
+   }) async {
+-    if (!Platform.isAndroid || credentialIdsHex.isEmpty) return false;
++    if (!Platform.isAndroid || (credentialIdsHex.isEmpty && !allowNdef)) {
++      return false;
++    }
+     try {
+       return await _ch.invokeMethod<bool>('startUnlock', {
+             'rpId': rpId,
+             'credentialIdsHex': credentialIdsHex,
+             'challengeHex': challengeHex,
+             'saltHex': saltHex,
++            'allowNdef': allowNdef,
+           }) ==
+           true;
+     } catch (_) {
+diff --git a/mobile/lib/screens/lock_screen.dart b/mobile/lib/screens/lock_screen.dart
+index 1b30392b8..980c4a51e 100644
+--- a/mobile/lib/screens/lock_screen.dart
++++ b/mobile/lib/screens/lock_screen.dart
+@@ -124,11 +124,14 @@ class _LockScreenState extends State<LockScreen> with TickerProviderStateMixin {
+     if (!mounted || !_lock.locked || !_lock.hasNfcVaultSlots) return;
+     final slots = _lock.vaultNfc.fidoSlots;
+     if (slots.isEmpty) return;
+-    final hmacSlot = slots.where((s) => s.hmacSecret).firstOrNull;
++    final fidoSlots = slots.where((s) => !s.isNdef).toList();
++    final hmacSlot = fidoSlots.where((s) => s.hmacSecret).firstOrNull;
++    final hasNdef = slots.any((s) => s.isNdef);
+     await PlatformNfcFido.instance.startUnlock(
+-      credentialIdsHex: [for (final s in slots) s.credentialId],
++      credentialIdsHex: [for (final s in fidoSlots) s.credentialId],
+       challengeHex: VaultSlotCrypto.randomHex(32),
+       saltHex: hmacSlot?.saltHex,
++      allowNdef: hasNdef,
+     );
+   }
+ 
+diff --git a/mobile/lib/screens/pins_screen.dart b/mobile/lib/screens/pins_screen.dart
+index c36672ace..69ef5cba2 100644
+--- a/mobile/lib/screens/pins_screen.dart
++++ b/mobile/lib/screens/pins_screen.dart
+@@ -1045,6 +1045,7 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+   bool _supported = true;
+   bool _enabled = true;
+   bool _enrolling = false;
++  bool _enrollingNdef = false;
+   String? _status;
+   String? _newRecovery;
+   StreamSubscription<NfcFidoEvent>? _sub;
+@@ -1109,6 +1110,9 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+   String _enrollErrorMessage(String? code) => switch (code) {
+     'ctap_49' => l10n.pinsNfcPinInvalid,
+     'ctap_50' || 'ctap_51' => l10n.pinsNfcPinBlocked,
++    'not_ndef' => l10n.pinsNfcNotNdef,
++    'ndef_readonly' => l10n.pinsNfcReadOnly,
++    'ndef_too_small' => l10n.pinsNfcTooSmall,
+     _ => l10n.pinsNfcError(code ?? 'tap failed'),
+   };
+ 
+@@ -1209,10 +1213,62 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+     if (!mounted) return;
+     setState(() {
+       _enrolling = started;
++      _enrollingNdef = false;
+       _status = started ? l10n.pinsNfcTapNow : l10n.pinsNfcUnavailable;
+     });
+   }
+ 
++  Future<void> _enrollNdef() async {
++    final cfg = widget.lock.vaultNfc;
++    String? pin;
++    if (cfg.mode == NfcUnlockMode.pinAndTap) {
++      pin = await _askPin(l10n.pinsNfcAskPinTitle);
++      if (pin == null || pin.isEmpty) return;
++    }
++    await _sub?.cancel();
++    _sub = PlatformNfcFido.instance.events.listen((ev) async {
++      if (!mounted) return;
++      await PlatformNfcFido.instance.stop();
++      await _sub?.cancel();
++      _sub = null;
++      if (!ev.ok || ev.credentialId == null || ev.secret == null) {
++        setState(() {
++          _enrolling = false;
++          _enrollingNdef = false;
++          _status = _enrollErrorMessage(ev.error);
++        });
++        return;
++      }
++      final currentCfg = widget.lock.vaultNfc;
++      final nextIndex = currentCfg.fidoSlots.length + 1;
++      final slot = VaultSlotCrypto.wrapNdefSlot(
++        id: VaultSlotCrypto.randomHex(8),
++        label: 'NFC Tag #$nextIndex',
++        credentialId: ev.credentialId!,
++        secretHex: ev.secret!,
++        vaultKeyHex: widget.vaultKey,
++        pin: pin,
++      );
++      await widget.lock.saveVaultNfcConfig(
++        currentCfg.copyWith(slots: [...currentCfg.slots, slot]),
++      );
++      if (!mounted) return;
++      setState(() {
++        _enrolling = false;
++        _enrollingNdef = false;
++        _status = l10n.pinsNfcEnrolled(slot.label);
++      });
++    });
++
++    final started = await PlatformNfcFido.instance.startNdefEnroll();
++    if (!mounted) return;
++    setState(() {
++      _enrolling = started;
++      _enrollingNdef = started;
++      _status = started ? l10n.pinsNfcTapTagNow : l10n.pinsNfcUnavailable;
++    });
++  }
++
+   Future<void> _addRecovery() async {
+     final cfg = widget.lock.vaultNfc;
+     final recHex = VaultSlotCrypto.randomHex(32);
+@@ -1358,6 +1414,8 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+                 subtitle: Text(
+                   s.isRecovery
+                       ? l10n.pinsNfcRecoverySlot
++                      : s.isNdef
++                      ? l10n.pinsNfcTagSlot
+                       : (s.hmacSecret ? 'FIDO2 hmac-secret' : 'FIDO2'),
+                   style: HaloType.sans(size: 12, color: HaloColors.text2),
+                 ),
+@@ -1372,6 +1430,13 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+                   },
+                 ),
+               ),
++            if (cfg.fidoSlots.any((s) => s.isNdef)) ...[
++              const SizedBox(height: 8),
++              Text(
++                l10n.pinsNfcTagWarning,
++                style: HaloType.sans(size: 12, color: HaloColors.text2),
++              ),
++            ],
+             const SizedBox(height: 12),
+             Row(
+               children: [
+@@ -1381,19 +1446,35 @@ class _VaultNfcSheetState extends State<_VaultNfcSheet> {
+                         ? null
+                         : _enrollKey,
+                     child: Text(
+-                      _enrolling ? l10n.pinsNfcWaitingTap : l10n.pinsNfcAddKey,
++                      _enrolling && !_enrollingNdef
++                          ? l10n.pinsNfcWaitingTap
++                          : l10n.pinsNfcAddKey,
+                     ),
+                   ),
+                 ),
+                 const SizedBox(width: 8),
+                 Expanded(
+                   child: OutlinedButton(
+-                    onPressed: _addRecovery,
+-                    child: Text(l10n.pinsNfcAddRecovery),
++                    onPressed: _enrolling || !_supported || !_enabled
++                        ? null
++                        : _enrollNdef,
++                    child: Text(
++                      _enrolling && _enrollingNdef
++                          ? l10n.pinsNfcWaitingTap
++                          : l10n.pinsNfcAddTag,
++                    ),
+                   ),
+                 ),
+               ],
+             ),
++            const SizedBox(height: 8),
++            SizedBox(
++              width: double.infinity,
++              child: OutlinedButton(
++                onPressed: _addRecovery,
++                child: Text(l10n.pinsNfcAddRecovery),
++              ),
++            ),
+           ],
+         ),
+       ),
+diff --git a/mobile/test/nfc_fido_test.dart b/mobile/test/nfc_fido_test.dart
+index b8903531e..61815b57a 100644
+--- a/mobile/test/nfc_fido_test.dart
++++ b/mobile/test/nfc_fido_test.dart
+@@ -101,4 +101,42 @@ void main() {
+     expect(decoded.slots, hasLength(1));
+     expect(decoded.slots.first.isDummy, isTrue);
+   });
++
++  test('ndef slot wraps and unwraps in both tapOnly and pinAndTap', () {
++    final secret = VaultSlotCrypto.randomHex(32);
++    const vaultKey =
++        '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
++
++    final tapSlot = VaultSlotCrypto.wrapNdefSlot(
++      id: 'ndef1',
++      label: 'NFC Tag #1',
++      credentialId: '00112233445566778899aabbccddeeff',
++      secretHex: secret,
++      vaultKeyHex: vaultKey,
++    );
++    expect(tapSlot.isNdef, isTrue);
++    expect(VaultSlotCrypto.unwrapFidoSlot(tapSlot, secretHex: secret), vaultKey);
++    expect(
++      VaultSlotCrypto.unwrapFidoSlot(
++        tapSlot,
++        secretHex: VaultSlotCrypto.randomHex(32),
++      ),
++      isNull,
++    );
++
++    final pinSlot = VaultSlotCrypto.wrapNdefSlot(
++      id: 'ndef2',
++      label: 'NFC Tag #2',
++      credentialId: 'ffeeddccbbaa99887766554433221100',
++      secretHex: secret,
++      vaultKeyHex: vaultKey,
++      pin: '4242',
++    );
++    expect(pinSlot.isNdef, isTrue);
++    expect(VaultSlotCrypto.unwrapFidoSlot(pinSlot, secretHex: secret), isNull);
++    expect(
++      VaultSlotCrypto.unwrapFidoSlot(pinSlot, secretHex: secret, pin: '4242'),
++      vaultKey,
++    );
++  });
+ }
