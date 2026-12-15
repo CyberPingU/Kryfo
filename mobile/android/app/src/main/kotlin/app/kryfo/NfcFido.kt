@@ -548,7 +548,7 @@ class NfcFido(
     class CtapException(val code: Int, message: String) : Exception(message)
 
     companion object {
-        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
+        private const val NDEF_MIME_TYPE = "application/x-9f4e"
         private const val TAG_SUPPRESS_MS = 2500L
 
         fun sha256(b: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(b)
