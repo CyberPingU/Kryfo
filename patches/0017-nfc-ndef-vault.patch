@@ -157,7 +157,7 @@ index bc75eb79e..b73bbac80 100644
          } catch (e: CtapException) {
              emit(mapOf("ok" to false, "error" to "ctap_${e.code}", "message" to (e.message ?: "")))
          } catch (e: Exception) {
-@@ -160,6 +212,87 @@ class NfcFido(
+@@ -160,6 +212,83 @@ class NfcFido(
          }
      }
  
@@ -238,13 +238,18 @@ index bc75eb79e..b73bbac80 100644
 +        }
 +    }
 +
-+    companion object {
-+        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
-+    }
-+
      private fun emit(payload: Map<String, Any?>) {
          main.post { channel.invokeMethod("onResult", payload) }
      }
+@@ -372,6 +501,8 @@ class NfcFido(
+     class CtapException(val code: Int, message: String) : Exception(message)
+ 
+     companion object {
++        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
++
+         fun sha256(b: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(b)
+ 
+         fun toHex(b: ByteArray): String = b.joinToString("") { "%02x".format(it) }
 diff --git a/mobile/lib/l10n/app_ar.arb b/mobile/lib/l10n/app_ar.arb
 index 5588a2508..819f95e0e 100644
 --- a/mobile/lib/l10n/app_ar.arb

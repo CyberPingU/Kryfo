@@ -289,10 +289,6 @@ class NfcFido(
         }
     }
 
-    companion object {
-        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
-    }
-
     private fun emit(payload: Map<String, Any?>) {
         main.post { channel.invokeMethod("onResult", payload) }
     }
@@ -505,6 +501,8 @@ class NfcFido(
     class CtapException(val code: Int, message: String) : Exception(message)
 
     companion object {
+        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
+
         fun sha256(b: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(b)
 
         fun toHex(b: ByteArray): String = b.joinToString("") { "%02x".format(it) }
