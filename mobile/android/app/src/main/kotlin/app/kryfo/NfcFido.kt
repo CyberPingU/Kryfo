@@ -9,8 +9,10 @@ import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import android.nfc.tech.Ndef
 import android.nfc.tech.NdefFormatable
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.ByteArrayOutputStream
@@ -63,6 +65,11 @@ class NfcFido(
 
     @Volatile
     private var mode: Mode? = null
+
+    @Volatile
+    private var lastTagHandledAt: Long = 0L
+
+    private var pendingDisable: Runnable? = null
 
     fun handle(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
@@ -133,6 +140,8 @@ class NfcFido(
     private fun startReader(skipNdefCheck: Boolean = true): Boolean {
         val adapter = NfcAdapter.getDefaultAdapter(activity) ?: return false
         if (!adapter.isEnabled) return false
+        pendingDisable?.let { main.removeCallbacks(it) }
+        pendingDisable = null
         var flags = NfcAdapter.FLAG_READER_NFC_A or
             NfcAdapter.FLAG_READER_NFC_B or
             NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS
@@ -143,16 +152,54 @@ class NfcFido(
         return true
     }
 
-    fun stop() {
+    fun stop(immediate: Boolean = false) {
         mode = null
+        pendingDisable?.let { main.removeCallbacks(it) }
+        pendingDisable = null
+        if (!immediate) {
+            val elapsed = SystemClock.elapsedRealtime() - lastTagHandledAt
+            if (elapsed in 0 until TAG_SUPPRESS_MS) {
+                val r = Runnable {
+                    pendingDisable = null
+                    if (mode == null) {
+                        disableReaderNow()
+                    }
+                }
+                pendingDisable = r
+                main.postDelayed(r, TAG_SUPPRESS_MS - elapsed)
+                return
+            }
+        }
+        disableReaderNow()
+    }
+
+    private fun disableReaderNow() {
         try {
             NfcAdapter.getDefaultAdapter(activity)?.disableReaderMode(activity)
         } catch (_: Exception) {
         }
     }
 
+    private fun markTagHandled(tag: Tag) {
+        lastTagHandledAt = SystemClock.elapsedRealtime()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            try {
+                NfcAdapter.getDefaultAdapter(activity)?.ignore(tag, TAG_SUPPRESS_MS.toInt(), null, null)
+            } catch (_: Exception) {
+            }
+        }
+    }
+
     override fun onTagDiscovered(tag: Tag) {
         val current = mode ?: return
+        try {
+            handleTag(tag, current)
+        } finally {
+            markTagHandled(tag)
+        }
+    }
+
+    private fun handleTag(tag: Tag, current: Mode) {
         if (current is Mode.EnrollNdef) {
             try {
                 emit(runEnrollNdef(tag))
@@ -502,6 +549,7 @@ class NfcFido(
 
     companion object {
         private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
+        private const val TAG_SUPPRESS_MS = 2500L
 
         fun sha256(b: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(b)
 

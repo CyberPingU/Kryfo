@@ -1,14 +1,30 @@
-commit b12c9781d0bf0475b782bdad7439b16341075203
-Author: CyberPingU <cyberpingu@tuta.io>
-Date:   Mon Dec 14 22:59:20 2026 +0100
-
-    feat(vault): support writable NDEF NFC tags for vault unlock
-
+diff --git a/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt b/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt
+index 44c26ee04..1387784cb 100644
+--- a/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt
++++ b/mobile/android/app/src/main/kotlin/app/kryfo/MainActivity.kt
+@@ -190,7 +190,7 @@ open class MainActivity : FlutterFragmentActivity() {
+         super.onPause()
+         openedAt = 0L
+         SharePick.wait.paused()
+-        nfcFido?.stop()
++        nfcFido?.stop(immediate = true)
+     }
+ 
+     override fun onStart() {
+@@ -480,7 +480,7 @@ open class MainActivity : FlutterFragmentActivity() {
+     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+         videos?.releaseAll()
+         pdfs?.releaseAll()
+-        nfcFido?.stop()
++        nfcFido?.stop(immediate = true)
+         nfcFido = null
+         pdfs = null
+         videos = null
 diff --git a/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
-index bc75eb79e..b73bbac80 100644
+index bc75eb79e..05aa71a6e 100644
 --- a/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
 +++ b/mobile/android/app/src/main/kotlin/app/kryfo/NfcFido.kt
-@@ -2,9 +2,13 @@
+@@ -2,11 +2,17 @@
  package app.kryfo
  
  import android.app.Activity
@@ -19,10 +35,14 @@ index bc75eb79e..b73bbac80 100644
  import android.nfc.tech.IsoDep
 +import android.nfc.tech.Ndef
 +import android.nfc.tech.NdefFormatable
++import android.os.Build
  import android.os.Handler
  import android.os.Looper
++import android.os.SystemClock
  import io.flutter.plugin.common.MethodCall
-@@ -46,11 +50,14 @@ class NfcFido(
+ import io.flutter.plugin.common.MethodChannel
+ import java.io.ByteArrayOutputStream
+@@ -46,17 +52,25 @@ class NfcFido(
              val fidoPin: String? = null,
          ) : Mode()
  
@@ -37,7 +57,18 @@ index bc75eb79e..b73bbac80 100644
          ) : Mode()
      }
  
-@@ -85,26 +92,35 @@ class NfcFido(
+     @Volatile
+     private var mode: Mode? = null
+ 
++    @Volatile
++    private var lastTagHandledAt: Long = 0L
++
++    private var pendingDisable: Runnable? = null
++
+     fun handle(call: MethodCall, result: MethodChannel.Result) {
+         when (call.method) {
+             "isAvailable" -> {
+@@ -85,26 +99,35 @@ class NfcFido(
                      return
                  }
                  mode = Mode.Enroll(rpId, userId, userName, salt, fidoPin)
@@ -80,7 +111,7 @@ index bc75eb79e..b73bbac80 100644
              }
              "stop" -> {
                  stop()
-@@ -114,13 +130,15 @@ class NfcFido(
+@@ -114,27 +137,107 @@ class NfcFido(
          }
      }
  
@@ -89,6 +120,8 @@ index bc75eb79e..b73bbac80 100644
          val adapter = NfcAdapter.getDefaultAdapter(activity) ?: return false
          if (!adapter.isEnabled) return false
 -        val flags = NfcAdapter.FLAG_READER_NFC_A or
++        pendingDisable?.let { main.removeCallbacks(it) }
++        pendingDisable = null
 +        var flags = NfcAdapter.FLAG_READER_NFC_A or
              NfcAdapter.FLAG_READER_NFC_B or
 -            NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK or
@@ -99,10 +132,56 @@ index bc75eb79e..b73bbac80 100644
          adapter.enableReaderMode(activity, this, flags, null)
          return true
      }
-@@ -135,6 +153,44 @@ class NfcFido(
  
+-    fun stop() {
++    fun stop(immediate: Boolean = false) {
+         mode = null
++        pendingDisable?.let { main.removeCallbacks(it) }
++        pendingDisable = null
++        if (!immediate) {
++            val elapsed = SystemClock.elapsedRealtime() - lastTagHandledAt
++            if (elapsed in 0 until TAG_SUPPRESS_MS) {
++                val r = Runnable {
++                    pendingDisable = null
++                    if (mode == null) {
++                        disableReaderNow()
++                    }
++                }
++                pendingDisable = r
++                main.postDelayed(r, TAG_SUPPRESS_MS - elapsed)
++                return
++            }
++        }
++        disableReaderNow()
++    }
++
++    private fun disableReaderNow() {
+         try {
+             NfcAdapter.getDefaultAdapter(activity)?.disableReaderMode(activity)
+         } catch (_: Exception) {
+         }
+     }
+ 
++    private fun markTagHandled(tag: Tag) {
++        lastTagHandledAt = SystemClock.elapsedRealtime()
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
++            try {
++                NfcAdapter.getDefaultAdapter(activity)?.ignore(tag, TAG_SUPPRESS_MS.toInt(), null, null)
++            } catch (_: Exception) {
++            }
++        }
++    }
++
      override fun onTagDiscovered(tag: Tag) {
          val current = mode ?: return
++        try {
++            handleTag(tag, current)
++        } finally {
++            markTagHandled(tag)
++        }
++    }
++
++    private fun handleTag(tag: Tag, current: Mode) {
 +        if (current is Mode.EnrollNdef) {
 +            try {
 +                emit(runEnrollNdef(tag))
@@ -144,7 +223,7 @@ index bc75eb79e..b73bbac80 100644
          val iso = IsoDep.get(tag)
          if (iso == null) {
              emit(mapOf("ok" to false, "error" to "not_isodep"))
-@@ -143,11 +199,7 @@ class NfcFido(
+@@ -143,11 +246,7 @@ class NfcFido(
          try {
              iso.connect()
              iso.timeout = 5000
@@ -157,7 +236,7 @@ index bc75eb79e..b73bbac80 100644
          } catch (e: CtapException) {
              emit(mapOf("ok" to false, "error" to "ctap_${e.code}", "message" to (e.message ?: "")))
          } catch (e: Exception) {
-@@ -160,6 +212,83 @@ class NfcFido(
+@@ -160,6 +259,83 @@ class NfcFido(
          }
      }
  
@@ -241,11 +320,12 @@ index bc75eb79e..b73bbac80 100644
      private fun emit(payload: Map<String, Any?>) {
          main.post { channel.invokeMethod("onResult", payload) }
      }
-@@ -372,6 +501,8 @@ class NfcFido(
+@@ -372,6 +548,9 @@ class NfcFido(
      class CtapException(val code: Int, message: String) : Exception(message)
  
      companion object {
 +        private const val NDEF_MIME_TYPE = "application/x-kryfo-v"
++        private const val TAG_SUPPRESS_MS = 2500L
 +
          fun sha256(b: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(b)
  

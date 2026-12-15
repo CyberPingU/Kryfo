@@ -190,7 +190,7 @@ open class MainActivity : FlutterFragmentActivity() {
         super.onPause()
         openedAt = 0L
         SharePick.wait.paused()
-        nfcFido?.stop()
+        nfcFido?.stop(immediate = true)
     }
 
     override fun onStart() {
@@ -480,7 +480,7 @@ open class MainActivity : FlutterFragmentActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         videos?.releaseAll()
         pdfs?.releaseAll()
-        nfcFido?.stop()
+        nfcFido?.stop(immediate = true)
         nfcFido = null
         pdfs = null
         videos = null
